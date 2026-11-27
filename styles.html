@@ -8,18 +8,49 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'AW-18551332425');
+      gtag('config', 'AW-18551332425', {
+        'allow_enhanced_conversions': true
+      });
     </script>
 
-    <!-- Event snippet for Contact & Lead Form conversion -->
+    <!-- Enhanced Conversions: In-page user-provided data & conversion snippet -->
     <script>
-    function gtag_report_conversion(url) {
+    function gtag_report_conversion(url, userData) {
       var callback = function () {
-        if (typeof(url) != 'undefined') {
+        if (typeof(url) != 'undefined' && url) {
           window.location = url;
         }
       };
       if (typeof gtag === 'function') {
+        // In-page User Data for Enhanced Conversions
+        if (userData && typeof userData === 'object') {
+          var ecData = {};
+          if (userData.email) {
+            var em = String(userData.email).trim().toLowerCase();
+            if (em.indexOf('@') !== -1 && em !== 'n/a') ecData.email = em;
+          }
+          if (userData.phone || userData.phone_number) {
+            var ph = String(userData.phone || userData.phone_number).trim();
+            var digits = ph.replace(/\D/g, '');
+            if (ph.indexOf('+') === 0) {
+              ecData.phone_number = '+' + digits;
+            } else if (digits.length === 10) {
+              ecData.phone_number = '+91' + digits;
+            } else if (digits.length > 10) {
+              ecData.phone_number = '+' + digits;
+            }
+          }
+          if (userData.name) {
+            var np = String(userData.name).trim().split(/\s+/);
+            if (np[0]) {
+              ecData.address = { first_name: np[0] };
+              if (np.length > 1) ecData.address.last_name = np.slice(1).join(' ');
+            }
+          }
+          if (Object.keys(ecData).length > 0) {
+            gtag('set', 'user_data', ecData);
+          }
+        }
         gtag('event', 'conversion', {
             'send_to': 'AW-18551332425/S5AzCLXB07odEMm8-41F',
             'event_callback': callback
@@ -1608,7 +1639,7 @@ export default function ClothesCloset2026({ garments }) {
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="three.min.js"></script>
-    <script src="main.js?v=6.8"></script>
+    <script src="main.js?v=6.9"></script>
     <script src="styles.js?v=2.4"></script>
 </body>
 </html>

@@ -1347,9 +1347,13 @@ Would you like to start a project inquiry right now?`;
 
             dispatchLeadToFirebase(leadObj);
 
-            // Trigger Google Ads Contact Conversion
+            // Trigger Google Ads Enhanced Conversion with in-page user_data
             if (typeof window.gtag_report_conversion === 'function') {
-                window.gtag_report_conversion();
+                window.gtag_report_conversion(null, {
+                    name: name,
+                    email: email,
+                    phone: phone
+                });
             }
 
             // Save lead locally for Admin Dashboard
@@ -1475,9 +1479,13 @@ Would you like to start a project inquiry right now?`;
 
             dispatchLeadToFirebase(leadObj);
 
-            // Trigger Google Ads Contact Conversion
+            // Trigger Google Ads Enhanced Conversion with in-page user_data
             if (typeof window.gtag_report_conversion === 'function') {
-                window.gtag_report_conversion();
+                window.gtag_report_conversion(null, {
+                    name: name,
+                    email: email,
+                    phone: phone
+                });
             }
 
             try {
