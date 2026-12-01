@@ -1741,18 +1741,18 @@ Would you like to start a project inquiry right now?`;
                                 <label>Which Service Are You Looking For? *</label>
                                 <input type="hidden" id="six-sec-service" value="Website & SaaS Development">
                                 <div class="six-sec-service-grid" id="six-sec-service-grid">
-                                    <button type="button" class="six-sec-svc-chip active" data-val="Website & SaaS Development">Website &amp; SaaS</button>
-                                    <button type="button" class="six-sec-svc-chip" data-val="Mobile App (iOS & Android)">Mobile App (iOS/Android)</button>
-                                    <button type="button" class="six-sec-svc-chip" data-val="Social Media & Paid Ads">Social Media &amp; Ads</button>
-                                    <button type="button" class="six-sec-svc-chip" data-val="Customized Design & UI/UX">Customized Design</button>
+                                    <button type="button" class="six-sec-svc-chip active" data-val="Website & SaaS Development">Web &amp; SaaS</button>
+                                    <button type="button" class="six-sec-svc-chip" data-val="Mobile App (iOS & Android)">Mobile App</button>
+                                    <button type="button" class="six-sec-svc-chip" data-val="Social Media & Paid Ads">Social &amp; Ads</button>
+                                    <button type="button" class="six-sec-svc-chip" data-val="Customized Design & UI/UX">Custom Design</button>
                                 </div>
                             </div>
                             <div class="six-sec-error" id="six-sec-error"></div>
                             <button type="submit" class="six-sec-submit-btn">
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
-                                <span>Send to WhatsApp &amp; Get Free Quote</span>
+                                <span>Get Free Quote on WhatsApp &rarr;</span>
                             </button>
-                            <div class="six-sec-note">100% Free Consultation &bull; Direct Reply on +91 7676808068</div>
+                            <div class="six-sec-note">100% Free Consultation &bull; <span style="white-space:nowrap;">+91 7676808068</span></div>
                         </form>
                     </div>
                     <div id="six-sec-success-view" class="six-sec-success-box" style="display:none;">
