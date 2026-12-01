@@ -172,7 +172,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
     <!-- CSS Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=6.8">
+    <link rel="stylesheet" href="style.css?v=6.9">
 
     <!-- Meta Pixel Code -->
     <script>
@@ -546,6 +546,275 @@
 
     <!-- MAIN CONTENT -->
     <main>
+
+        <!-- =================================================================== -->
+        <!-- DEDICATED MOBILE-FIRST APP EXPERIENCE (Visible <= 768px only)       -->
+        <!-- Desktop layout below remains 100% untouched                         -->
+        <!-- =================================================================== -->
+        <section class="mobile-focused-experience" id="m-top" aria-label="ElavateX Mobile Studio">
+            <!-- 1. Mobile Action Hero -->
+            <div class="m-hero-card">
+                <div class="m-live-pill">
+                    <span class="m-live-dot"></span>
+                    <span>FREE CONSULTATION &amp; QUOTATION</span>
+                </div>
+                <h1 class="m-hero-title">
+                    Custom Websites, Apps &amp; <span class="hero-highlight-gradient">Bespoke Designs.</span>
+                </h1>
+                <p class="m-hero-sub">
+                    Explore our services, design styles, and completed live projects. Tap below to get a free consultation &amp; quote on WhatsApp.
+                </p>
+                <div class="m-hero-cta-row">
+                    <button type="button" class="m-btn-primary open-quick-quote-btn" data-service="Website &amp; SaaS Development">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span>Get Free Quote</span>
+                    </button>
+                    <a href="https://wa.me/917676808068?text=Hi%20ElavateX%2C%20I%20would%20like%20a%20free%20consultation%20and%20quotation." target="_blank" rel="noopener" class="m-btn-whatsapp">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+                <a href="tel:+917676808068" class="m-call-strip">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>Call Direct: <strong>+91 7676808068</strong></span>
+                </a>
+            </div>
+
+            <!-- 2. Services We Provide -->
+            <div class="m-block" id="m-services">
+                <div class="m-block-header">
+                    <span class="m-kicker">WHAT WE DO</span>
+                    <h2>Services We Provide</h2>
+                    <p>End-to-end engineering &amp; growth built from scratch for your business.</p>
+                </div>
+
+                <div class="m-services-list">
+                    <article class="m-service-card">
+                        <div class="m-service-top">
+                            <div class="m-svc-icon web">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </div>
+                            <div class="m-svc-copy">
+                                <h3>Website &amp; SaaS Development</h3>
+                                <p>Business websites, e-commerce, landing pages &amp; custom web apps built in Next.js &amp; React.</p>
+                            </div>
+                        </div>
+                        <div class="m-svc-actions">
+                            <a href="services/web-development.html" class="m-link-pill">Details &rarr;</a>
+                            <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="Website &amp; SaaS Development">Get Free Quote</button>
+                        </div>
+                    </article>
+
+                    <article class="m-service-card">
+                        <div class="m-service-top">
+                            <div class="m-svc-icon app">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
+                            </div>
+                            <div class="m-svc-copy">
+                                <h3>Mobile App Development</h3>
+                                <p>Smooth iOS &amp; Android apps using Flutter &amp; native stacks with Play Store &amp; App Store launch.</p>
+                            </div>
+                        </div>
+                        <div class="m-svc-actions">
+                            <a href="services/mobile-app-development.html" class="m-link-pill">Details &rarr;</a>
+                            <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="Mobile App (iOS &amp; Android)">Get Free Quote</button>
+                        </div>
+                    </article>
+
+                    <article class="m-service-card">
+                        <div class="m-service-top">
+                            <div class="m-svc-icon smm">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                            </div>
+                            <div class="m-svc-copy">
+                                <h3>Social Media &amp; Performance Ads</h3>
+                                <p>Instagram growth, reels production, Meta Ads &amp; Google lead generation campaigns.</p>
+                            </div>
+                        </div>
+                        <div class="m-svc-actions">
+                            <a href="services/social-media-management.html" class="m-link-pill">Details &rarr;</a>
+                            <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="Social Media &amp; Paid Ads">Get Free Quote</button>
+                        </div>
+                    </article>
+
+                    <article class="m-service-card highlight">
+                        <div class="m-service-top">
+                            <div class="m-svc-icon custom">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            </div>
+                            <div class="m-svc-copy">
+                                <h3>Customized Designs &amp; UI/UX</h3>
+                                <p>100% tailor-made layouts engineered around your brand identity, colors, and target buyers.</p>
+                            </div>
+                        </div>
+                        <div class="m-svc-actions">
+                            <a href="styles.html" class="m-link-pill">View Styles &rarr;</a>
+                            <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="Customized Design &amp; UI/UX">Request Custom</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- 3. Styles & Customized Designs -->
+            <div class="m-block" id="m-styles">
+                <div class="m-block-header">
+                    <span class="m-kicker">STYLES &amp; CUSTOMIZATION</span>
+                    <h2>Design Styles &amp; Customized Builds</h2>
+                    <p>Pick from 18+ modern styles or request a 100% bespoke design made exclusively for your business.</p>
+                </div>
+
+                <div class="m-styles-grid">
+                    <div class="m-style-chip">
+                        <strong>Bento &amp; SaaS UI</strong>
+                        <span>Clean dashboards &amp; modern tech</span>
+                    </div>
+                    <div class="m-style-chip">
+                        <strong>Glassmorphism</strong>
+                        <span>Frosted depth &amp; sleek cards</span>
+                    </div>
+                    <div class="m-style-chip">
+                        <strong>Luxury Editorial</strong>
+                        <span>Real estate, clinics &amp; advisory</span>
+                    </div>
+                    <div class="m-style-chip">
+                        <strong>Dark Cyber &amp; 3D</strong>
+                        <span>AI startups, gaming &amp; studios</span>
+                    </div>
+                    <div class="m-style-chip">
+                        <strong>Minimalist Fast UI</strong>
+                        <span>Ultra-fast conversion landing pages</span>
+                    </div>
+                    <div class="m-style-chip m-style-chip-custom">
+                        <strong>100% Custom Design</strong>
+                        <span>Built from zero to match your vision</span>
+                    </div>
+                </div>
+
+                <div class="m-styles-cta-box">
+                    <a href="styles.html" class="m-btn-secondary">
+                        <span>Explore All 18 Live Design Styles</span>
+                        <span>&rarr;</span>
+                    </a>
+                    <button type="button" class="m-btn-outline-accent open-quick-quote-btn" data-service="Customized Design &amp; UI/UX">
+                        <span>Need a Customized Design? Ask Free Quote</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. Projects Done (Completed Live Work) -->
+            <div class="m-block" id="m-projects">
+                <div class="m-block-header m-header-flex">
+                    <div>
+                        <span class="m-kicker">COMPLETED PROJECTS</span>
+                        <h2>Projects We Have Done</h2>
+                    </div>
+                    <span class="m-swipe-hint">Swipe &rarr;</span>
+                </div>
+
+                <div class="m-projects-carousel">
+                    <div class="m-project-slide">
+                        <div class="m-proj-thumb">
+                            <img src="azaleaconsultancy_preview.jpg" alt="Azalea Tourism and Consultancy website" loading="lazy">
+                            <span class="m-proj-badge">Global Advisory</span>
+                        </div>
+                        <div class="m-proj-info">
+                            <h3>Azalea Tourism &amp; Consultancy</h3>
+                            <p>Visa assessment portal, GCC migration funnels &amp; WhatsApp inquiry routing.</p>
+                            <div class="m-proj-links">
+                                <a href="https://azaleaconsultancy.com" target="_blank" rel="noopener" class="m-proj-live">Visit Live &nearr;</a>
+                                <button type="button" class="m-proj-similar open-quick-quote-btn" data-service="Website &amp; SaaS Development">Build Similar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m-project-slide">
+                        <div class="m-proj-thumb">
+                            <img src="hellobotz_preview.jpg" alt="HelloBotz WhatsApp SaaS Platform" loading="lazy">
+                            <span class="m-proj-badge">WhatsApp SaaS</span>
+                        </div>
+                        <div class="m-proj-info">
+                            <h3>HelloBotz Platform</h3>
+                            <p>Automated Meta Cloud WhatsApp broadcast SaaS &amp; multi-agent support inbox.</p>
+                            <div class="m-proj-links">
+                                <a href="https://hellobotz.com" target="_blank" rel="noopener" class="m-proj-live">Visit Live &nearr;</a>
+                                <button type="button" class="m-proj-similar open-quick-quote-btn" data-service="Website &amp; SaaS Development">Build Similar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m-project-slide">
+                        <div class="m-proj-thumb">
+                            <img src="theeduconsultant_preview.jpg" alt="The Edu Consultant Portal" loading="lazy">
+                            <span class="m-proj-badge">EdTech Network</span>
+                        </div>
+                        <div class="m-proj-info">
+                            <h3>The Edu Consultant</h3>
+                            <p>Multi-domain admissions discovery portal across Bengaluru &amp; global study abroad.</p>
+                            <div class="m-proj-links">
+                                <a href="https://theeduconsultant.com" target="_blank" rel="noopener" class="m-proj-live">Visit Live &nearr;</a>
+                                <button type="button" class="m-proj-similar open-quick-quote-btn" data-service="Website &amp; SaaS Development">Build Similar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m-project-slide">
+                        <div class="m-proj-thumb">
+                            <img src="traitinnovation_preview.jpg" alt="TRAIT Innovation AI Platform" loading="lazy">
+                            <span class="m-proj-badge">Enterprise AI</span>
+                        </div>
+                        <div class="m-proj-info">
+                            <h3>TRAIT Innovation</h3>
+                            <p>Deep-tech AI engineering platform with 3D WebGL visuals &amp; legal AI workflows.</p>
+                            <div class="m-proj-links">
+                                <a href="https://traitinnovation.com" target="_blank" rel="noopener" class="m-proj-live">Visit Live &nearr;</a>
+                                <button type="button" class="m-proj-similar open-quick-quote-btn" data-service="Customized Design &amp; UI/UX">Build Similar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="m-project-slide">
+                        <div class="m-proj-thumb">
+                            <img src="shelterhunt_preview.jpg" alt="Shelter Hunt Real Estate Portal" loading="lazy">
+                            <span class="m-proj-badge">Real Estate</span>
+                        </div>
+                        <div class="m-proj-info">
+                            <h3>Shelter Hunt Consultants</h3>
+                            <p>Mobile-optimized property discovery &amp; instant WhatsApp lead routing platform.</p>
+                            <div class="m-proj-links">
+                                <a href="https://shelterhuntconsultants.com" target="_blank" rel="noopener" class="m-proj-live">Visit Live &nearr;</a>
+                                <button type="button" class="m-proj-similar open-quick-quote-btn" data-service="Mobile App (iOS &amp; Android)">Build Similar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Mobile Direct Free Consultation & WhatsApp Quotation Form -->
+            <div class="m-block" id="m-quote">
+                <div class="m-quote-card">
+                    <div class="m-quote-head">
+                        <span class="m-kicker">DIRECT WHATSAPP DESK</span>
+                        <h2>Request Free Consultation &amp; Quote</h2>
+                        <p>Fill these 3 quick details—your inquiry goes straight to our WhatsApp.</p>
+                    </div>
+                    <form id="mobile-inline-quote-form" class="m-quote-form">
+                        <input type="text" id="m-inp-name" class="m-form-control" placeholder="Your Full Name *" required>
+                        <input type="tel" id="m-inp-phone" class="m-form-control" inputmode="numeric" placeholder="Mobile / WhatsApp Number *" required>
+                        <select id="m-inp-service" class="m-form-control" required>
+                            <option value="Website & SaaS Development">Service: Website &amp; SaaS Development</option>
+                            <option value="Mobile App (iOS & Android)">Service: Mobile App (iOS &amp; Android)</option>
+                            <option value="Social Media & Paid Ads">Service: Social Media &amp; Paid Ads</option>
+                            <option value="Customized Design & UI/UX">Service: Customized Design &amp; UI/UX</option>
+                        </select>
+                        <button type="submit" class="m-btn-whatsapp-submit">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+                            <span>Send on WhatsApp for Free Quote</span>
+                        </button>
+                        <div id="m-quote-status" class="m-quote-status" style="display:none;"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
 
         <!-- =================================================================== -->
         <!-- HERO SECTION                                                        -->
@@ -1972,7 +2241,7 @@
     <!-- GSAP Libraries CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <!-- JS Script -->
-    <script src="main.js?v=6.9"></script>
+    <script src="main.js?v=7.0"></script>
 
     <!-- MOBILE BOTTOM DOCK (Sticky ergonomic touch navigation on mobile) -->
     <nav class="mobile-bottom-dock" id="mobile-bottom-dock" aria-label="Mobile Navigation Dock">

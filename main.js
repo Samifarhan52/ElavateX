@@ -1564,12 +1564,20 @@ Would you like to start a project inquiry right now?`;
         const dockItems = document.querySelectorAll('.mobile-bottom-dock .dock-item[data-dock]');
         if (dockItems.length > 0) {
             const scrollPos = window.scrollY + 200;
-            const sections = [
-                { id: 'hero', key: 'home' },
-                { id: 'services', key: 'services' },
-                { id: 'portfolio', key: 'portfolio' },
-                { id: 'contact', key: 'contact' }
-            ];
+            const useMobileSections = window.innerWidth <= 768 && document.getElementById('m-top');
+            const sections = useMobileSections
+                ? [
+                    { id: 'm-top', key: 'home' },
+                    { id: 'm-services', key: 'services' },
+                    { id: 'm-projects', key: 'portfolio' },
+                    { id: 'm-quote', key: 'contact' }
+                  ]
+                : [
+                    { id: 'hero', key: 'home' },
+                    { id: 'services', key: 'services' },
+                    { id: 'portfolio', key: 'portfolio' },
+                    { id: 'contact', key: 'contact' }
+                  ];
 
             let currentKey = 'home';
             sections.forEach(sec => {
@@ -1588,6 +1596,276 @@ Would you like to start a project inquiry right now?`;
             });
         }
     }, { passive: true });
+
+    // Route desktop hash links (#hero, #services, #portfolio, #contact) to mobile sections on <= 768px
+    document.addEventListener('click', (e) => {
+        if (window.innerWidth > 768 || !document.getElementById('m-top')) return;
+        const anchor = e.target.closest('a[href^="#"]');
+        if (!anchor) return;
+        const mobileTargetMap = {
+            '#hero': '#m-top',
+            '#services': '#m-services',
+            '#portfolio': '#m-projects',
+            '#contact': '#m-quote'
+        };
+        const mappedSelector = mobileTargetMap[anchor.getAttribute('href')];
+        if (!mappedSelector) return;
+        const targetEl = document.querySelector(mappedSelector);
+        if (targetEl) {
+            e.preventDefault();
+            closeMobileDrawer();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    // ----------------------------------------------------------------------
+    // 10b. Shared WhatsApp Free Consultation & Quotation Lead Dispatcher
+    // ----------------------------------------------------------------------
+    function dispatchWhatsAppQuickQuote({ name, phone, service, sourceLabel }) {
+        const cleanDigits = String(phone || '').replace(/\D/g, '');
+        if (!name || name.trim().length < 2) {
+            return { ok: false, error: 'Please enter your name.' };
+        }
+        if (cleanDigits.length < 10 || cleanDigits.length > 15) {
+            return { ok: false, error: 'Please enter a valid 10-digit mobile number.' };
+        }
+
+        const cleanName = name.trim();
+        const cleanService = (service || 'Website & SaaS Development').trim();
+        const viewMode = window.innerWidth <= 768 ? 'Mobile View' : 'Desktop View';
+
+        const leadObj = {
+            id: Date.now(),
+            name: cleanName,
+            phone: cleanDigits,
+            email: 'N/A',
+            service: cleanService,
+            channel: sourceLabel || `6-Sec Free Quote Popup (${viewMode})`,
+            timestamp: new Date().toLocaleString()
+        };
+
+        dispatchLeadToFirebase(leadObj);
+
+        if (typeof window.gtag_report_conversion === 'function') {
+            window.gtag_report_conversion(null, { name: cleanName, phone: cleanDigits });
+        }
+
+        try {
+            const storedLeads = JSON.parse(localStorage.getItem('elavatex_leads') || '[]');
+            storedLeads.unshift(leadObj);
+            localStorage.setItem('elavatex_leads', JSON.stringify(storedLeads));
+        } catch (err) {
+            console.error('Lead storage error:', err);
+        }
+
+        const waText = encodeURIComponent(
+            `*Free Consultation & Quotation Request (ElavateX.com)*\n\n` +
+            `*Name:* ${cleanName}\n` +
+            `*Mobile Number:* ${cleanDigits}\n` +
+            `*Service Looking For:* ${cleanService}\n` +
+            `*Source:* ${leadObj.channel}\n\n` +
+            `Hi ElavateX, please contact me with a free consultation and quotation.`
+        );
+        const whatsappUrl = `https://wa.me/917676808068?text=${waText}`;
+
+        window.open(whatsappUrl, '_blank', 'noopener');
+        return { ok: true, whatsappUrl };
+    }
+
+    // Bind inline mobile quote form
+    const mobileInlineQuoteForm = document.getElementById('mobile-inline-quote-form');
+    if (mobileInlineQuoteForm) {
+        const mPhoneInp = document.getElementById('m-inp-phone');
+        if (mPhoneInp) {
+            mPhoneInp.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 15);
+            });
+        }
+        mobileInlineQuoteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const statusEl = document.getElementById('m-quote-status');
+            const res = dispatchWhatsAppQuickQuote({
+                name: (document.getElementById('m-inp-name') || {}).value,
+                phone: (mPhoneInp || {}).value,
+                service: (document.getElementById('m-inp-service') || {}).value,
+                sourceLabel: 'Mobile Direct Quote Card'
+            });
+            if (!res.ok) {
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.color = '#fca5a5';
+                    statusEl.textContent = res.error;
+                }
+                return;
+            }
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.style.color = '#34d399';
+                statusEl.innerHTML = `Opening WhatsApp... <a href="${res.whatsappUrl}" target="_blank" rel="noopener" style="color:#ffffff;text-decoration:underline;">Tap here if not redirected</a>`;
+            }
+        });
+    }
+
+    // ----------------------------------------------------------------------
+    // 10c. 6-Second Auto-Popup: Free Consultation & Quotation -> WhatsApp
+    // ----------------------------------------------------------------------
+    function initSixSecLeadPopup() {
+        let backdrop = document.getElementById('six-sec-lead-modal');
+        if (!backdrop) {
+            backdrop = document.createElement('div');
+            backdrop.id = 'six-sec-lead-modal';
+            backdrop.className = 'six-sec-modal-backdrop';
+            backdrop.setAttribute('role', 'dialog');
+            backdrop.setAttribute('aria-modal', 'true');
+            backdrop.setAttribute('aria-hidden', 'true');
+            backdrop.innerHTML = `
+                <div class="six-sec-modal-card">
+                    <button type="button" class="six-sec-close-btn" id="six-sec-close-btn" aria-label="Close popup">&times;</button>
+                    <div id="six-sec-form-view">
+                        <div class="six-sec-badge">
+                            <span class="six-sec-badge-dot"></span>
+                            <span>FREE CONSULTATION &amp; QUOTATION</span>
+                        </div>
+                        <h3 class="six-sec-title">Get Your Free Consultation &amp; Custom Quote</h3>
+                        <p class="six-sec-subtitle">Share your name, mobile number, and required service — we'll contact you directly on WhatsApp with a free quotation.</p>
+                        <form id="six-sec-lead-form" class="six-sec-form" novalidate>
+                            <div class="six-sec-field">
+                                <label for="six-sec-name">Your Name *</label>
+                                <input type="text" id="six-sec-name" class="six-sec-input" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="six-sec-field">
+                                <label for="six-sec-phone">Mobile / WhatsApp Number *</label>
+                                <input type="tel" id="six-sec-phone" class="six-sec-input" inputmode="numeric" placeholder="Enter 10-digit mobile number" required>
+                            </div>
+                            <div class="six-sec-field">
+                                <label>Which Service Are You Looking For? *</label>
+                                <input type="hidden" id="six-sec-service" value="Website & SaaS Development">
+                                <div class="six-sec-service-grid" id="six-sec-service-grid">
+                                    <button type="button" class="six-sec-svc-chip active" data-val="Website & SaaS Development">Website &amp; SaaS</button>
+                                    <button type="button" class="six-sec-svc-chip" data-val="Mobile App (iOS & Android)">Mobile App (iOS/Android)</button>
+                                    <button type="button" class="six-sec-svc-chip" data-val="Social Media & Paid Ads">Social Media &amp; Ads</button>
+                                    <button type="button" class="six-sec-svc-chip" data-val="Customized Design & UI/UX">Customized Design</button>
+                                </div>
+                            </div>
+                            <div class="six-sec-error" id="six-sec-error"></div>
+                            <button type="submit" class="six-sec-submit-btn">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+                                <span>Send to WhatsApp &amp; Get Free Quote</span>
+                            </button>
+                            <div class="six-sec-note">100% Free Consultation &bull; Direct Reply on +91 7676808068</div>
+                        </form>
+                    </div>
+                    <div id="six-sec-success-view" class="six-sec-success-box" style="display:none;">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>
+                        <h4>Sending to ElavateX WhatsApp!</h4>
+                        <p>Thank you. Our team has received your request and will contact you shortly with a free consultation &amp; quotation.</p>
+                        <a id="six-sec-wa-fallback" href="https://wa.me/917676808068" target="_blank" rel="noopener" class="six-sec-submit-btn" style="text-decoration:none;">Open WhatsApp Now &rarr;</a>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(backdrop);
+        }
+
+        const closeBtn = document.getElementById('six-sec-close-btn');
+        const form = document.getElementById('six-sec-lead-form');
+        const phoneInputEl = document.getElementById('six-sec-phone');
+        const serviceInputEl = document.getElementById('six-sec-service');
+        const serviceChips = backdrop.querySelectorAll('.six-sec-svc-chip');
+        const errorEl = document.getElementById('six-sec-error');
+        const formView = document.getElementById('six-sec-form-view');
+        const successView = document.getElementById('six-sec-success-view');
+        const waFallback = document.getElementById('six-sec-wa-fallback');
+
+        let hasInteractedOrSubmitted = false;
+
+        function selectService(val) {
+            if (!val) return;
+            serviceInputEl.value = val;
+            serviceChips.forEach(chip => {
+                chip.classList.toggle('active', chip.getAttribute('data-val') === val);
+            });
+        }
+
+        function openSixSecModal(preselectService) {
+            if (formView && successView) {
+                formView.style.display = 'block';
+                successView.style.display = 'none';
+            }
+            if (errorEl) errorEl.style.display = 'none';
+            if (preselectService) selectService(preselectService);
+            backdrop.classList.add('open');
+            backdrop.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeSixSecModal() {
+            hasInteractedOrSubmitted = true;
+            backdrop.classList.remove('open');
+            backdrop.setAttribute('aria-hidden', 'true');
+        }
+
+        serviceChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                selectService(chip.getAttribute('data-val'));
+            });
+        });
+
+        if (phoneInputEl) {
+            phoneInputEl.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 15);
+            });
+        }
+
+        if (closeBtn) closeBtn.addEventListener('click', closeSixSecModal);
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeSixSecModal();
+        });
+
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('.open-quick-quote-btn');
+            if (trigger) {
+                e.preventDefault();
+                openSixSecModal(trigger.getAttribute('data-service'));
+            }
+        });
+
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const res = dispatchWhatsAppQuickQuote({
+                    name: (document.getElementById('six-sec-name') || {}).value,
+                    phone: (phoneInputEl || {}).value,
+                    service: (serviceInputEl || {}).value,
+                    sourceLabel: '6-Sec Free Quote Popup'
+                });
+                if (!res.ok) {
+                    if (errorEl) {
+                        errorEl.textContent = res.error;
+                        errorEl.style.display = 'block';
+                    }
+                    return;
+                }
+                hasInteractedOrSubmitted = true;
+                if (waFallback) waFallback.href = res.whatsappUrl;
+                if (formView && successView) {
+                    formView.style.display = 'none';
+                    successView.style.display = 'block';
+                }
+            });
+        }
+
+        // Trigger automatically exactly 6 seconds after visitor lands (skip dedicated /contact page)
+        const path = window.location.pathname.toLowerCase();
+        const isContactPage = path.includes('/contact');
+        if (!isContactPage) {
+            setTimeout(() => {
+                const otherModalOpen = document.querySelector('dialog[open]') || document.querySelector('.chat-drawer.open');
+                if (!hasInteractedOrSubmitted && !otherModalOpen) {
+                    openSixSecModal();
+                }
+            }, 6000);
+        }
+    }
+    initSixSecLeadPopup();
 
     function openMobileDrawer() {
         if (mobileDrawer) {
