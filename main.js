@@ -1623,35 +1623,125 @@ Would you like to start a project inquiry right now?`;
     });
 
     // ----------------------------------------------------------------------
-    // 10b. Shared WhatsApp Free Consultation & Quotation Lead Dispatcher
+    // 10b. Shared Professional Consultation Form Builder & WhatsApp Dispatcher
+    // Collects: Name, Mobile, Email, Services (incl. SEO & Google Ads),
+    // Connection Mode (Call / Direct Meeting), Preferred Date & Timing
     // ----------------------------------------------------------------------
-    function dispatchWhatsAppQuickQuote({ name, phone, service, sourceLabel }) {
+    const CONSULTATION_SERVICES = [
+        { label: 'Web & SaaS', val: 'Website & SaaS Development' },
+        { label: 'Mobile App', val: 'Mobile App (iOS & Android)' },
+        { label: 'Social Media', val: 'Social Media & Paid Ads' },
+        { label: 'SEO Growth', val: 'SEO (Search Engine Optimization)' },
+        { label: 'Google Ads', val: 'Google Ads & Lead Campaigns' },
+        { label: 'Custom Design', val: 'Customized Design & UI/UX' }
+    ];
+
+    function getTodayDateISO() {
+        return new Date().toLocaleDateString('en-CA');
+    }
+
+    function buildProfessionalConsultationMarkup(prefix, defaultService, submitLabel) {
+        const todayISO = getTodayDateISO();
+        const chipsHtml = CONSULTATION_SERVICES.map((svc, idx) => {
+            const isDefault = defaultService
+                ? svc.val.toLowerCase().includes(defaultService.toLowerCase()) || defaultService.toLowerCase().includes(svc.label.toLowerCase())
+                : idx === 0;
+            return `<button type="button" class="pro-svc-chip${isDefault ? ' active' : ''}" data-val="${svc.val}">${svc.label}</button>`;
+        }).join('');
+
+        return `
+            <div class="pro-field">
+                <label for="${prefix}-name">Full Name *</label>
+                <input type="text" id="${prefix}-name" class="pro-input" placeholder="Enter your full name" required>
+            </div>
+            <div class="pro-field">
+                <label for="${prefix}-phone">Mobile / WhatsApp Number *</label>
+                <input type="tel" id="${prefix}-phone" class="pro-input" inputmode="numeric" placeholder="Enter 10-digit mobile number" required>
+            </div>
+            <div class="pro-field">
+                <label for="${prefix}-email">Email ID *</label>
+                <input type="email" id="${prefix}-email" class="pro-input" placeholder="you@company.com" required>
+            </div>
+            <div class="pro-field">
+                <label>Services Looking For (Select one or more) *</label>
+                <div class="pro-svc-grid" id="${prefix}-service-grid">${chipsHtml}</div>
+            </div>
+            <div class="pro-field">
+                <label>How Would You Like to Connect? *</label>
+                <div class="pro-connect-grid" id="${prefix}-connect-grid">
+                    <button type="button" class="pro-connect-btn active" data-val="Phone Call">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>Phone Call</span>
+                    </button>
+                    <button type="button" class="pro-connect-btn" data-val="Direct Meeting">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>Direct Meeting</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pro-timing-grid">
+                <div class="pro-field">
+                    <label for="${prefix}-date">Preferred Date *</label>
+                    <input type="date" id="${prefix}-date" class="pro-input" min="${todayISO}" value="${todayISO}" required>
+                </div>
+                <div class="pro-field">
+                    <label for="${prefix}-time">Preferred Timing *</label>
+                    <select id="${prefix}-time" class="pro-input" required>
+                        <option value="Morning (10 AM - 1 PM)">Morning (10 AM - 1 PM)</option>
+                        <option value="Afternoon (2 PM - 5 PM)">Afternoon (2 PM - 5 PM)</option>
+                        <option value="Evening (6 PM - 9 PM)">Evening (6 PM - 9 PM)</option>
+                        <option value="Flexible / Anytime">Flexible / Anytime</option>
+                    </select>
+                </div>
+            </div>
+            <div class="pro-form-error" id="${prefix}-error"></div>
+            <button type="submit" class="six-sec-submit-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+                <span>${submitLabel || 'Book Free Consultation on WhatsApp &rarr;'}</span>
+            </button>
+        `;
+    }
+
+    function dispatchWhatsAppQuickQuote({ name, phone, email, services, connectVia, preferredDate, preferredTime, sourceLabel }) {
         const cleanDigits = String(phone || '').replace(/\D/g, '');
+        const cleanEmail = String(email || '').trim().toLowerCase();
         if (!name || name.trim().length < 2) {
-            return { ok: false, error: 'Please enter your name.' };
+            return { ok: false, error: 'Please enter your full name.' };
         }
         if (cleanDigits.length < 10 || cleanDigits.length > 15) {
             return { ok: false, error: 'Please enter a valid 10-digit mobile number.' };
         }
+        if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+            return { ok: false, error: 'Please enter a valid email address.' };
+        }
+        if (!services || services.length === 0) {
+            return { ok: false, error: 'Please select at least one service.' };
+        }
 
         const cleanName = name.trim();
-        const cleanService = (service || 'Website & SaaS Development').trim();
+        const cleanServiceList = Array.isArray(services) ? services.join(', ') : String(services);
+        const cleanConnect = connectVia || 'Phone Call';
+        const cleanDate = preferredDate || getTodayDateISO();
+        const cleanTime = preferredTime || 'Flexible / Anytime';
         const viewMode = window.innerWidth <= 768 ? 'Mobile View' : 'Desktop View';
 
         const leadObj = {
             id: Date.now(),
             name: cleanName,
             phone: cleanDigits,
-            email: 'N/A',
-            service: cleanService,
-            channel: sourceLabel || `6-Sec Free Quote Popup (${viewMode})`,
+            email: cleanEmail,
+            service: cleanServiceList,
+            connectVia: cleanConnect,
+            date: cleanDate,
+            timeSlot: cleanTime,
+            channel: sourceLabel || `Consultation Form (${viewMode})`,
             timestamp: new Date().toLocaleString()
         };
 
         dispatchLeadToFirebase(leadObj);
 
         if (typeof window.gtag_report_conversion === 'function') {
-            window.gtag_report_conversion(null, { name: cleanName, phone: cleanDigits });
+            window.gtag_report_conversion(null, { name: cleanName, email: cleanEmail, phone: cleanDigits });
         }
 
         try {
@@ -1666,9 +1756,12 @@ Would you like to start a project inquiry right now?`;
             `*Free Consultation & Quotation Request (ElavateX.com)*\n\n` +
             `*Name:* ${cleanName}\n` +
             `*Mobile Number:* ${cleanDigits}\n` +
-            `*Service Looking For:* ${cleanService}\n` +
+            `*Email ID:* ${cleanEmail}\n` +
+            `*Service(s) Needed:* ${cleanServiceList}\n` +
+            `*Connect Mode:* ${cleanConnect}\n` +
+            `*Preferred Timing:* ${cleanDate} • ${cleanTime}\n` +
             `*Source:* ${leadObj.channel}\n\n` +
-            `Hi ElavateX, please contact me with a free consultation and quotation.`
+            `Hi ElavateX, please schedule my free consultation and share a quotation.`
         );
         const whatsappUrl = `https://wa.me/917676808068?text=${waText}`;
 
@@ -1676,36 +1769,90 @@ Would you like to start a project inquiry right now?`;
         return { ok: true, whatsappUrl };
     }
 
-    // Bind inline mobile quote form
-    const mobileInlineQuoteForm = document.getElementById('mobile-inline-quote-form');
-    if (mobileInlineQuoteForm) {
-        const mPhoneInp = document.getElementById('m-inp-phone');
-        if (mPhoneInp) {
-            mPhoneInp.addEventListener('input', (e) => {
+    function wireConsultationForm(formEl, prefix, sourceLabel, onSuccess) {
+        if (!formEl) return;
+        const phoneInp = document.getElementById(`${prefix}-phone`);
+        const errorEl = document.getElementById(`${prefix}-error`);
+        const serviceChips = formEl.querySelectorAll('.pro-svc-chip');
+        const connectBtns = formEl.querySelectorAll('.pro-connect-btn');
+
+        // Ensure at least 1 service chip active
+        if (!formEl.querySelector('.pro-svc-chip.active') && serviceChips.length > 0) {
+            serviceChips[0].classList.add('active');
+        }
+
+        serviceChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                const activeCount = formEl.querySelectorAll('.pro-svc-chip.active').length;
+                if (chip.classList.contains('active') && activeCount <= 1) return;
+                chip.classList.toggle('active');
+            });
+        });
+
+        connectBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                connectBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        if (phoneInp) {
+            phoneInp.addEventListener('input', (e) => {
                 e.target.value = e.target.value.replace(/\D/g, '').slice(0, 15);
             });
         }
-        mobileInlineQuoteForm.addEventListener('submit', (e) => {
+
+        formEl.addEventListener('submit', (e) => {
             e.preventDefault();
-            const statusEl = document.getElementById('m-quote-status');
+            if (errorEl) errorEl.style.display = 'none';
+
+            const selectedServices = Array.from(formEl.querySelectorAll('.pro-svc-chip.active'))
+                .map(c => c.getAttribute('data-val'));
+            const activeConnect = formEl.querySelector('.pro-connect-btn.active');
+
             const res = dispatchWhatsAppQuickQuote({
-                name: (document.getElementById('m-inp-name') || {}).value,
-                phone: (mPhoneInp || {}).value,
-                service: (document.getElementById('m-inp-service') || {}).value,
-                sourceLabel: 'Mobile Direct Quote Card'
+                name: (document.getElementById(`${prefix}-name`) || {}).value,
+                phone: (phoneInp || {}).value,
+                email: (document.getElementById(`${prefix}-email`) || {}).value,
+                services: selectedServices,
+                connectVia: activeConnect ? activeConnect.getAttribute('data-val') : 'Phone Call',
+                preferredDate: (document.getElementById(`${prefix}-date`) || {}).value,
+                preferredTime: (document.getElementById(`${prefix}-time`) || {}).value,
+                sourceLabel
             });
+
             if (!res.ok) {
-                if (statusEl) {
-                    statusEl.style.display = 'block';
-                    statusEl.style.color = '#fca5a5';
-                    statusEl.textContent = res.error;
+                if (errorEl) {
+                    errorEl.textContent = res.error;
+                    errorEl.style.display = 'block';
                 }
                 return;
             }
-            if (statusEl) {
-                statusEl.style.display = 'block';
-                statusEl.style.color = '#34d399';
-                statusEl.innerHTML = `Opening WhatsApp... <a href="${res.whatsappUrl}" target="_blank" rel="noopener" style="color:#ffffff;text-decoration:underline;">Tap here if not redirected</a>`;
+            if (typeof onSuccess === 'function') onSuccess(res);
+        });
+    }
+
+    // Hydrate & bind unified professional form on all inline mobile quote sections
+    const mobileInlineQuoteForm = document.getElementById('mobile-inline-quote-form');
+    if (mobileInlineQuoteForm) {
+        const existingSelect = document.getElementById('m-inp-service');
+        const defaultSvc = existingSelect ? existingSelect.value : 'Website & SaaS Development';
+        const statusEl = document.getElementById('m-quote-status');
+
+        mobileInlineQuoteForm.className = 'pro-consult-form';
+        mobileInlineQuoteForm.setAttribute('novalidate', 'true');
+        mobileInlineQuoteForm.innerHTML = buildProfessionalConsultationMarkup(
+            'm-pro',
+            defaultSvc,
+            'Book Free Consultation on WhatsApp &rarr;'
+        ) + '<div id="m-quote-status" class="m-quote-status" style="display:none;"></div>';
+
+        const hydratedStatus = document.getElementById('m-quote-status') || statusEl;
+        wireConsultationForm(mobileInlineQuoteForm, 'm-pro', 'Mobile Consultation Form', (res) => {
+            if (hydratedStatus) {
+                hydratedStatus.style.display = 'block';
+                hydratedStatus.style.color = '#34d399';
+                hydratedStatus.innerHTML = `Opening WhatsApp... <a href="${res.whatsappUrl}" target="_blank" rel="noopener" style="color:#ffffff;text-decoration:underline;">Tap here if not redirected</a>`;
             }
         });
     }
@@ -1730,39 +1877,17 @@ Would you like to start a project inquiry right now?`;
                             <span class="six-sec-badge-dot"></span>
                             <span>FREE CONSULTATION &amp; QUOTATION</span>
                         </div>
-                        <h3 class="six-sec-title">Get Your Free Consultation &amp; Custom Quote</h3>
-                        <p class="six-sec-subtitle">Share your name, mobile number, and required service — we'll contact you directly on WhatsApp with a free quotation.</p>
-                        <form id="six-sec-lead-form" class="six-sec-form" novalidate>
-                            <div class="six-sec-field">
-                                <label for="six-sec-name">Your Name *</label>
-                                <input type="text" id="six-sec-name" class="six-sec-input" placeholder="Enter your full name" required>
-                            </div>
-                            <div class="six-sec-field">
-                                <label for="six-sec-phone">Mobile / WhatsApp Number *</label>
-                                <input type="tel" id="six-sec-phone" class="six-sec-input" inputmode="numeric" placeholder="Enter 10-digit mobile number" required>
-                            </div>
-                            <div class="six-sec-field">
-                                <label>Which Service Are You Looking For? *</label>
-                                <input type="hidden" id="six-sec-service" value="Website & SaaS Development">
-                                <div class="six-sec-service-grid" id="six-sec-service-grid">
-                                    <button type="button" class="six-sec-svc-chip active" data-val="Website & SaaS Development">Web &amp; SaaS</button>
-                                    <button type="button" class="six-sec-svc-chip" data-val="Mobile App (iOS & Android)">Mobile App</button>
-                                    <button type="button" class="six-sec-svc-chip" data-val="Social Media & Paid Ads">Social &amp; Ads</button>
-                                    <button type="button" class="six-sec-svc-chip" data-val="Customized Design & UI/UX">Custom Design</button>
-                                </div>
-                            </div>
-                            <div class="six-sec-error" id="six-sec-error"></div>
-                            <button type="submit" class="six-sec-submit-btn">
-                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
-                                <span>Get Free Quote on WhatsApp &rarr;</span>
-                            </button>
+                        <h3 class="six-sec-title">Get Your Free Consultation &amp; Quote</h3>
+                        <p class="six-sec-subtitle">Tell us your contact info, required services, and preferred time — we will connect on your chosen mode.</p>
+                        <form id="six-sec-lead-form" class="pro-consult-form" novalidate>
+                            ${buildProfessionalConsultationMarkup('six-sec', 'Website & SaaS Development', 'Send & Book Consultation on WhatsApp &rarr;')}
                             <div class="six-sec-note">100% Free Consultation &bull; <span style="white-space:nowrap;">+91 7676808068</span></div>
                         </form>
                     </div>
                     <div id="six-sec-success-view" class="six-sec-success-box" style="display:none;">
                         <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>
-                        <h4>Sending to ElavateX WhatsApp!</h4>
-                        <p>Thank you. Our team has received your request and will contact you shortly with a free consultation &amp; quotation.</p>
+                        <h4>Consultation Request Ready!</h4>
+                        <p>Thank you. Your preferred connection mode and timing are sent—our team will contact you shortly.</p>
                         <a id="six-sec-wa-fallback" href="https://wa.me/917676808068" target="_blank" rel="noopener" class="six-sec-submit-btn" style="text-decoration:none;">Open WhatsApp Now &rarr;</a>
                     </div>
                 </div>
@@ -1772,22 +1897,22 @@ Would you like to start a project inquiry right now?`;
 
         const closeBtn = document.getElementById('six-sec-close-btn');
         const form = document.getElementById('six-sec-lead-form');
-        const phoneInputEl = document.getElementById('six-sec-phone');
-        const serviceInputEl = document.getElementById('six-sec-service');
-        const serviceChips = backdrop.querySelectorAll('.six-sec-svc-chip');
-        const errorEl = document.getElementById('six-sec-error');
         const formView = document.getElementById('six-sec-form-view');
         const successView = document.getElementById('six-sec-success-view');
         const waFallback = document.getElementById('six-sec-wa-fallback');
 
         let hasInteractedOrSubmitted = false;
 
-        function selectService(val) {
-            if (!val) return;
-            serviceInputEl.value = val;
-            serviceChips.forEach(chip => {
-                chip.classList.toggle('active', chip.getAttribute('data-val') === val);
+        function selectServiceSingle(val) {
+            if (!val || !form) return;
+            const chips = form.querySelectorAll('.pro-svc-chip');
+            let matched = false;
+            chips.forEach(c => {
+                const isMatch = c.getAttribute('data-val').toLowerCase().includes(val.toLowerCase()) || val.toLowerCase().includes(c.textContent.trim().toLowerCase());
+                c.classList.toggle('active', isMatch);
+                if (isMatch) matched = true;
             });
+            if (!matched && chips[0]) chips[0].classList.add('active');
         }
 
         function openSixSecModal(preselectService) {
@@ -1795,8 +1920,9 @@ Would you like to start a project inquiry right now?`;
                 formView.style.display = 'block';
                 successView.style.display = 'none';
             }
-            if (errorEl) errorEl.style.display = 'none';
-            if (preselectService) selectService(preselectService);
+            const errEl = document.getElementById('six-sec-error');
+            if (errEl) errEl.style.display = 'none';
+            if (preselectService) selectServiceSingle(preselectService);
             backdrop.classList.add('open');
             backdrop.setAttribute('aria-hidden', 'false');
         }
@@ -1805,18 +1931,6 @@ Would you like to start a project inquiry right now?`;
             hasInteractedOrSubmitted = true;
             backdrop.classList.remove('open');
             backdrop.setAttribute('aria-hidden', 'true');
-        }
-
-        serviceChips.forEach(chip => {
-            chip.addEventListener('click', () => {
-                selectService(chip.getAttribute('data-val'));
-            });
-        });
-
-        if (phoneInputEl) {
-            phoneInputEl.addEventListener('input', (e) => {
-                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 15);
-            });
         }
 
         if (closeBtn) closeBtn.addEventListener('click', closeSixSecModal);
@@ -1832,30 +1946,14 @@ Would you like to start a project inquiry right now?`;
             }
         });
 
-        if (form) {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const res = dispatchWhatsAppQuickQuote({
-                    name: (document.getElementById('six-sec-name') || {}).value,
-                    phone: (phoneInputEl || {}).value,
-                    service: (serviceInputEl || {}).value,
-                    sourceLabel: '6-Sec Free Quote Popup'
-                });
-                if (!res.ok) {
-                    if (errorEl) {
-                        errorEl.textContent = res.error;
-                        errorEl.style.display = 'block';
-                    }
-                    return;
-                }
-                hasInteractedOrSubmitted = true;
-                if (waFallback) waFallback.href = res.whatsappUrl;
-                if (formView && successView) {
-                    formView.style.display = 'none';
-                    successView.style.display = 'block';
-                }
-            });
-        }
+        wireConsultationForm(form, 'six-sec', '6-Sec Free Quote Popup', (res) => {
+            hasInteractedOrSubmitted = true;
+            if (waFallback) waFallback.href = res.whatsappUrl;
+            if (formView && successView) {
+                formView.style.display = 'none';
+                successView.style.display = 'block';
+            }
+        });
 
         // Trigger automatically exactly 6 seconds after visitor lands (skip dedicated /contact page)
         const path = window.location.pathname.toLowerCase();
