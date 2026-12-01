@@ -1597,7 +1597,7 @@ Would you like to start a project inquiry right now?`;
         }
     }, { passive: true });
 
-    // Route desktop hash links (#hero, #services, #portfolio, #contact) to mobile sections on <= 768px
+    // Route desktop hash links to mobile sections on <= 768px across all pages
     document.addEventListener('click', (e) => {
         if (window.innerWidth > 768 || !document.getElementById('m-top')) return;
         const anchor = e.target.closest('a[href^="#"]');
@@ -1606,7 +1606,11 @@ Would you like to start a project inquiry right now?`;
             '#hero': '#m-top',
             '#services': '#m-services',
             '#portfolio': '#m-projects',
-            '#contact': '#m-quote'
+            '#contact': '#m-quote',
+            '#project-form-anchor': '#m-quote',
+            '#pricing-anchor': '#m-quote',
+            '#web-projects': '#m-web-projects',
+            '#app-projects': '#m-app-projects'
         };
         const mappedSelector = mobileTargetMap[anchor.getAttribute('href')];
         if (!mappedSelector) return;
