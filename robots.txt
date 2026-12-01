@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
-Sitemap: https://elavatex.com/sitemap.xml
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /poster
+Disallow: /poster.html
+Sitemap: https://www.elavatex.com/sitemap.xml
