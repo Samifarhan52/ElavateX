@@ -172,7 +172,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
     <!-- CSS Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=7.3">
+    <link rel="stylesheet" href="style.css?v=7.4">
 
     <!-- Meta Pixel Code -->
     <script>
@@ -552,25 +552,33 @@
         <!-- Desktop layout below remains 100% untouched                         -->
         <!-- =================================================================== -->
         <section class="mobile-focused-experience" id="m-top" aria-label="ElavateX Mobile Studio">
-            <!-- 1. Mobile Action Hero -->
-            <div class="m-hero-card">
+            <!-- 1. Modern Dark Obsidian Mobile Hero -->
+            <div class="m-hero-card m-hero-obsidian">
+                <div class="m-hero-glow" aria-hidden="true"></div>
                 <div class="m-live-pill">
                     <span class="m-live-dot"></span>
-                    <span>FREE CONSULTATION &amp; QUOTATION</span>
+                    <span>DIGITAL ENGINEERING STUDIO</span>
                 </div>
                 <h1 class="m-hero-title">
-                    Custom Websites, Apps &amp; <span class="hero-highlight-gradient">Bespoke Designs.</span>
+                    Websites, Apps &amp; <span class="m-grad-text">Bespoke Designs.</span>
                 </h1>
                 <p class="m-hero-sub">
-                    Explore our services, design styles, and completed live projects. Tap below to get a free consultation &amp; quote on WhatsApp.
+                    Custom-coded websites, 60FPS mobile apps, SEO &amp; Google Ads—built from scratch with zero templates.
                 </p>
+                <div class="m-micro-stats">
+                    <span><strong>150+</strong> Builds</span>
+                    <span class="m-stat-sep">&bull;</span>
+                    <span><strong>99.4%</strong> Retention</span>
+                    <span class="m-stat-sep">&bull;</span>
+                    <span><strong>100%</strong> Custom</span>
+                </div>
                 <div class="m-hero-cta-row">
                     <button type="button" class="m-btn-primary open-quick-quote-btn" data-service="Website &amp; SaaS Development">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                         <span>Get Free Quote</span>
                     </button>
                     <a href="https://wa.me/917676808068?text=Hi%20ElavateX%2C%20I%20would%20like%20a%20free%20consultation%20and%20quotation." target="_blank" rel="noopener" class="m-btn-whatsapp">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>
                         <span>WhatsApp</span>
                     </a>
                 </div>
@@ -583,133 +591,84 @@
             <!-- Mobile Quick Jump Strip -->
             <div class="m-quick-nav-strip" aria-label="Quick Mobile Sections">
                 <a href="#m-services" class="m-quick-nav-pill">Services</a>
-                <a href="#m-styles" class="m-quick-nav-pill">Styles</a>
+                <a href="#m-styles" class="m-quick-nav-pill">Live Styles</a>
                 <a href="#m-projects" class="m-quick-nav-pill">Projects</a>
                 <a href="#m-quote" class="m-quick-nav-pill">Free Quote</a>
             </div>
 
-            <!-- 2. Services We Provide -->
+            <!-- 2. Interactive Services Explorer (Tap Tabs to Switch) -->
             <div class="m-block" id="m-services">
                 <div class="m-block-header">
-                    <span class="m-kicker">WHAT WE DO</span>
-                    <h2>Services We Provide</h2>
-                    <p>End-to-end engineering &amp; growth built from scratch for your business.</p>
+                    <span class="m-kicker">INTERACTIVE SERVICES</span>
+                    <h2>What We Build &amp; Scale</h2>
+                    <p>Tap a category below to see deliverables &amp; stack.</p>
                 </div>
 
-                <div class="m-services-list">
-                    <article class="m-service-card">
-                        <div class="m-service-top">
-                            <div class="m-svc-icon web">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                            </div>
-                            <div class="m-svc-copy">
-                                <h3>Website &amp; SaaS Development</h3>
-                                <p>Business websites, e-commerce, landing pages &amp; custom web apps built in Next.js &amp; React.</p>
-                            </div>
-                        </div>
-                        <div class="m-svc-actions">
-                            <a href="services/web-development.html" class="m-link-pill">Details &rarr;</a>
-                            <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="Website &amp; SaaS Development">Get Free Quote</button>
-                        </div>
-                    </article>
+                <div class="m-svc-tabs" id="m-svc-tabs" role="tablist">
+                    <button type="button" class="m-svc-tab active" data-svc-key="web" role="tab" aria-selected="true">Web &amp; SaaS</button>
+                    <button type="button" class="m-svc-tab" data-svc-key="app" role="tab" aria-selected="false">Mobile Apps</button>
+                    <button type="button" class="m-svc-tab" data-svc-key="growth" role="tab" aria-selected="false">SEO &amp; Ads</button>
+                    <button type="button" class="m-svc-tab" data-svc-key="custom" role="tab" aria-selected="false">Custom UI</button>
+                </div>
 
-                    <article class="m-service-card">
-                        <div class="m-service-top">
-                            <div class="m-svc-icon app">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5"/></svg>
-                            </div>
-                            <div class="m-svc-copy">
-                                <h3>Mobile App Development</h3>
-                                <p>Smooth iOS &amp; Android apps using Flutter &amp; native stacks with Play Store &amp; App Store launch.</p>
-                            </div>
-                        </div>
-                        <div class="m-svc-actions">
-                            <a href="services/mobile-app-development.html" class="m-link-pill">Details &rarr;</a>
-                            <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="Mobile App (iOS &amp; Android)">Get Free Quote</button>
-                        </div>
-                    </article>
-
-                    <article class="m-service-card">
-                        <div class="m-service-top">
-                            <div class="m-svc-icon smm">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 6l-9.5 9.5-5-5L1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                            </div>
-                            <div class="m-svc-copy">
-                                <h3>Social Media &amp; Performance Ads</h3>
-                                <p>Instagram growth, reels production, Meta Ads &amp; Google lead generation campaigns.</p>
-                            </div>
-                        </div>
-                        <div class="m-svc-actions">
-                            <a href="services/social-media-management.html" class="m-link-pill">Details &rarr;</a>
-                            <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="Social Media &amp; Paid Ads">Get Free Quote</button>
-                        </div>
-                    </article>
-
-                    <article class="m-service-card highlight">
-                        <div class="m-service-top">
-                            <div class="m-svc-icon custom">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                            </div>
-                            <div class="m-svc-copy">
-                                <h3>Customized Designs &amp; UI/UX</h3>
-                                <p>100% tailor-made layouts engineered around your brand identity, colors, and target buyers.</p>
-                            </div>
-                        </div>
-                        <div class="m-svc-actions">
-                            <a href="styles.html" class="m-link-pill">View Styles &rarr;</a>
-                            <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="Customized Design &amp; UI/UX">Request Custom</button>
-                        </div>
-                    </article>
+                <div class="m-svc-stage" id="m-svc-stage">
+                    <!-- Hydrated interactively by main.js -->
+                    <div class="m-svc-stage-head">
+                        <span class="m-svc-badge">NEXT.JS 15 &bull; REACT &bull; 10–21 DAYS</span>
+                        <h3>Website &amp; SaaS Development</h3>
+                        <p>Fast, SEO-ready business websites, e-commerce stores &amp; custom web platforms engineered from scratch.</p>
+                    </div>
+                    <ul class="m-svc-checks">
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>100/100 Speed &amp; Mobile-First UI</span></li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Admin Dashboards, CRM &amp; Payment APIs</span></li>
+                        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>100% Source Code &amp; IP Ownership</span></li>
+                    </ul>
+                    <div class="m-svc-actions">
+                        <a href="services/web-development.html" class="m-link-pill">Explore Web Suite &rarr;</a>
+                        <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="Website &amp; SaaS Development">Get Free Quote</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- 3. Styles & Customized Designs -->
+            <!-- 3. Interactive Live Design Styles Previewer -->
             <div class="m-block" id="m-styles">
                 <div class="m-block-header">
-                    <span class="m-kicker">STYLES &amp; CUSTOMIZATION</span>
-                    <h2>Design Styles &amp; Customized Builds</h2>
-                    <p>Pick from 18+ modern styles or request a 100% bespoke design made exclusively for your business.</p>
+                    <span class="m-kicker">TAP TO PREVIEW LIVE</span>
+                    <h2>Design Styles &amp; Custom UI</h2>
+                    <p>Tap any style below to see it transform live—plus we craft 100% custom brand designs.</p>
                 </div>
 
-                <div class="m-styles-grid">
-                    <div class="m-style-chip">
-                        <strong>Bento &amp; SaaS UI</strong>
-                        <span>Clean dashboards &amp; modern tech</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>Glassmorphism</strong>
-                        <span>Frosted depth &amp; sleek cards</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>Luxury Editorial</strong>
-                        <span>Real estate, clinics &amp; advisory</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>Dark Cyber &amp; 3D</strong>
-                        <span>AI startups, gaming &amp; studios</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>Minimalist Fast UI</strong>
-                        <span>Ultra-fast conversion landing pages</span>
-                    </div>
-                    <div class="m-style-chip m-style-chip-custom">
-                        <strong>100% Custom Design</strong>
-                        <span>Built from zero to match your vision</span>
-                    </div>
+                <div class="m-style-pills-row" id="m-style-pills-row">
+                    <button type="button" class="m-style-tab active" data-style-key="bento">Bento SaaS</button>
+                    <button type="button" class="m-style-tab" data-style-key="glass">Glass 3D</button>
+                    <button type="button" class="m-style-tab" data-style-key="luxury">Luxury</button>
+                    <button type="button" class="m-style-tab" data-style-key="cyber">Cyber Dark</button>
+                    <button type="button" class="m-style-tab" data-style-key="custom">100% Custom</button>
                 </div>
 
-                <div class="m-styles-cta-box">
-                    <a href="styles.html" class="m-btn-secondary">
-                        <span>Explore All 18 Live Design Styles</span>
-                        <span>&rarr;</span>
-                    </a>
-                    <button type="button" class="m-btn-outline-accent open-quick-quote-btn" data-service="Customized Design &amp; UI/UX">
-                        <span>Need a Customized Design? Ask Free Quote</span>
-                    </button>
+                <div class="m-style-preview-box theme-bento" id="m-style-preview-box">
+                    <div class="m-preview-topbar">
+                        <div class="m-preview-dots"><span></span><span></span><span></span></div>
+                        <span class="m-preview-tag" id="m-preview-tag">BENTO SAAS GRID</span>
+                    </div>
+                    <div class="m-preview-canvas">
+                        <div class="m-preview-copy">
+                            <h4 id="m-preview-title">Clean Modular SaaS Aesthetic</h4>
+                            <p id="m-preview-desc">Sharp bento grid cards, crisp contrast &amp; high conversion flow for tech startups and modern brands.</p>
+                        </div>
+                        <div class="m-preview-mini-cards">
+                            <div class="m-mini-tile"><strong>100/100</strong><span>Performance</span></div>
+                            <div class="m-mini-tile"><strong>Zero</strong><span>Templates</span></div>
+                        </div>
+                    </div>
+                    <div class="m-preview-actions">
+                        <a href="styles.html" class="m-preview-explore">Explore All 18 Styles &rarr;</a>
+                        <button type="button" class="m-preview-cta open-quick-quote-btn" data-service="Customized Design &amp; UI/UX">Request Style</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- 4. Projects Done (Completed Live Work) -->
+            <!-- 4. Projects Done (Browser-Framed Interactive Carousel) -->
             <div class="m-block" id="m-projects">
                 <div class="m-block-header m-header-flex">
                     <div>
@@ -719,10 +678,15 @@
                     <span class="m-swipe-hint">Swipe &rarr;</span>
                 </div>
 
-                <div class="m-projects-carousel">
+                <div class="m-projects-carousel" id="m-projects-carousel">
                     <div class="m-project-slide">
+                        <div class="m-proj-browser-bar">
+                            <span class="m-pb-dots"><i></i><i></i><i></i></span>
+                            <span class="m-pb-url">azaleaconsultancy.com</span>
+                            <span class="m-pb-live">LIVE</span>
+                        </div>
                         <div class="m-proj-thumb">
-                            <img src="azaleaconsultancy_preview.jpg" alt="Azalea Tourism and Consultancy website" loading="lazy">
+                            <img src="/azaleaconsultancy_preview.jpg?v=2" alt="Azalea Tourism and Consultancy website" loading="eager" decoding="async" onerror="this.style.display='none'">
                             <span class="m-proj-badge">Global Advisory</span>
                         </div>
                         <div class="m-proj-info">
@@ -736,8 +700,13 @@
                     </div>
 
                     <div class="m-project-slide">
+                        <div class="m-proj-browser-bar">
+                            <span class="m-pb-dots"><i></i><i></i><i></i></span>
+                            <span class="m-pb-url">hellobotz.com</span>
+                            <span class="m-pb-live">LIVE</span>
+                        </div>
                         <div class="m-proj-thumb">
-                            <img src="hellobotz_preview.jpg" alt="HelloBotz WhatsApp SaaS Platform" loading="lazy">
+                            <img src="/hellobotz_preview.jpg?v=2" alt="HelloBotz WhatsApp SaaS Platform" loading="eager" decoding="async" onerror="this.style.display='none'">
                             <span class="m-proj-badge">WhatsApp SaaS</span>
                         </div>
                         <div class="m-proj-info">
@@ -751,8 +720,13 @@
                     </div>
 
                     <div class="m-project-slide">
+                        <div class="m-proj-browser-bar">
+                            <span class="m-pb-dots"><i></i><i></i><i></i></span>
+                            <span class="m-pb-url">theeduconsultant.com</span>
+                            <span class="m-pb-live">LIVE</span>
+                        </div>
                         <div class="m-proj-thumb">
-                            <img src="theeduconsultant_preview.jpg" alt="The Edu Consultant Portal" loading="lazy">
+                            <img src="/theeduconsultant_preview.jpg?v=2" alt="The Edu Consultant Portal" loading="eager" decoding="async" onerror="this.style.display='none'">
                             <span class="m-proj-badge">EdTech Network</span>
                         </div>
                         <div class="m-proj-info">
@@ -766,8 +740,13 @@
                     </div>
 
                     <div class="m-project-slide">
+                        <div class="m-proj-browser-bar">
+                            <span class="m-pb-dots"><i></i><i></i><i></i></span>
+                            <span class="m-pb-url">traitinnovation.com</span>
+                            <span class="m-pb-live">LIVE</span>
+                        </div>
                         <div class="m-proj-thumb">
-                            <img src="traitinnovation_preview.jpg" alt="TRAIT Innovation AI Platform" loading="lazy">
+                            <img src="/traitinnovation_preview.jpg?v=2" alt="TRAIT Innovation AI Platform" loading="eager" decoding="async" onerror="this.style.display='none'">
                             <span class="m-proj-badge">Enterprise AI</span>
                         </div>
                         <div class="m-proj-info">
@@ -781,8 +760,13 @@
                     </div>
 
                     <div class="m-project-slide">
+                        <div class="m-proj-browser-bar">
+                            <span class="m-pb-dots"><i></i><i></i><i></i></span>
+                            <span class="m-pb-url">shelterhuntconsultants.com</span>
+                            <span class="m-pb-live">LIVE</span>
+                        </div>
                         <div class="m-proj-thumb">
-                            <img src="shelterhunt_preview.jpg" alt="Shelter Hunt Real Estate Portal" loading="lazy">
+                            <img src="/shelterhunt_preview.jpg?v=2" alt="Shelter Hunt Real Estate Portal" loading="eager" decoding="async" onerror="this.style.display='none'">
                             <span class="m-proj-badge">Real Estate</span>
                         </div>
                         <div class="m-proj-info">
@@ -794,6 +778,10 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div class="m-carousel-dots" id="m-carousel-dots" aria-hidden="true">
+                    <span class="active"></span><span></span><span></span><span></span><span></span>
                 </div>
             </div>
 
@@ -1163,7 +1151,7 @@
                             <span class="compact-frame-url">azaleaconsultancy.com</span>
                         </div>
                         <div class="compact-project-img-box">
-                            <img src="azaleaconsultancy_preview.jpg" alt="Azalea Tourism &amp; Consultancy Global Visa Portal" class="compact-project-img" loading="lazy">
+                            <img src="/azaleaconsultancy_preview.jpg?v=2" alt="Azalea Tourism &amp; Consultancy Global Visa Portal" class="compact-project-img" loading="eager">
                         </div>
                         <div class="compact-project-body">
                             <div class="compact-project-meta">
@@ -1185,7 +1173,7 @@
                             <span class="compact-frame-url">hellobotz.com</span>
                         </div>
                         <div class="compact-project-img-box">
-                            <img src="hellobotz_preview.jpg" alt="HelloBotz WhatsApp Automation Platform" class="compact-project-img" loading="lazy">
+                            <img src="/hellobotz_preview.jpg?v=2" alt="HelloBotz WhatsApp Automation Platform" class="compact-project-img" loading="eager">
                         </div>
                         <div class="compact-project-body">
                             <div class="compact-project-meta">
@@ -1207,7 +1195,7 @@
                             <span class="compact-frame-url">theeduconsultant.com</span>
                         </div>
                         <div class="compact-project-img-box">
-                            <img src="theeduconsultant_preview.jpg" alt="The Edu Consultant Admissions Platform" class="compact-project-img" loading="lazy">
+                            <img src="/theeduconsultant_preview.jpg?v=2" alt="The Edu Consultant Admissions Platform" class="compact-project-img" loading="eager">
                         </div>
                         <div class="compact-project-body">
                             <div class="compact-project-meta">
@@ -1229,7 +1217,7 @@
                             <span class="compact-frame-url">traitinnovation.com</span>
                         </div>
                         <div class="compact-project-img-box">
-                            <img src="traitinnovation_preview.jpg" alt="TRAIT Innovation Deep Tech Platform" class="compact-project-img" loading="lazy">
+                            <img src="/traitinnovation_preview.jpg?v=2" alt="TRAIT Innovation Deep Tech Platform" class="compact-project-img" loading="eager">
                         </div>
                         <div class="compact-project-body">
                             <div class="compact-project-meta">
@@ -2249,7 +2237,7 @@
     <!-- GSAP Libraries CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <!-- JS Script -->
-    <script src="main.js?v=7.3"></script>
+    <script src="main.js?v=7.4"></script>
 
     <!-- MOBILE BOTTOM DOCK (Sticky ergonomic touch navigation on mobile) -->
     <nav class="mobile-bottom-dock" id="mobile-bottom-dock" aria-label="Mobile Navigation Dock">

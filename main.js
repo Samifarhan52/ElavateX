@@ -1969,6 +1969,158 @@ Would you like to start a project inquiry right now?`;
     }
     initSixSecLeadPopup();
 
+    // ----------------------------------------------------------------------
+    // 10d. Modern Mobile Interactive Studio Hub (Service Tabs, Live Styles & Carousel Dots)
+    // ----------------------------------------------------------------------
+    function initMobileInteractiveHub() {
+        const svcData = {
+            web: {
+                badge: 'NEXT.JS 15 &bull; REACT &bull; 10&ndash;21 DAYS',
+                title: 'Website &amp; SaaS Development',
+                desc: 'Fast, SEO-ready business websites, e-commerce stores &amp; custom web platforms engineered from scratch.',
+                checks: ['100/100 Speed &amp; Mobile-First UI', 'Admin Dashboards, CRM &amp; Payment APIs', '100% Source Code &amp; IP Ownership'],
+                link: 'services/web-development.html',
+                linkLabel: 'Explore Web Suite &rarr;',
+                quoteSvc: 'Website & SaaS Development'
+            },
+            app: {
+                badge: 'FLUTTER &bull; SWIFT &bull; iOS &amp; ANDROID',
+                title: 'Mobile App Development',
+                desc: 'Smooth 60FPS mobile applications for iOS &amp; Android with push alerts, UPI/Stripe &amp; store publishing.',
+                checks: ['Single Codebase for iOS &amp; Android', 'Offline Sync, GPS &amp; Instant Alerts', 'Play Store &amp; App Store Launch Included'],
+                link: 'services/mobile-app-development.html',
+                linkLabel: 'Explore App Suite &rarr;',
+                quoteSvc: 'Mobile App (iOS & Android)'
+            },
+            growth: {
+                badge: 'SEO &bull; GOOGLE ADS &bull; META LEADS',
+                title: 'SEO, Google Ads &amp; Social Growth',
+                desc: 'Full-funnel search ranking, Google Call/Lead Ads, Instagram Reels &amp; conversion tracking.',
+                checks: ['Technical SEO &amp; Google Maps Ranking', 'High-ROI Google &amp; Meta Lead Campaigns', 'Live Conversion Tracking &amp; Weekly Reports'],
+                link: 'services/social-media-management.html',
+                linkLabel: 'Explore Growth Suite &rarr;',
+                quoteSvc: 'SEO (Search Engine Optimization)'
+            },
+            custom: {
+                badge: '100% BESPOKE &bull; ZERO TEMPLATES',
+                title: 'Customized UI/UX &amp; Branding',
+                desc: 'Tailor-made interfaces crafted around your brand identity, animations, and customer conversion journey.',
+                checks: ['Custom Figma/Code Design System', 'Interactive Micro-Animations &amp; 3D UI', 'Built to Convert on Mobile &amp; Desktop'],
+                link: 'styles.html',
+                linkLabel: 'Explore Live Styles &rarr;',
+                quoteSvc: 'Customized Design & UI/UX'
+            }
+        };
+
+        const svcTabs = document.querySelectorAll('#m-svc-tabs .m-svc-tab');
+        const svcStage = document.getElementById('m-svc-stage');
+        if (svcTabs.length > 0 && svcStage) {
+            svcTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const key = tab.getAttribute('data-svc-key');
+                    const data = svcData[key];
+                    if (!data) return;
+
+                    svcTabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+
+                    svcStage.classList.remove('m-animate-pop');
+                    void svcStage.offsetWidth;
+                    svcStage.innerHTML = `
+                        <div class="m-svc-stage-head">
+                            <span class="m-svc-badge">${data.badge}</span>
+                            <h3>${data.title}</h3>
+                            <p>${data.desc}</p>
+                        </div>
+                        <ul class="m-svc-checks">
+                            ${data.checks.map(c => `<li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>${c}</span></li>`).join('')}
+                        </ul>
+                        <div class="m-svc-actions">
+                            <a href="${data.link}" class="m-link-pill">${data.linkLabel}</a>
+                            <button type="button" class="m-quote-pill open-quick-quote-btn" data-service="${data.quoteSvc}">Get Free Quote</button>
+                        </div>
+                    `;
+                    svcStage.classList.add('m-animate-pop');
+                });
+            });
+        }
+
+        const styleThemes = {
+            bento: {
+                cls: 'theme-bento',
+                tag: 'BENTO SAAS GRID',
+                title: 'Clean Modular SaaS Aesthetic',
+                desc: 'Sharp bento grid cards, crisp contrast &amp; high conversion flow for tech startups and modern brands.'
+            },
+            glass: {
+                cls: 'theme-glass',
+                tag: 'GLASSMORPHISM 3D',
+                title: 'Frosted Depth &amp; Luminous Cards',
+                desc: 'Translucent blur layers with ambient indigo glow—ideal for AI platforms, fintech &amp; modern apps.'
+            },
+            luxury: {
+                cls: 'theme-luxury',
+                tag: 'LUXURY EDITORIAL',
+                title: 'Warm Serif &amp; Gold Authority',
+                desc: 'Refined editorial spacing &amp; high-trust prestige designed for real estate, clinics &amp; advisory firms.'
+            },
+            cyber: {
+                cls: 'theme-cyber',
+                tag: 'CYBER DARK &amp; WEBGL',
+                title: 'High-Contrast Neon &amp; 3D Motion',
+                desc: 'Obsidian dark canvas, glowing accents &amp; interactive 3D motion built for gaming, SaaS &amp; deep tech.'
+            },
+            custom: {
+                cls: 'theme-custom',
+                tag: '100% BESPOKE SYSTEM',
+                title: 'Tailor-Made From Zero For Your Brand',
+                desc: 'Custom color psychology, unique animations, and bespoke layouts crafted exclusively around your goals.'
+            }
+        };
+
+        const styleTabs = document.querySelectorAll('#m-style-pills-row .m-style-tab');
+        const previewBox = document.getElementById('m-style-preview-box');
+        if (styleTabs.length > 0 && previewBox) {
+            const tagEl = document.getElementById('m-preview-tag');
+            const titleEl = document.getElementById('m-preview-title');
+            const descEl = document.getElementById('m-preview-desc');
+
+            styleTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const key = tab.getAttribute('data-style-key');
+                    const cfg = styleThemes[key];
+                    if (!cfg) return;
+
+                    styleTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    previewBox.className = `m-style-preview-box ${cfg.cls} m-animate-pop`;
+                    if (tagEl) tagEl.innerHTML = cfg.tag;
+                    if (titleEl) titleEl.innerHTML = cfg.title;
+                    if (descEl) descEl.innerHTML = cfg.desc;
+                });
+            });
+        }
+
+        const carousel = document.getElementById('m-projects-carousel');
+        const dotsWrap = document.getElementById('m-carousel-dots');
+        if (carousel && dotsWrap) {
+            const dots = dotsWrap.querySelectorAll('span');
+            carousel.addEventListener('scroll', () => {
+                const slides = carousel.querySelectorAll('.m-project-slide');
+                if (slides.length === 0) return;
+                const slideWidth = slides[0].offsetWidth + 14;
+                const activeIdx = Math.min(dots.length - 1, Math.max(0, Math.round(carousel.scrollLeft / slideWidth)));
+                dots.forEach((d, idx) => d.classList.toggle('active', idx === activeIdx));
+            }, { passive: true });
+        }
+    }
+    initMobileInteractiveHub();
+
     function openMobileDrawer() {
         if (mobileDrawer) {
             mobileDrawer.classList.add('open');

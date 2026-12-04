@@ -87,7 +87,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
 
     <!-- Master Brand Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=7.3">
+    <link rel="stylesheet" href="style.css?v=7.4">
     <!-- Showcase Extension Stylesheet -->
     <link rel="stylesheet" href="styles-showcase.css?v=2.3">
 
@@ -404,13 +404,14 @@
     <main class="styles-page-main">
         <!-- DEDICATED MOBILE STYLES & CUSTOM DESIGNS VIEW (Visible <= 768px only) -->
         <section class="mobile-focused-experience" id="m-top" aria-label="ElavateX Mobile Styles Showcase">
-            <div class="m-hero-card">
+            <div class="m-hero-card m-hero-obsidian">
+                <div class="m-hero-glow" aria-hidden="true"></div>
                 <div class="m-live-pill">
                     <span class="m-live-dot"></span>
                     <span>18+ STYLES &amp; 100% CUSTOM DESIGNS</span>
                 </div>
                 <h1 class="m-hero-title">
-                    Pick Your Style or Get a <span class="hero-highlight-gradient">Custom Design.</span>
+                    Pick Your Style or Get a <span class="m-grad-text">Custom Design.</span>
                 </h1>
                 <p class="m-hero-sub">
                     Zero cookie-cutter templates. Choose a signature visual style below or let us craft a 100% custom UI built exclusively for your brand.
@@ -436,53 +437,41 @@
                 <a href="index.html#m-projects" class="m-quick-nav-pill">Projects</a>
             </div>
 
-            <!-- Signature Styles We Build -->
+            <!-- Signature Styles Interactive Live Previewer -->
             <div class="m-block" id="m-styles-catalog">
                 <div class="m-block-header">
-                    <span class="m-kicker">SIGNATURE AESTHETICS</span>
-                    <h2>Design Styles We Engineer</h2>
-                    <p>Tap any style to request a free custom quotation tailored to your business.</p>
+                    <span class="m-kicker">TAP TO PREVIEW LIVE</span>
+                    <h2>Design Styles &amp; Custom UI</h2>
+                    <p>Tap any style below to preview the aesthetic live—or request a 100% bespoke design.</p>
                 </div>
 
-                <div class="m-styles-grid">
-                    <div class="m-style-chip">
-                        <strong>Minimalist Clean UI</strong>
-                        <span>Fast, distraction-free brand websites</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>Bento Grid SaaS</strong>
-                        <span>Modern modular startup &amp; AI layouts</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>Glassmorphism</strong>
-                        <span>Translucent depth &amp; sleek cards</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>Luxury Editorial</strong>
-                        <span>High-ticket consulting &amp; real estate</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>Dark Cyber &amp; 3D</strong>
-                        <span>WebGL animations &amp; futuristic visuals</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>High-Convert E-Com</strong>
-                        <span>Product showcases &amp; instant checkout</span>
-                    </div>
-                    <div class="m-style-chip">
-                        <strong>Bold Neo-Brutalist</strong>
-                        <span>High-contrast creative brand identity</span>
-                    </div>
-                    <div class="m-style-chip m-style-chip-custom">
-                        <strong>100% Custom Design</strong>
-                        <span>Designed from scratch for your brand</span>
-                    </div>
+                <div class="m-style-pills-row" id="m-style-pills-row">
+                    <button type="button" class="m-style-tab active" data-style-key="bento">Bento SaaS</button>
+                    <button type="button" class="m-style-tab" data-style-key="glass">Glass 3D</button>
+                    <button type="button" class="m-style-tab" data-style-key="luxury">Luxury</button>
+                    <button type="button" class="m-style-tab" data-style-key="cyber">Cyber Dark</button>
+                    <button type="button" class="m-style-tab" data-style-key="custom">100% Custom</button>
                 </div>
 
-                <div class="m-styles-cta-box">
-                    <button type="button" class="m-btn-outline-accent open-quick-quote-btn" data-service="Customized Design &amp; UI/UX">
-                        <span>Get a Free Custom Design Quote on WhatsApp &rarr;</span>
-                    </button>
+                <div class="m-style-preview-box theme-bento" id="m-style-preview-box">
+                    <div class="m-preview-topbar">
+                        <div class="m-preview-dots"><span></span><span></span><span></span></div>
+                        <span class="m-preview-tag" id="m-preview-tag">BENTO SAAS GRID</span>
+                    </div>
+                    <div class="m-preview-canvas">
+                        <div class="m-preview-copy">
+                            <h4 id="m-preview-title">Clean Modular SaaS Aesthetic</h4>
+                            <p id="m-preview-desc">Sharp bento grid cards, crisp contrast &amp; high conversion flow for tech startups and modern brands.</p>
+                        </div>
+                        <div class="m-preview-mini-cards">
+                            <div class="m-mini-tile"><strong>100/100</strong><span>Performance</span></div>
+                            <div class="m-mini-tile"><strong>Zero</strong><span>Templates</span></div>
+                        </div>
+                    </div>
+                    <div class="m-preview-actions">
+                        <a href="#m-quote" class="m-preview-explore">Request Free Quote &rarr;</a>
+                        <button type="button" class="m-preview-cta open-quick-quote-btn" data-service="Customized Design &amp; UI/UX">Choose Style</button>
+                    </div>
                 </div>
             </div>
 
@@ -1766,7 +1755,7 @@ export default function ClothesCloset2026({ garments }) {
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="three.min.js"></script>
-    <script src="main.js?v=7.3"></script>
+    <script src="main.js?v=7.4"></script>
     <script src="styles.js?v=2.4"></script>
 </body>
 </html>

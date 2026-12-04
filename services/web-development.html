@@ -108,7 +108,7 @@
     <link rel="apple-touch-icon" href="../elavatex_logo.png">
 
     <!-- Unified CSS Stylesheet -->
-    <link rel="stylesheet" href="../style.css?v=7.3">
+    <link rel="stylesheet" href="../style.css?v=7.4">
     <!-- Services Editorial Dark Theme & Navbar -->
     <link rel="stylesheet" href="services-editorial.css?v=2.2">
 
@@ -1038,13 +1038,14 @@
     <main>
         <!-- DEDICATED MOBILE WEBSITE DEVELOPMENT VIEW (Visible <= 768px only) -->
         <section class="mobile-focused-experience m-no-ticker" id="m-top" aria-label="Website Development Mobile View">
-            <div class="m-hero-card">
+            <div class="m-hero-card m-hero-obsidian">
+                <div class="m-hero-glow" aria-hidden="true"></div>
                 <div class="m-live-pill">
                     <span class="m-live-dot"></span>
                     <span>WEBSITE &amp; SAAS DEVELOPMENT</span>
                 </div>
                 <h1 class="m-hero-title">
-                    Fast, Custom Websites <span class="hero-highlight-gradient">Built to Convert.</span>
+                    Fast, Custom Websites <span class="m-grad-text">Built to Convert.</span>
                 </h1>
                 <p class="m-hero-sub">
                     From high-converting business websites to full SaaS dashboards—handcrafted in React &amp; Next.js with zero template bloat.
@@ -1134,8 +1135,13 @@
                 </div>
                 <div class="m-projects-carousel">
                     <div class="m-project-slide">
+                        <div class="m-proj-browser-bar">
+                            <span class="m-pb-dots"><i></i><i></i><i></i></span>
+                            <span class="m-pb-url">traitinnovation.com</span>
+                            <span class="m-pb-live">LIVE</span>
+                        </div>
                         <div class="m-proj-thumb">
-                            <img src="../traitinnovation_preview.jpg" alt="TRAIT Innovation platform" loading="lazy">
+                            <img src="/traitinnovation_preview.jpg?v=2" alt="TRAIT Innovation platform" loading="eager" decoding="async" onerror="this.style.display='none'">
                             <span class="m-proj-badge">Enterprise AI</span>
                         </div>
                         <div class="m-proj-info">
@@ -1148,8 +1154,13 @@
                         </div>
                     </div>
                     <div class="m-project-slide">
+                        <div class="m-proj-browser-bar">
+                            <span class="m-pb-dots"><i></i><i></i><i></i></span>
+                            <span class="m-pb-url">hellobotz.com</span>
+                            <span class="m-pb-live">LIVE</span>
+                        </div>
                         <div class="m-proj-thumb">
-                            <img src="../hellobotz_preview.jpg" alt="HelloBotz SaaS" loading="lazy">
+                            <img src="/hellobotz_preview.jpg?v=2" alt="HelloBotz SaaS" loading="eager" decoding="async" onerror="this.style.display='none'">
                             <span class="m-proj-badge">WhatsApp SaaS</span>
                         </div>
                         <div class="m-proj-info">
@@ -1162,8 +1173,13 @@
                         </div>
                     </div>
                     <div class="m-project-slide">
+                        <div class="m-proj-browser-bar">
+                            <span class="m-pb-dots"><i></i><i></i><i></i></span>
+                            <span class="m-pb-url">azaleaconsultancy.com</span>
+                            <span class="m-pb-live">LIVE</span>
+                        </div>
                         <div class="m-proj-thumb">
-                            <img src="../azaleaconsultancy_preview.jpg" alt="Azalea Consultancy" loading="lazy">
+                            <img src="/azaleaconsultancy_preview.jpg?v=2" alt="Azalea Consultancy" loading="eager" decoding="async" onerror="this.style.display='none'">
                             <span class="m-proj-badge">Global Advisory</span>
                         </div>
                         <div class="m-proj-info">
@@ -1176,8 +1192,13 @@
                         </div>
                     </div>
                     <div class="m-project-slide">
+                        <div class="m-proj-browser-bar">
+                            <span class="m-pb-dots"><i></i><i></i><i></i></span>
+                            <span class="m-pb-url">theeduconsultant.com</span>
+                            <span class="m-pb-live">LIVE</span>
+                        </div>
                         <div class="m-proj-thumb">
-                            <img src="../theeduconsultant_preview.jpg" alt="The Edu Consultant" loading="lazy">
+                            <img src="/theeduconsultant_preview.jpg?v=2" alt="The Edu Consultant" loading="eager" decoding="async" onerror="this.style.display='none'">
                             <span class="m-proj-badge">EdTech Network</span>
                         </div>
                         <div class="m-proj-info">
@@ -1632,7 +1653,7 @@ export default async function WebPlatform() {
                                     </div>
                                     <div class="project-browser-url">https://traitinnovation.com</div>
                                 </div>
-                                <img src="../traitinnovation_preview.jpg" alt="TRAIT Innovation Enterprise AI Platform Preview" class="project-preview-img">
+                                <img src="/traitinnovation_preview.jpg?v=2" alt="TRAIT Innovation Enterprise AI Platform Preview" class="project-preview-img">
                             </div>
                         </div>
                     </div>
@@ -1665,7 +1686,7 @@ export default async function WebPlatform() {
                                     </div>
                                     <div class="project-browser-url">https://hellobotz.com</div>
                                 </div>
-                                <img src="../hellobotz_preview.jpg" alt="HelloBotz WhatsApp Automation Platform Preview" class="project-preview-img">
+                                <img src="/hellobotz_preview.jpg?v=2" alt="HelloBotz WhatsApp Automation Platform Preview" class="project-preview-img">
                             </div>
                         </div>
                     </div>
@@ -1698,7 +1719,7 @@ export default async function WebPlatform() {
                                     </div>
                                     <div class="project-browser-url">https://azaleaconsultancy.com</div>
                                 </div>
-                                <img src="../azaleaconsultancy_preview.jpg" alt="Azalea Tourism &amp; Consultancy Global Visa Portal Preview" class="project-preview-img">
+                                <img src="/azaleaconsultancy_preview.jpg?v=2" alt="Azalea Tourism &amp; Consultancy Global Visa Portal Preview" class="project-preview-img">
                             </div>
                         </div>
                     </div>
@@ -1731,7 +1752,7 @@ export default async function WebPlatform() {
                                     </div>
                                     <div class="project-browser-url">https://theeduconsultant.com</div>
                                 </div>
-                                <img src="../theeduconsultant_preview.jpg" alt="The Edu Consultant Admissions Portal Preview" class="project-preview-img">
+                                <img src="/theeduconsultant_preview.jpg?v=2" alt="The Edu Consultant Admissions Portal Preview" class="project-preview-img">
                             </div>
                         </div>
                     </div>
@@ -1764,7 +1785,7 @@ export default async function WebPlatform() {
                                     </div>
                                     <div class="project-browser-url">https://shelterhuntconsultants.com</div>
                                 </div>
-                                <img src="../shelterhunt_preview.jpg" alt="Shelter Hunt Consultants Platform Preview" class="project-preview-img">
+                                <img src="/shelterhunt_preview.jpg?v=2" alt="Shelter Hunt Consultants Platform Preview" class="project-preview-img">
                             </div>
                         </div>
                     </div>
@@ -2400,7 +2421,7 @@ export default async function WebPlatform() {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     
     <!-- Unified JS Script -->
-    <script src="../main.js?v=7.3"></script>
+    <script src="../main.js?v=7.4"></script>
 
     <!-- Dedicated Web Showcase Interactive Logic & Active Scroll Nav -->
     <script>
