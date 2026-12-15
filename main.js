@@ -150,139 +150,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (introOverlay && !sessionStorage.getItem('elavatex_intro_played')) {
         sessionStorage.setItem('elavatex_intro_played', 'true');
+        const safetyTimer = setTimeout(() => finishIntro(true), 1400);
 
-        if (logoStage && logo3dWrapper && logoMark && brandText && letters.length > 0) {
-            
-            // 1. Prepare Initial States
-            gsap.set('.navbar-header', { opacity: 0, y: -20 });
-            gsap.set('.navbar-header .brand-logo', { opacity: 0 });
-            gsap.set(['.hero-badge', '.hero-title', '.hero-subtitle', '.hero-cta-group', '.metrics-grid'], { opacity: 0, y: 35 });
-            
-            // Generate Floating Particles
-            if (particlesContainer) {
-                const count = 18;
-                for (let i = 0; i < count; i++) {
-                    const particle = document.createElement('div');
-                    particle.className = 'intro-particle';
-                    const size = Math.random() * 3 + 2;
-                    const px = Math.random() * 100;
-                    const py = Math.random() * 100;
-                    const opacity = Math.random() * 0.4 + 0.1;
-                    
-                    gsap.set(particle, {
-                        width: size,
-                        height: size,
-                        left: `${px}%`,
-                        top: `${py}%`,
-                        opacity: opacity
-                    });
-                    particlesContainer.appendChild(particle);
-                    
-                    gsap.to(particle, {
-                        x: (Math.random() - 0.5) * 80,
-                        y: (Math.random() - 0.5) * 80,
-                        opacity: Math.random() * 0.5 + 0.1,
-                        duration: Math.random() * 12 + 12,
-                        repeat: -1,
-                        yoyo: true,
-                        ease: "sine.inOut"
-                    });
-                }
-            }
-
-            // Horizontal Centering Math for Logo Mark
+        if (typeof gsap !== 'undefined' && logoStage && logo3dWrapper && logoMark && brandText && letters.length > 0) {
             const W_t = brandText.offsetWidth || 180;
-            const Gap = 16;
-            const initShift = (W_t + Gap) / 2;
+            const initShift = (W_t + 16) / 2;
 
-            // Set initial 3D transforms for Logo wrapper
-            gsap.set(logo3dWrapper, { x: initShift, rotateY: -12, rotateX: 6, force3D: true });
-            gsap.set(logoStage, { scale: 0.85, force3D: true });
-            gsap.set(logoMark, { scale: 0.75, opacity: 0, force3D: true });
-            gsap.set(letters, { opacity: 0, x: -80, scale: 0.88, filter: "none", force3D: true });
+            gsap.set(logo3dWrapper, { x: initShift * 0.45, force3D: true });
+            gsap.set(logoStage, { scale: 0.92, force3D: true });
+            gsap.set(logoMark, { scale: 0.8, opacity: 0, force3D: true });
+            gsap.set(letters, { opacity: 0, y: 12, force3D: true });
 
-            // Initialize Master Timeline
-            tl = gsap.timeline();
-
-            // Scene 1 — Darkness & Volumetric Ambient Glow
-            tl.to(ambientGlow, {
-                opacity: 0.75,
-                scale: 1.0,
-                duration: 1.6,
-                ease: "power2.out"
-            }, 0)
-            .to(logoStage, {
-                scale: 1.0,
-                duration: 3.2,
-                ease: "power1.out"
-            }, 0)
-
-            // Scene 2 — EX Logo Emblem Materializes & Ignites on Stage
-            .to(logoMark, {
-                opacity: 1,
-                scale: 1.0,
-                duration: 1.0,
-                ease: "back.out(1.7)"
-            }, 0.2)
-
-            // Scene 3 — EX Emblem shifts left & ElavateX text emerges from behind EX
-            .to(logo3dWrapper, {
-                x: 0,
-                duration: 1.1,
-                ease: "expo.inOut"
-            }, 1.3)
-            .to(letters, {
-                opacity: 1,
-                x: 0,
-                scale: 1,
-                filter: "none",
-                stagger: 0.05,
-                duration: 0.85,
-                ease: "power3.out",
-                force3D: true
-            }, 1.5)
-
-            // Scene 4 — Metallic Glint Sweep Reflection
-            .to(logo3dWrapper, {
-                rotateY: 8,
-                rotateX: -4,
-                duration: 1.8,
-                ease: "power1.inOut"
-            }, 1.3)
-            .to(logoGlint, {
-                backgroundPosition: "150% 150%",
-                duration: 1.4,
-                ease: "power2.inOut"
-            }, 1.7)
-
-            // Scene 5 — Seamless Fade Transition to Website
-            .to(introOverlay, {
-                opacity: 0,
-                duration: 0.7,
-                ease: "power2.inOut",
-                onStart: () => {
-                    const navbar = document.querySelector('.navbar-header');
-                    const navLogo = document.querySelector('.navbar-header .brand-logo');
-                    if (navbar) {
-                        gsap.fromTo(navbar, 
-                            { opacity: 0, y: -20 },
-                            { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }
-                        );
-                    }
-                    if (navLogo) {
-                        gsap.to(navLogo, { opacity: 1, duration: 0.5 });
-                    }
-                    
-                    gsap.fromTo(['.hero-badge', '.hero-title', '.hero-subtitle', '.hero-cta-group', '.metrics-grid'],
-                        { opacity: 0, y: 25 },
-                        { opacity: 1, y: 0, stagger: 0.08, duration: 0.9, ease: "power3.out" }
-                    );
-                },
+            tl = gsap.timeline({
                 onComplete: () => {
+                    clearTimeout(safetyTimer);
                     finishIntro(true);
                 }
-            }, 3.0);
+            });
+
+            tl.to(ambientGlow, { opacity: 0.85, scale: 1.05, duration: 0.45, ease: 'power2.out' }, 0)
+              .to(logoStage, { scale: 1.0, duration: 0.75, ease: 'power2.out' }, 0)
+              .to(logoMark, { opacity: 1, scale: 1.0, duration: 0.35, ease: 'back.out(1.6)' }, 0.05)
+              .to(logo3dWrapper, { x: 0, duration: 0.42, ease: 'expo.out' }, 0.25)
+              .to(letters, { opacity: 1, y: 0, stagger: 0.025, duration: 0.35, ease: 'power3.out' }, 0.3)
+              .to(logoGlint, { backgroundPosition: '150% 150%', duration: 0.45, ease: 'power2.inOut' }, 0.45)
+              .to(introOverlay, {
+                  yPercent: -100,
+                  opacity: 0,
+                  duration: 0.48,
+                  ease: 'expo.inOut',
+                  onStart: () => {
+                      gsap.fromTo(['.hero-badge', '.hero-title', '.hero-subtitle', '.hero-cta-group'],
+                          { opacity: 0.2, y: 14 },
+                          { opacity: 1, y: 0, stagger: 0.05, duration: 0.45, ease: 'power3.out' }
+                      );
+                  }
+              }, 0.82);
         } else {
+            clearTimeout(safetyTimer);
             finishIntro(true);
         }
     } else if (introOverlay) {
@@ -1606,6 +1511,8 @@ Would you like to start a project inquiry right now?`;
             '#hero': '#m-top',
             '#services': '#m-services',
             '#portfolio': '#m-projects',
+            '#testimonials': '#testimonials',
+            '#faq': '#faq',
             '#contact': '#m-quote',
             '#project-form-anchor': '#m-quote',
             '#pricing-anchor': '#m-quote',
@@ -1656,7 +1563,7 @@ Would you like to start a project inquiry right now?`;
             </div>
             <div class="pro-field">
                 <label for="${prefix}-phone">Mobile / WhatsApp Number *</label>
-                <input type="tel" id="${prefix}-phone" class="pro-input" inputmode="numeric" placeholder="WhatsApp / Phone (with country code)" required>
+                <input type="tel" id="${prefix}-phone" class="pro-input" inputmode="numeric" placeholder="WhatsApp / Phone (+91 / Intl)" required>
             </div>
             <div class="pro-field">
                 <label for="${prefix}-email">Email ID *</label>
@@ -2837,6 +2744,74 @@ Would you like to start a project inquiry right now?`;
         const container = document.getElementById('robot-canvas-stage');
 
         if (!canvas || !container || typeof THREE === 'undefined') return;
+
+        // Lightweight Editorial Three.js Sculptural Stage for Concept 2 Hero Showcase
+        const editorialCard = document.getElementById('hero-editorial-card');
+        if (editorialCard) {
+            let w = container.clientWidth || 560;
+            let h = container.clientHeight || 420;
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+            renderer.setSize(w, h);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 50);
+            camera.position.set(0, 0, 5.2);
+
+            const group = new THREE.Group();
+            scene.add(group);
+
+            const wireMat = new THREE.MeshBasicMaterial({ color: 0x4338ca, wireframe: true, transparent: true, opacity: 0.14 });
+            const coreGeo = new THREE.IcosahedronGeometry(2.1, 1);
+            const coreMesh = new THREE.Mesh(coreGeo, wireMat);
+            group.add(coreMesh);
+
+            const ringGeo = new THREE.TorusGeometry(2.55, 0.015, 16, 80);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x059669, transparent: true, opacity: 0.22 });
+            const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+            ringMesh.rotation.x = Math.PI * 0.36;
+            group.add(ringMesh);
+
+            // Ambient particle constellation
+            const ptsCount = 55;
+            const pos = new Float32Array(ptsCount * 3);
+            for (let i = 0; i < ptsCount; i++) {
+                const r = 2.2 + Math.random() * 1.3;
+                const theta = Math.random() * Math.PI * 2;
+                const phi = Math.acos(2 * Math.random() - 1);
+                pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+                pos[i * 3 + 2] = r * Math.cos(phi);
+            }
+            const ptGeo = new THREE.BufferGeometry();
+            ptGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            const ptMat = new THREE.PointsMaterial({ color: 0x4338ca, size: 0.055, transparent: true, opacity: 0.45 });
+            group.add(new THREE.Points(ptGeo, ptMat));
+
+            let mx = 0, my = 0;
+            window.addEventListener('mousemove', (ev) => {
+                mx = (ev.clientX / window.innerWidth - 0.5) * 0.35;
+                my = (ev.clientY / window.innerHeight - 0.5) * 0.25;
+            }, { passive: true });
+
+            function renderEditorialThree() {
+                requestAnimationFrame(renderEditorialThree);
+                group.rotation.y += 0.0022;
+                group.rotation.x += (my - group.rotation.x) * 0.04;
+                group.rotation.z += (-mx - group.rotation.z) * 0.04;
+                editorialCard.style.transform = `perspective(1100px) rotateY(${mx * 5}deg) rotateX(${-my * 4}deg)`;
+                renderer.render(scene, camera);
+            }
+            renderEditorialThree();
+
+            window.addEventListener('resize', () => {
+                w = container.clientWidth || 560;
+                h = container.clientHeight || 420;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            });
+            return;
+        }
 
         let width = container.clientWidth || 600;
         let height = container.clientHeight || 480;
