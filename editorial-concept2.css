@@ -96,6 +96,7 @@ body.light-theme .m-hero-title {
   font-family: var(--c2-serif) !important;
   letter-spacing: -0.025em !important;
   color: #111318 !important;
+  text-transform: none !important;
 }
 
 body.light-theme .hero-highlight-gradient,
@@ -113,6 +114,7 @@ body.light-theme .m-grad-text {
 body.light-theme .btn-creative-primary,
 body.light-theme .btn-primary,
 body.light-theme .service-btn-start,
+body.light-theme .editorial-btn-start,
 body.light-theme .btn-service-cta,
 body.light-theme .btn-pillar-primary,
 body.light-theme .m-btn-primary,
@@ -130,6 +132,7 @@ body.light-theme .drawer-cta-primary {
 body.light-theme .btn-creative-primary:hover,
 body.light-theme .btn-primary:hover,
 body.light-theme .service-btn-start:hover,
+body.light-theme .editorial-btn-start:hover,
 body.light-theme .btn-service-cta:hover,
 body.light-theme .m-btn-primary:hover {
   background: #3730A3 !important;
@@ -286,8 +289,12 @@ body.light-theme .theme-toggle-btn {
    -------------------------------------------------------------------------- */
 body.light-theme .hero-section {
   background: #FAF7F2 !important;
-  padding-top: 7.2rem !important;
-  padding-bottom: 3.5rem !important;
+  padding-top: 9.8rem !important;
+  padding-bottom: 4.5rem !important;
+}
+
+body.light-theme .contact-page-wrapper {
+  padding-top: 9.8rem !important;
 }
 
 body.light-theme .hero-glow-blob,
@@ -671,4 +678,59 @@ body.light-theme .highlight-signal-red,
 body.light-theme .highlight-yellow {
   text-shadow: none !important;
 }
+
+/* --------------------------------------------------------------------------
+   11. LIVE VERIFIED POLISH FIXES (STICKY HEADER, BADGES, MODALS, HOTLINE)
+   -------------------------------------------------------------------------- */
+body.light-theme .nav-links .nav-contact-highlight,
+body.light-theme .navbar-header.scrolled .nav-links .nav-contact-highlight,
+body.light-theme.styles-hub-page .nav-links .nav-contact-highlight,
+body.light-theme.styles-hub-page .navbar-header.scrolled .nav-links .nav-contact-highlight {
+  background: #FAF7F2 !important;
+  color: #111318 !important;
+  border: 1px solid #D1C9BC !important;
+}
+
+body.light-theme .nav-links .nav-contact-highlight:hover,
+body.light-theme .navbar-header.scrolled .nav-links .nav-contact-highlight:hover,
+body.light-theme.styles-hub-page .nav-links .nav-contact-highlight:hover,
+body.light-theme.styles-hub-page .navbar-header.scrolled .nav-links .nav-contact-highlight:hover {
+  background: #111318 !important;
+  color: #FFFFFF !important;
+  border-color: #111318 !important;
+}
+
+body.light-theme .editorial-btn-journey .btn-play-circle {
+  background: #EEF2FF !important;
+  border-color: rgba(67, 56, 202, 0.25) !important;
+  color: #4338CA !important;
+}
+
+body.light-theme .editorial-btn-journey:hover span:last-child {
+  color: #4338CA !important;
+}
+
+/* Prevent floating telemetry badge overlapping viewport switcher on Web Dev hero */
+body.light-theme .floating-telemetry-pill.pill-pos-top-right {
+  top: -22px !important;
+  right: 8px !important;
+  background: #FFFFFF !important;
+  color: #111318 !important;
+  border: 1px solid #E5E0D6 !important;
+  box-shadow: 0 8px 20px rgba(17, 19, 24, 0.08) !important;
+}
+
+/* Remove bottom-center floating bar collision with hero hotline links */
+body.light-theme #floating-quick-bar {
+  display: none !important;
+}
+
+/* Ensure consultation & quick-quote modals never clip submit CTA on 900px screens */
+body.light-theme .glass-modal,
+body.light-theme #consultation-modal,
+body.light-theme #quick-quote-modal {
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+}
+
 
