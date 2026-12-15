@@ -1,0 +1,674 @@
+/* ==========================================================================
+   ELAVATEX — CONCEPT 2: WARM EDITORIAL LUXURY DESIGN SYSTEM
+   Unified Multi-Page Theme Layer across Home, Services, Styles, Brochure & Contact
+   Canvas: #FAF7F2 | Surface: #FFFFFF | Ink: #111318 | Indigo Accent: #4338CA
+   ========================================================================== */
+
+:root,
+html[data-theme="light"],
+body.light-theme {
+  --c2-ivory: #FAF7F2;
+  --c2-ivory-deep: #F3EFE6;
+  --c2-surface: #FFFFFF;
+  --c2-ink: #111318;
+  --c2-muted: #4B5563;
+  --c2-subtle: #6B7280;
+  --c2-border: #E5E0D6;
+  --c2-border-strong: #D1C9BC;
+  --c2-indigo: #4338CA;
+  --c2-indigo-hover: #3730A3;
+  --c2-indigo-soft: #EEF2FF;
+  --c2-emerald: #059669;
+  --c2-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --c2-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Map existing master tokens across all subpages */
+  --font-primary: 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --bg-dark: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F3EFE6;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F5F1E9;
+  --bg-page: #FAF7F2;
+  --bg-sheet: #FFFFFF;
+  --bg-card-subtle: #FAF7F2;
+
+  --border-glass: #E5E0D6;
+  --border-glass-glow: rgba(67, 56, 202, 0.25);
+  --border-card: #E5E0D6;
+  --border-sheet: #E5E0D6;
+
+  --accent-indigo: #4338CA;
+  --accent-purple: #4338CA;
+  --accent-cyan: #0284C7;
+  --accent-emerald: #059669;
+
+  --grad-primary: linear-gradient(135deg, #4338CA 0%, #3730A3 100%);
+  --grad-indigo-purple: linear-gradient(135deg, #4338CA 0%, #4F46E5 100%);
+
+  --text-main: #111318;
+  --text-primary: #111318;
+  --text-body: #374151;
+  --text-muted: #4B5563;
+  --text-secondary: #4B5563;
+  --text-subtle: #6B7280;
+
+  --shadow-card: 0 12px 32px rgba(17, 19, 24, 0.05);
+  --glow-indigo: 0 10px 24px rgba(67, 56, 202, 0.18);
+}
+
+/* Ensure crisp Warm Ivory ground & immediate first paint */
+body.light-theme,
+html[data-theme="light"] body,
+body.styles-hub-page {
+  background-color: #FAF7F2 !important;
+  background-image: none !important;
+  color: #111318 !important;
+  font-family: var(--c2-sans) !important;
+}
+
+/* Skip splash blockers for sub-second Core Web Vitals (LCP) */
+#intro-overlay,
+.intro-overlay,
+#elavatex-page-loader,
+.elavatex-loader-overlay {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. EDITORIAL TYPOGRAPHY & BUTTONS
+   -------------------------------------------------------------------------- */
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme .hero-title,
+body.light-theme .editorial-headline,
+body.light-theme .service-headline,
+body.light-theme .contact-hero-strip h1,
+body.light-theme .portfolio-main-title,
+body.light-theme .services-compact-title,
+body.light-theme .m-hero-title {
+  font-family: var(--c2-serif) !important;
+  letter-spacing: -0.025em !important;
+  color: #111318 !important;
+}
+
+body.light-theme .hero-highlight-gradient,
+body.light-theme .highlight-signal-red,
+body.light-theme .highlight-yellow,
+body.light-theme .m-grad-text {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #4338CA !important;
+  color: #4338CA !important;
+  font-style: italic;
+}
+
+/* Refined Royal Indigo Primary CTA */
+body.light-theme .btn-creative-primary,
+body.light-theme .btn-primary,
+body.light-theme .service-btn-start,
+body.light-theme .btn-service-cta,
+body.light-theme .btn-pillar-primary,
+body.light-theme .m-btn-primary,
+body.light-theme .drawer-cta-primary {
+  background: #4338CA !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border: 1px solid #4338CA !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.22) !important;
+  font-family: var(--c2-sans) !important;
+  font-weight: 600 !important;
+}
+
+body.light-theme .btn-creative-primary:hover,
+body.light-theme .btn-primary:hover,
+body.light-theme .service-btn-start:hover,
+body.light-theme .btn-service-cta:hover,
+body.light-theme .m-btn-primary:hover {
+  background: #3730A3 !important;
+  border-color: #3730A3 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(67, 56, 202, 0.28) !important;
+}
+
+body.light-theme .btn-creative-secondary,
+body.light-theme .btn-pillar-secondary,
+body.light-theme .service-btn-journey {
+  background: #FFFFFF !important;
+  color: #111318 !important;
+  border: 1px solid #D1C9BC !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.04) !important;
+  font-family: var(--c2-sans) !important;
+  font-weight: 600 !important;
+}
+
+body.light-theme .btn-creative-secondary:hover,
+body.light-theme .service-btn-journey:hover {
+  border-color: #111318 !important;
+  background: #FAF7F2 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. UNIFIED TRANSLUCENT IVORY HEADER & TICKER (ALL PAGES)
+   -------------------------------------------------------------------------- */
+body.light-theme .top-offer-ticker-bar,
+body.light-theme.styles-hub-page .top-offer-ticker-bar {
+  background: #111318 !important;
+  color: #FAF7F2 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+body.light-theme .top-offer-ticker-bar .offer-pill,
+body.light-theme.styles-hub-page .top-offer-ticker-bar .offer-pill {
+  background: rgba(67, 56, 202, 0.28) !important;
+  color: #C7D2FE !important;
+  border: 1px solid rgba(165, 180, 252, 0.35) !important;
+}
+
+body.light-theme .top-offer-ticker-bar .offer-text,
+body.light-theme.styles-hub-page .top-offer-ticker-bar .offer-text {
+  color: #E5E7EB !important;
+}
+
+body.light-theme .top-offer-ticker-bar .offer-action-btn,
+body.light-theme.styles-hub-page .top-offer-ticker-bar .offer-action-btn {
+  background: #4338CA !important;
+  color: #FFFFFF !important;
+  border: 1px solid #4338CA !important;
+  border-radius: 9999px !important;
+}
+
+body.light-theme .navbar-header,
+body.light-theme.styles-hub-page .navbar-header,
+body.light-theme .dedicated-fixed-navbar {
+  background: rgba(250, 247, 242, 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid #E5E0D6 !important;
+  box-shadow: 0 2px 12px rgba(17, 19, 24, 0.03) !important;
+}
+
+body.light-theme .brand-logo .logo-text,
+body.light-theme .dedicated-fixed-navbar .brand-logo,
+body.light-theme .dedicated-fixed-navbar .brand-logo .logo-text,
+body.light-theme .dedicated-fixed-navbar .brand-logo-service .logo-text,
+body.light-theme.styles-hub-page .brand-logo .logo-text {
+  color: #111318 !important;
+  font-family: var(--c2-sans) !important;
+  font-weight: 800 !important;
+}
+
+body.light-theme .brand-logo .accent-x,
+body.light-theme.styles-hub-page .brand-logo .accent-x {
+  color: #4338CA !important;
+  text-shadow: none !important;
+}
+
+body.light-theme .nav-links,
+body.light-theme.styles-hub-page .nav-links,
+body.light-theme .dedicated-nav-links {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  box-shadow: 0 2px 10px rgba(17, 19, 24, 0.04) !important;
+}
+
+body.light-theme .nav-links .nav-link,
+body.light-theme .nav-dropdown-trigger,
+body.light-theme.styles-hub-page .nav-links .nav-link,
+body.light-theme.styles-hub-page .nav-dropdown-trigger,
+body.light-theme .dedicated-nav-link {
+  color: #4B5563 !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+
+body.light-theme .nav-links .nav-link:hover,
+body.light-theme .nav-links .nav-link.active,
+body.light-theme.styles-hub-page .nav-links .nav-link:hover,
+body.light-theme.styles-hub-page .nav-links .nav-link.active,
+body.light-theme .dedicated-nav-link:hover,
+body.light-theme .dedicated-nav-link.active {
+  color: #4338CA !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+body.light-theme .nav-dropdown-menu,
+body.light-theme .service-switcher-dropdown {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  box-shadow: 0 20px 50px rgba(17, 19, 24, 0.1) !important;
+}
+
+body.light-theme .nav-dropdown-menu::before {
+  background: linear-gradient(90deg, #4338CA, #059669) !important;
+  box-shadow: none !important;
+}
+
+body.light-theme .dropdown-item-info strong,
+body.light-theme .service-dropdown-item .dropdown-item-info strong {
+  color: #111318 !important;
+}
+
+body.light-theme .dropdown-item-info span,
+body.light-theme .service-dropdown-item .dropdown-item-info span {
+  color: #4B5563 !important;
+}
+
+body.light-theme .service-current-pill {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+body.light-theme .service-pill-indicator {
+  background: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15) !important;
+}
+
+body.light-theme .mobile-toggle,
+body.light-theme .theme-toggle-btn {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. DESKTOP HERO & TRUST CARDS (HOME PAGE)
+   -------------------------------------------------------------------------- */
+body.light-theme .hero-section {
+  background: #FAF7F2 !important;
+  padding-top: 7.2rem !important;
+  padding-bottom: 3.5rem !important;
+}
+
+body.light-theme .hero-glow-blob,
+body.light-theme .hero-grid-pattern {
+  opacity: 0.25 !important;
+}
+
+body.light-theme .hero-badge,
+body.light-theme .hero-availability-pill,
+body.light-theme .service-badge-pill,
+body.light-theme .editorial-kicker,
+body.light-theme .service-kicker {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.04) !important;
+}
+
+body.light-theme .hero-badge .badge-text,
+body.light-theme .hero-availability-pill span,
+body.light-theme .service-kicker-words,
+body.light-theme .editorial-kicker .kicker-words {
+  color: #374151 !important;
+}
+
+body.light-theme .service-kicker-chip,
+body.light-theme .editorial-kicker .kicker-chip {
+  background: #EEF2FF !important;
+  color: #4338CA !important;
+  border: 1px solid rgba(67, 56, 202, 0.2) !important;
+}
+
+body.light-theme .hero-subtitle,
+body.light-theme .service-subtext,
+body.light-theme .editorial-subtext {
+  color: #4B5563 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+}
+
+body.light-theme .capability-chip,
+body.light-theme .hotline-badge {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+  box-shadow: 0 2px 6px rgba(17, 19, 24, 0.03) !important;
+}
+
+body.light-theme .hero-metrics-strip {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 14px 36px rgba(17, 19, 24, 0.06) !important;
+}
+
+body.light-theme .strip-number {
+  color: #111318 !important;
+  font-family: var(--c2-serif) !important;
+}
+
+body.light-theme .strip-label {
+  color: #4B5563 !important;
+}
+
+/* Frame 3D studio stage cleanly in ivory editorial aesthetic */
+body.light-theme .robot-studio-portal {
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F3EFE6 75%, #FAF7F2 100%) !important;
+  border: 1px solid #E5E0D6 !important;
+  box-shadow: 0 24px 60px rgba(17, 19, 24, 0.08) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. GALLERY CARDS, PORTFOLIOS, SERVICES & CONTACT (ALL PAGES)
+   -------------------------------------------------------------------------- */
+body.light-theme .glass-panel,
+body.light-theme .service-pillar-card,
+body.light-theme .compact-project-card,
+body.light-theme .compact-partnership-strip,
+body.light-theme .guarantee-showcase-bar,
+body.light-theme .contact-left-card,
+body.light-theme .contact-form-card,
+body.light-theme .studio-channel-item,
+body.light-theme .studio-guarantees-card,
+body.light-theme .platform-chip {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  box-shadow: 0 10px 28px rgba(17, 19, 24, 0.045) !important;
+  color: #111318 !important;
+}
+
+body.light-theme .compact-project-card:hover,
+body.light-theme .service-pillar-card:hover {
+  border-color: #4338CA !important;
+  box-shadow: 0 18px 40px rgba(67, 56, 202, 0.1) !important;
+}
+
+body.light-theme .compact-project-frame {
+  background: #FAF7F2 !important;
+  border-bottom: 1px solid #E5E0D6 !important;
+}
+
+body.light-theme .compact-frame-url {
+  color: #4B5563 !important;
+}
+
+body.light-theme .interactive-chip.active {
+  background: #4338CA !important;
+  color: #FFFFFF !important;
+  border-color: #4338CA !important;
+  box-shadow: 0 6px 16px rgba(67, 56, 202, 0.25) !important;
+}
+
+body.light-theme .interactive-chip {
+  background: #FAF7F2 !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. SERVICE SUB-PAGES (/services/*) — REPLACE DARK CHARCOAL/RED WITH IVORY
+   -------------------------------------------------------------------------- */
+body.light-theme .service-editorial-hero,
+body.light-theme .smm-hero,
+body.light-theme .smm-platforms,
+body.light-theme .smm-services,
+body.light-theme .smm-workflow,
+body.light-theme .smm-why-us,
+body.light-theme .smm-pricing,
+body.light-theme .smm-faq,
+body.light-theme .smm-cta,
+body.light-theme .web-redesign-section {
+  background: #FAF7F2 !important;
+  color: #111318 !important;
+}
+
+body.light-theme .web-redesign-section.alt-bg {
+  background: #F3EFE6 !important;
+}
+
+body.light-theme .service-concrete-wall,
+body.light-theme .service-spotlight-cone,
+body.light-theme .service-floor-contact,
+body.light-theme .service-bottom-fade,
+body.light-theme .editorial-graphite-wall,
+body.light-theme .editorial-spotlight-cone,
+body.light-theme .hero-bottom-fade {
+  background: #FAF7F2 !important;
+  background-image: none !important;
+  opacity: 1 !important;
+}
+
+body.light-theme .service-ambient-canvas,
+body.light-theme .hero-matrix-canvas {
+  opacity: 0.12 !important;
+}
+
+body.light-theme .btn-play-circle-red {
+  background: #EEF2FF !important;
+  color: #4338CA !important;
+  box-shadow: none !important;
+}
+
+body.light-theme .prompt-bar-red {
+  background: #4338CA !important;
+}
+
+body.light-theme .service-arrow-btn {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+/* Keep technical UI preview frames crisp & framed */
+body.light-theme .web-hero-mockup-frame {
+  border: 1px solid #E5E0D6 !important;
+  box-shadow: 0 24px 55px rgba(17, 19, 24, 0.14) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. STYLES HUB (/styles) — REPLACE DARK GRAPHITE/YELLOW WITH IVORY
+   -------------------------------------------------------------------------- */
+body.light-theme.styles-hub-page .styles-hero-section.editorial-hero,
+body.light-theme.styles-hub-page .styles-page-main,
+body.light-theme.styles-hub-page .closet-section,
+body.light-theme.styles-hub-page .glassy-lab-section,
+body.light-theme.styles-hub-page .styles-grid-section,
+body.light-theme.styles-hub-page .matrix-section,
+body.light-theme.styles-hub-page .matchmaker-section {
+  background: #FAF7F2 !important;
+  color: #111318 !important;
+}
+
+body.light-theme.styles-hub-page .editorial-rotator-deck,
+body.light-theme.styles-hub-page .rotator-prefix {
+  color: #4B5563 !important;
+}
+
+body.light-theme.styles-hub-page .styles-hero-rotator .rotator-word {
+  color: #4338CA !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. BROCHURE (/brochure) — ALIGN TO WARM IVORY & ROYAL INDIGO
+   -------------------------------------------------------------------------- */
+body.light-theme .brochure-viewport {
+  background: #FAF7F2 !important;
+}
+
+body.light-theme .brochure-nav-bar,
+body.light-theme .brochure-toolbar {
+  background: rgba(250, 247, 242, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+body.light-theme .brochure-nav-bar .brand-title {
+  color: #111318 !important;
+}
+
+body.light-theme .brochure-nav-bar .accent-x {
+  color: #4338CA !important;
+}
+
+body.light-theme .brochure-nav-bar .btn-deck-outline {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+body.light-theme .brochure-sheet {
+  border: 1px solid #E5E0D6 !important;
+  box-shadow: 0 20px 50px rgba(17, 19, 24, 0.08) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. UNIFIED MOBILE EXPERIENCE (<= 768px) — CONCEPT 2 IVORY ON MOBILE TOO
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  body.light-theme .mobile-focused-experience {
+    background: #FAF7F2 !important;
+  }
+
+  body.light-theme .m-hero-card.m-hero-obsidian {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E0D6 !important;
+    box-shadow: 0 14px 36px rgba(17, 19, 24, 0.06) !important;
+    color: #111318 !important;
+  }
+
+  body.light-theme .m-hero-obsidian .m-hero-glow {
+    display: none !important;
+  }
+
+  body.light-theme .m-hero-obsidian .m-live-pill {
+    background: #FAF7F2 !important;
+    border: 1px solid #E5E0D6 !important;
+    color: #111318 !important;
+  }
+
+  body.light-theme .m-hero-obsidian .m-hero-sub,
+  body.light-theme .m-hero-obsidian .m-micro-stats,
+  body.light-theme .m-hero-obsidian .m-micro-stats strong {
+    color: #374151 !important;
+  }
+
+  body.light-theme .m-hero-obsidian .m-call-strip {
+    background: #FAF7F2 !important;
+    border: 1px solid #E5E0D6 !important;
+    color: #111318 !important;
+  }
+
+  body.light-theme .m-quick-nav-pill,
+  body.light-theme .m-svc-stage,
+  body.light-theme .m-project-slide,
+  body.light-theme .m-quote-card,
+  body.light-theme .m-step-row {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E0D6 !important;
+    color: #111318 !important;
+  }
+
+  body.light-theme .m-svc-tab.active {
+    background: #4338CA !important;
+    color: #FFFFFF !important;
+    border-color: #4338CA !important;
+  }
+
+  body.light-theme .m-svc-tab {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E0D6 !important;
+    color: #374151 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. MOBILE DRAWER CLEAN LIGHT PALETTE
+   -------------------------------------------------------------------------- */
+body.light-theme .mobile-drawer .drawer-sheet,
+body.light-theme.styles-hub-page .mobile-drawer .drawer-sheet {
+  background: #FAF7F2 !important;
+  color: #111318 !important;
+  border-left: 1px solid #E5E0D6 !important;
+}
+
+body.light-theme .mobile-drawer .drawer-link-item,
+body.light-theme .mobile-drawer .drawer-status-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+body.light-theme .mobile-drawer .drawer-link-meta strong {
+  color: #111318 !important;
+}
+
+body.light-theme .mobile-drawer .drawer-link-meta span,
+body.light-theme .mobile-drawer .drawer-status-subtitle {
+  color: #4B5563 !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. HIGH-CONTRAST EDITORIAL CONTROLS FOR SERVICES & STYLES PAGES
+   -------------------------------------------------------------------------- */
+body.light-theme .service-slider-counter,
+body.light-theme .slider-counter,
+body.light-theme .service-scroll-prompt,
+body.light-theme .editorial-scroll-prompt,
+body.light-theme .editorial-btn-journey,
+body.light-theme .editorial-bottom-strip {
+  color: #111318 !important;
+  border-color: #E5E0D6 !important;
+}
+
+body.light-theme .service-bottom-strip {
+  border-top-color: #E5E0D6 !important;
+}
+
+body.light-theme .slider-arrow-btn,
+body.light-theme .service-arrow-btn {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+body.light-theme .slider-arrow-btn:hover,
+body.light-theme .service-arrow-btn:hover {
+  border-color: #4338CA !important;
+  color: #4338CA !important;
+  background: #EEF2FF !important;
+}
+
+body.light-theme .prompt-bar,
+body.light-theme .prompt-bar-red {
+  background: #4338CA !important;
+}
+
+body.light-theme.styles-hub-page .nav-actions .btn-primary {
+  background: #4338CA !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.22) !important;
+}
+
+body.light-theme.styles-hub-page .theme-toggle-btn {
+  border-color: #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+body.light-theme.styles-hub-page .mobile-toggle .bar {
+  background: #111318 !important;
+}
+
+body.light-theme.styles-hub-page .dropdown-footer-link {
+  color: #4338CA !important;
+  background: #EEF2FF !important;
+  border-color: rgba(67, 56, 202, 0.25) !important;
+}
+
+body.light-theme .highlight-signal-red,
+body.light-theme .highlight-yellow {
+  text-shadow: none !important;
+}
+
