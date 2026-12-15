@@ -16,25 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {
             console.log("Lead saved locally.", e);
         }
-        // Bridge website leads into Farhan's 24/7 Growth Engine via email sync
-        try {
-            fetch('https://formsubmit.co/ajax/samifarhan64@gmail.com', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({
-                    _subject: `[ElavateX Website Lead] ${leadObj.name || 'New Inquiry'}`,
-                    _template: 'box',
-                    Name: leadObj.name || '',
-                    Phone: leadObj.phone || '',
-                    Email: leadObj.email || '',
-                    Service: leadObj.service || '',
-                    Budget: leadObj.budget || '',
-                    Timeline: leadObj.timeline || '',
-                    Channel: leadObj.channel || '',
-                    Message: leadObj.message || ''
-                })
-            }).catch(() => {});
-        } catch (e) {}
     }
 
     async function dispatchReviewToFirebase(reviewObj) {
