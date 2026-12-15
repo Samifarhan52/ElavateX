@@ -1,6 +1,6 @@
 /**
  * ElavateX - Master Client Logic
- * Features: Black Carpet Wipe, Cinematic Intro, Live Case Studies, Testomiles, Admin Portal, Live Firebase Cloud Firestore
+ * Features: Black Carpet Wipe, Cinematic Intro, Live Case Studies, Testimonials, Admin Portal, Live Firebase Cloud Firestore
  * Brand: ElavateX | Domain: ElavateX.com
  */
 
@@ -1030,7 +1030,7 @@ Would you like to start a project inquiry right now?`;
                         </div>
                         <div class="chat-lead-field">
                             <label>WhatsApp / Phone Number *</label>
-                            <input type="tel" id="clead-phone" placeholder="10-digit number" maxlength="10" required>
+                            <input type="tel" id="clead-phone" placeholder="Phone / WhatsApp (8-15 digits)" maxlength="15" required>
                         </div>
                         <button type="submit" class="chat-lead-submit" id="clead-submit-btn">Submit Enquiry &rarr;</button>
                     </form>
@@ -1050,10 +1050,10 @@ Would you like to start a project inquiry right now?`;
                 const company = document.getElementById('clead-company').value.trim() || 'N/A';
                 const service = document.getElementById('clead-service').value;
                 const requirement = document.getElementById('clead-req').value.trim();
-                const phone = document.getElementById('clead-phone').value.trim();
+                const phone = document.getElementById('clead-phone').value.trim().replace(/\D/g, '');
 
-                if (phone.length !== 10 || isNaN(phone)) {
-                    alert("Please enter a valid 10-digit phone number.");
+                if (phone.length < 8 || phone.length > 15) {
+                    alert("Please enter a valid 8–15 digit phone / WhatsApp number.");
                     return;
                 }
 
@@ -1656,7 +1656,7 @@ Would you like to start a project inquiry right now?`;
             </div>
             <div class="pro-field">
                 <label for="${prefix}-phone">Mobile / WhatsApp Number *</label>
-                <input type="tel" id="${prefix}-phone" class="pro-input" inputmode="numeric" placeholder="Enter 10-digit mobile number" required>
+                <input type="tel" id="${prefix}-phone" class="pro-input" inputmode="numeric" placeholder="WhatsApp / Phone (with country code)" required>
             </div>
             <div class="pro-field">
                 <label for="${prefix}-email">Email ID *</label>
@@ -1955,16 +1955,26 @@ Would you like to start a project inquiry right now?`;
             }
         });
 
-        // Trigger automatically exactly 6 seconds after visitor lands (skip dedicated /contact page)
+        // Trigger smoothly once visitor scrolls past 45% of the showcase (skip /contact)
         const path = window.location.pathname.toLowerCase();
         const isContactPage = path.includes('/contact');
         if (!isContactPage) {
-            setTimeout(() => {
+            const maybeOpenPopup = () => {
                 const otherModalOpen = document.querySelector('dialog[open]') || document.querySelector('.chat-drawer.open');
                 if (!hasInteractedOrSubmitted && !otherModalOpen) {
+                    hasInteractedOrSubmitted = true;
                     openSixSecModal();
                 }
-            }, 6000);
+            };
+            const onScrollPopup = () => {
+                const docHeight = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+                if (window.scrollY / docHeight >= 0.45) {
+                    window.removeEventListener('scroll', onScrollPopup);
+                    maybeOpenPopup();
+                }
+            };
+            window.addEventListener('scroll', onScrollPopup, { passive: true });
+            setTimeout(maybeOpenPopup, 28000);
         }
     }
     initSixSecLeadPopup();
@@ -2245,25 +2255,11 @@ Would you like to start a project inquiry right now?`;
             return;
         }
 
-        // 2. Facebook placeholder click
-        const facebookBtn = e.target.closest('.social-icon-btn.facebook');
-        if (facebookBtn) {
+        // 2. Facebook / LinkedIn direct discovery routing (no dead-end placeholder)
+        const socialRedirectBtn = e.target.closest('.social-icon-btn.facebook, .social-icon-btn.linkedin');
+        if (socialRedirectBtn) {
             e.preventDefault();
-            showToast("Facebook channel is coming soon!");
-            gsap.timeline()
-                .to(facebookBtn, { x: -4, duration: 0.05, repeat: 5, yoyo: true })
-                .to(facebookBtn, { x: 0, duration: 0.05 });
-            return;
-        }
-
-        // 3. LinkedIn placeholder click
-        const linkedinBtn = e.target.closest('.social-icon-btn.linkedin');
-        if (linkedinBtn) {
-            e.preventDefault();
-            showToast("LinkedIn profile is coming soon!");
-            gsap.timeline()
-                .to(linkedinBtn, { x: -4, duration: 0.05, repeat: 5, yoyo: true })
-                .to(linkedinBtn, { x: 0, duration: 0.05 });
+            window.location.href = 'contact.html#project-form-anchor';
             return;
         }
     });

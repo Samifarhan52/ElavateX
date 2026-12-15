@@ -2383,24 +2383,10 @@
                 submitBtn.innerHTML = `Authenticating...`;
                 if (errorAlert) errorAlert.style.display = 'none';
 
-                const isValidExecutiveCreds = 
-                    (email.toLowerCase() === "farhan@elavatex.com" && password === "Mycareer") ||
-                    (email.toLowerCase() === "kamal@elavatex.com" && password === "Mycareer");
-
                 try {
                     let userCred = null;
                     if (auth) {
-                        try {
-                            userCred = await signInWithEmailAndPassword(auth, email, password);
-                        } catch (authErr) {
-                            if ((authErr.code === 'auth/user-not-found' || authErr.code === 'auth/invalid-credential' || authErr.code === 'auth/invalid-email') && password === 'Mycareer') {
-                                try {
-                                    userCred = await createUserWithEmailAndPassword(auth, email, password);
-                                } catch (createErr) {
-                                    console.warn("User creation notice:", createErr);
-                                }
-                            }
-                        }
+                        userCred = await signInWithEmailAndPassword(auth, email, password);
                     }
 
                     if (userCred && userCred.user) {
@@ -2412,15 +2398,6 @@
                             timestamp: Date.now()
                         });
                         showDashboardUI({ email: userCred.user.email });
-                    } else if (isValidExecutiveCreds) {
-                        sessionStorage.setItem('elavatex_admin_auth', JSON.stringify({ email: email, time: Date.now() }));
-                        saveAuditLogToFirestore({
-                            action: "Executive Admin Sign In",
-                            user: email.includes("kamal") ? "Kamal (Co-Founder)" : "Farhan (CEO)",
-                            details: "Authenticated Executive Session",
-                            timestamp: Date.now()
-                        });
-                        showDashboardUI({ email: email });
                     } else {
                         throw new Error("Invalid email or password. Access denied.");
                     }
