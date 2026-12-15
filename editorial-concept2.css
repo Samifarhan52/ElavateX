@@ -1135,6 +1135,13 @@ body.light-theme .user-review-card {
   color: #111318 !important;
 }
 
+/* Preserve crisp ivory headings inside dark navy brochure cover & section banners */
+body.light-theme .sheet-cover-master h1.cover-headline,
+body.light-theme .brochure-sheet .guide-sec-title {
+  color: #FAF7F2 !important;
+}
+
+
 
 
 
