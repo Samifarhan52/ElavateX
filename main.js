@@ -421,6 +421,69 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderReviews();
 
+    // Flagship Case Study Proof Modal Handler
+    const CASE_STUDIES = {
+        azalea: {
+            badge: 'Global Advisory • Doha, Qatar',
+            title: 'Azalea Tourism & Consultancy',
+            outcome: 'Outcome: +3.1x Visa & Study Inquiries • Delivered in 10 Days',
+            challenge: 'Manual spreadsheet tracking and slow template pages caused international visa applicants to drop off before booking consultations.',
+            solution: 'Engineered a multi-pathway visa assessment engine, sub-second landing architecture, and direct WhatsApp lead routing with automated CRM sync.',
+            stack: 'Custom Web Architecture • Edge Caching • WhatsApp Automation • 99/100 SEO',
+            url: 'https://azaleaconsultancy.com'
+        },
+        hellobotz: {
+            badge: 'WhatsApp SaaS • Meta Cloud API',
+            title: 'HelloBotz Automation Platform',
+            outcome: 'Outcome: < 0.4s Dashboard Load • 24/7 Automated Customer Support',
+            challenge: 'Agencies needed a unified interface to run high-volume Meta Cloud WhatsApp broadcasts with real-time delivery telemetry and multi-agent handoff.',
+            solution: 'Built a drag-and-drop flow builder, webhook ingestion pipeline, broadcast analytics chart engine, and shared live team inbox.',
+            stack: 'React • Node/FastAPI • Meta Cloud API • Real-Time WebSockets',
+            url: 'https://hellobotz.com'
+        },
+        edu: {
+            badge: 'Global EdTech • Bengaluru & Abroad',
+            title: 'The Edu Consultant Ecosystem',
+            outcome: 'Outcome: 100+ Partner Universities Indexed • Page-1 Local & Study-Abroad SEO',
+            challenge: 'Students struggled to compare domestic Bangalore institutions and overseas university pathways in one responsive portal.',
+            solution: 'Architected structured multi-domain SEO pages, interactive eligibility/counseling workflows, and mobile-first inquiry capture.',
+            stack: 'Technical SEO Schema • Responsive Web Portal • Lead CRM Integration',
+            url: 'https://theeduconsultant.com'
+        },
+        trait: {
+            badge: 'Enterprise AI • Deep Tech',
+            title: 'TRAIT Innovation Platform',
+            outcome: 'Outcome: 0.8ms UI Response • Interactive 3D WebGL & Document AI Pipeline',
+            challenge: 'Needed an enterprise-grade interface showcasing legal AI workflows and high-throughput telemetry without sacrificing browser frame rate.',
+            solution: 'Engineered hardware-accelerated Three.js visuals paired with modular analytics dashboards and encrypted client workflows.',
+            stack: 'Three.js WebGL • Modular Telemetry UI • Enterprise AI Backend',
+            url: 'https://traitinnovation.com'
+        }
+    };
+
+    const caseModal = document.getElementById('case-study-modal');
+    const caseClose = document.getElementById('case-modal-close');
+    const caseReqBtn = document.getElementById('cs-request-btn');
+    if (caseModal) {
+        document.querySelectorAll('.btn-case-study').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const cs = CASE_STUDIES[btn.getAttribute('data-case')];
+                if (!cs) return;
+                document.getElementById('cs-badge').textContent = cs.badge;
+                document.getElementById('cs-title').textContent = cs.title;
+                document.getElementById('cs-outcome').textContent = cs.outcome;
+                document.getElementById('cs-challenge').textContent = cs.challenge;
+                document.getElementById('cs-solution').textContent = cs.solution;
+                document.getElementById('cs-stack').textContent = cs.stack;
+                document.getElementById('cs-live-link').href = cs.url;
+                caseModal.showModal();
+            });
+        });
+        if (caseClose) caseClose.addEventListener('click', () => caseModal.close());
+        if (caseReqBtn) caseReqBtn.addEventListener('click', () => caseModal.close());
+        caseModal.addEventListener('click', (e) => { if (e.target === caseModal) caseModal.close(); });
+    }
+
     // ----------------------------------------------------------------------
     // 4. Fully Integrated Admin Control Gateway & Dashboard
     // ----------------------------------------------------------------------
