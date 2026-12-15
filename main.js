@@ -16,6 +16,25 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {
             console.log("Lead saved locally.", e);
         }
+        // Bridge website leads into Farhan's 24/7 Growth Engine via email sync
+        try {
+            fetch('https://formsubmit.co/ajax/samifarhan64@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: `[ElavateX Website Lead] ${leadObj.name || 'New Inquiry'}`,
+                    _template: 'box',
+                    Name: leadObj.name || '',
+                    Phone: leadObj.phone || '',
+                    Email: leadObj.email || '',
+                    Service: leadObj.service || '',
+                    Budget: leadObj.budget || '',
+                    Timeline: leadObj.timeline || '',
+                    Channel: leadObj.channel || '',
+                    Message: leadObj.message || ''
+                })
+            }).catch(() => {});
+        } catch (e) {}
     }
 
     async function dispatchReviewToFirebase(reviewObj) {
@@ -1423,7 +1442,7 @@ Would you like to start a project inquiry right now?`;
         const phoneInput = form.querySelector('input[type="tel"]');
         if (phoneInput) {
             phoneInput.addEventListener('input', (e) => {
-                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+                e.target.value = e.target.value.replace(/\D/g, '').slice(0, 15);
             });
         }
 
@@ -1459,8 +1478,8 @@ Would you like to start a project inquiry right now?`;
             const statusEl = form.querySelector('.form-status-alert, #inpage-form-status');
             const successCard = document.getElementById('discovery-form-success');
 
-            if (phone.trim().length !== 10) {
-                alert('Please enter a valid 10-digit WhatsApp number (e.g. 9876543210).');
+            if (phone.trim().length < 8 || phone.trim().length > 15) {
+                alert('Please enter a valid 8–15 digit WhatsApp/phone number (including country code if outside India).');
                 return;
             }
 
