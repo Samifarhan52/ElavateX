@@ -4,7 +4,11 @@
    Canvas: #FAF7F2 | Surface: #FFFFFF | Ink: #111318 | Indigo Accent: #4338CA
    ========================================================================== */
 
-:root,
+:root {
+  --c2-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --c2-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 html[data-theme="light"],
 body.light-theme {
   --c2-ivory: #FAF7F2;
@@ -61,10 +65,10 @@ body.light-theme {
   --glow-indigo: 0 10px 24px rgba(67, 56, 202, 0.18);
 }
 
-/* Ensure crisp Warm Ivory ground & immediate first paint */
+/* Ensure crisp Warm Ivory ground & immediate first paint in Light Theme */
 body.light-theme,
 html[data-theme="light"] body,
-body.styles-hub-page {
+body.light-theme.styles-hub-page {
   background-color: #FAF7F2 !important;
   background-image: none !important;
   color: #111318 !important;
@@ -1712,9 +1716,19 @@ body.light-theme .floating-telemetry-pill.pill-pos-top-right {
   box-shadow: 0 8px 20px rgba(17, 19, 24, 0.08) !important;
 }
 
-/* Remove bottom-center floating bar collision with hero hotline links */
-body.light-theme #floating-quick-bar {
+/* Remove bottom-center floating bar collision with hero hotline links across all themes */
+#floating-quick-bar,
+body.light-theme #floating-quick-bar,
+body.dark-theme #floating-quick-bar {
   display: none !important;
+}
+
+/* Eliminate legacy dark-green gradient smear on 04 / PARTNERSHIP card in Light Theme */
+body.light-theme .service-pillar-card.pillar-highlight,
+body.light-theme .partnership-stage-card.stage-highlight {
+  background: #FFFFFF !important;
+  border: 1px solid #A7F3D0 !important;
+  border-top: 3px solid #059669 !important;
 }
 
 /* Ensure consultation & quick-quote modals never clip, bleed, or hide under nav/footer */
@@ -2376,6 +2390,286 @@ body.light-theme .user-review-card {
   background: #FFFFFF !important;
   border: 1px solid #E5E0D6 !important;
   color: #111318 !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. CONCEPT 2 OBSIDIAN DARK MODE — COMPLETE HIGH-CONTRAST PARITY
+   Activated when user switches theme to Dark Mode (data-theme="dark")
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"],
+body.dark-theme {
+  --font-primary: 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --bg-dark: #090D16;
+  --bg-page: #090D16;
+  --bg-surface: #0F172A;
+  --bg-surface-subtle: #111827;
+  --bg-card: #111827;
+  --bg-card-hover: #1E293B;
+  --bg-card-subtle: #0F172A;
+
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-glass-glow: rgba(129, 140, 248, 0.35);
+  --border-card: rgba(255, 255, 255, 0.12);
+
+  --accent-indigo: #818CF8;
+  --accent-purple: #818CF8;
+  --accent-cyan: #38BDF8;
+  --accent-emerald: #34D399;
+
+  --text-main: #F8FAFC;
+  --text-primary: #F8FAFC;
+  --text-body: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-secondary: #CBD5E1;
+  --text-subtle: #94A3B8;
+}
+
+body.dark-theme,
+html[data-theme="dark"] body,
+body.dark-theme.styles-hub-page {
+  background-color: #090D16 !important;
+  color: #F8FAFC !important;
+  font-family: var(--c2-sans) !important;
+}
+
+html[data-theme="dark"] .ex-editorial-reveal {
+  background-color: #090D16 !important;
+  color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .ex-reveal-name {
+  color: #F8FAFC !important;
+}
+
+html[data-theme="dark"] .ex-reveal-tag {
+  color: #94A3B8 !important;
+}
+
+body.dark-theme h1,
+body.dark-theme h2,
+body.dark-theme h3,
+body.dark-theme h4,
+body.dark-theme .hero-headline,
+body.dark-theme .section-title,
+body.dark-theme .editorial-headline,
+body.dark-theme .editorial-h2,
+body.dark-theme .pillar-title,
+body.dark-theme .service-card-body h3,
+body.dark-theme .portfolio-card-creative h3,
+body.dark-theme .workflow-card-title,
+body.dark-theme .mobile-tech-cat-title {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme p,
+body.dark-theme .hero-subtitle,
+body.dark-theme .section-subtitle,
+body.dark-theme .pillar-desc,
+body.dark-theme .workflow-card-desc,
+body.dark-theme .faq-answer p {
+  color: #CBD5E1 !important;
+}
+
+/* Navbar, Brand & Links in Dark Mode */
+body.dark-theme .navbar-header,
+body.dark-theme .dedicated-fixed-navbar {
+  background: rgba(9, 13, 22, 0.92) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-theme .brand-logo .logo-text,
+body.dark-theme .dedicated-fixed-navbar .brand-logo .logo-text,
+body.dark-theme .dedicated-fixed-navbar .brand-logo-service .logo-text {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .brand-logo .accent-x {
+  color: #818CF8 !important;
+}
+
+body.dark-theme .nav-links,
+body.dark-theme .dedicated-nav-links {
+  background: rgba(17, 24, 39, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+body.dark-theme .nav-links .nav-link,
+body.dark-theme .nav-dropdown-trigger,
+body.dark-theme .dedicated-nav-link {
+  color: #CBD5E1 !important;
+}
+
+body.dark-theme .nav-links .nav-link:hover,
+body.dark-theme .nav-links .nav-link.active,
+body.dark-theme .dedicated-nav-link:hover,
+body.dark-theme .dedicated-nav-link.active {
+  color: #FFFFFF !important;
+}
+
+body.dark-theme .nav-links .nav-contact-highlight {
+  background: rgba(129, 140, 248, 0.18) !important;
+  border: 1px solid rgba(129, 140, 248, 0.45) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .nav-dropdown-menu,
+body.dark-theme .service-switcher-dropdown {
+  background: #111827 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+body.dark-theme .dropdown-item-info strong,
+body.dark-theme .service-current-pill {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .service-current-pill {
+  background: #111827 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Secondary Hero Buttons, Inline Meta Strip & Hero Stage in Dark Mode */
+body.dark-theme .btn-creative-secondary,
+body.dark-theme .editorial-btn-journey,
+body.dark-theme .service-btn-journey,
+body.dark-theme .btn-pillar-secondary,
+body.dark-theme .btn-creative-outline {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .btn-creative-secondary span,
+body.dark-theme .editorial-btn-journey span,
+body.dark-theme .btn-creative-secondary svg {
+  color: #F8FAFC !important;
+  stroke: #F8FAFC !important;
+}
+
+body.dark-theme .hero-compact-meta-bar {
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+  color: #94A3B8 !important;
+}
+
+body.dark-theme .compact-meta-link {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .compact-meta-link.wa {
+  color: #34D399 !important;
+}
+
+body.dark-theme .hero-editorial-card {
+  background: #111827 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+body.dark-theme .hero-editorial-pill-top,
+body.dark-theme .hero-editorial-pill-bottom {
+  background: rgba(17, 24, 39, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #F8FAFC !important;
+}
+
+/* Sections, Service Pillar Cards, Case Studies & Modals in Dark Mode */
+body.dark-theme section:not(.brochure-sheet):not(.sandbox-canvas),
+body.dark-theme #creative-services,
+body.dark-theme .section-services,
+body.dark-theme .section-portfolio,
+body.dark-theme .section-faq,
+body.dark-theme .section-testimonials {
+  background-color: #090D16 !important;
+}
+
+body.dark-theme .service-pillar-card,
+body.dark-theme .portfolio-card-creative,
+body.dark-theme .workflow-card-item,
+body.dark-theme .mobile-tech-card,
+body.dark-theme .faq-item,
+body.dark-theme .user-review-card,
+body.dark-theme .compact-partnership-strip,
+body.dark-theme .contact-hero-card,
+body.dark-theme .contact-form-card,
+body.dark-theme .m-quote-card {
+  background: #111827 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .service-pillar-card.pillar-highlight,
+body.dark-theme .partnership-stage-card.stage-highlight {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, #111827 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+  border-top: 3px solid #10B981 !important;
+}
+
+body.dark-theme .btn-case-study {
+  background: rgba(129, 140, 248, 0.16) !important;
+  color: #C7D2FE !important;
+  border-color: rgba(129, 140, 248, 0.32) !important;
+}
+
+body.dark-theme .cs-block {
+  background: #0F172A !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.dark-theme .cs-block strong {
+  color: #818CF8 !important;
+}
+
+body.dark-theme .cs-block p {
+  color: #CBD5E1 !important;
+}
+
+body.dark-theme .six-sec-modal-card,
+body.dark-theme .glass-modal .modal-content {
+  background: #111827 !important;
+  background-color: #111827 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .six-sec-modal-card .six-sec-title,
+body.dark-theme .six-sec-modal-card .pro-field label,
+body.dark-theme .glass-modal .modal-title {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .six-sec-modal-card .six-sec-subtitle,
+body.dark-theme .glass-modal .modal-subtitle {
+  color: #94A3B8 !important;
+}
+
+body.dark-theme .six-sec-modal-card .pro-input,
+body.dark-theme .six-sec-modal-card .pro-svc-chip,
+body.dark-theme .six-sec-modal-card .pro-connect-btn,
+body.dark-theme .m-quote-card .pro-input,
+body.dark-theme .m-quote-card .pro-svc-chip,
+body.dark-theme .m-quote-card .pro-connect-btn {
+  background: #1E293B !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .six-sec-modal-card > .six-sec-close-btn,
+body.dark-theme .glass-modal .modal-content > .modal-close {
+  background: rgba(30, 41, 59, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .mobile-bottom-dock {
+  background: rgba(15, 23, 42, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+body.dark-theme .mobile-dock-item {
+  color: #CBD5E1 !important;
 }
 
 
