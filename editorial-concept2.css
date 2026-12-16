@@ -450,6 +450,11 @@ body.light-theme .editorial-btn-journey:hover .btn-play-circle {
 }
 
 /* WhatsApp Buttons -> Emerald Core -> Emerald-Cyan-Indigo Multi-Color Hover */
+body.light-theme .btn-deck {
+  font-family: var(--c2-sans) !important;
+  white-space: nowrap !important;
+}
+
 body.light-theme .m-btn-whatsapp,
 body.light-theme .m-btn-whatsapp-submit,
 body.light-theme .drawer-cta-whatsapp,
@@ -457,6 +462,7 @@ body.light-theme .hotline-badge.whatsapp,
 body.light-theme .btn-whatsapp-pill,
 body.light-theme .btn-whatsapp-outline,
 body.light-theme .btn-deck-whatsapp {
+  font-family: var(--c2-sans) !important;
   border-radius: 9999px !important;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.32s ease, color 0.25s ease !important;
 }
@@ -1052,8 +1058,20 @@ body.light-theme .brochure-toolbar {
   color: #111318 !important;
 }
 
+body.light-theme .brochure-nav-bar .nav-actions {
+  gap: 0.4rem !important;
+  flex-wrap: nowrap !important;
+}
+
 body.light-theme .brochure-nav-bar .brand-title {
   color: #111318 !important;
+  font-family: var(--c2-sans) !important;
+}
+
+body.light-theme .brochure-nav-bar .brand-badge {
+  color: #4B5563 !important;
+  font-family: var(--c2-sans) !important;
+  white-space: nowrap !important;
 }
 
 body.light-theme .brochure-nav-bar .accent-x {
@@ -1064,11 +1082,454 @@ body.light-theme .brochure-nav-bar .btn-deck-outline {
   background: #FFFFFF !important;
   border: 1px solid #E5E0D6 !important;
   color: #111318 !important;
+  padding: 0.42rem 0.78rem !important;
+  font-size: 0.78rem !important;
+}
+
+body.light-theme .brochure-nav-bar .btn-deck-primary,
+body.light-theme .brochure-nav-bar .btn-deck-whatsapp {
+  padding: 0.42rem 0.85rem !important;
+  font-size: 0.78rem !important;
+}
+
+body.light-theme .brochure-nav-bar .theme-toggle-btn {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+  border-radius: 9999px !important;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+}
+
+/* Desktop Floating Jump Sidebar -> Warm Ivory Frosted Architectural Menu */
+@media screen and (min-width: 1280px) {
+  body.light-theme .deck-sidebar-pills {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border: 1px solid #E5E0D6 !important;
+    box-shadow: 0 18px 42px rgba(17, 19, 24, 0.08) !important;
+  }
+
+  body.light-theme .deck-sidebar-pills .deck-nav-dot {
+    color: #374151 !important;
+    font-family: var(--c2-sans) !important;
+  }
+
+  body.light-theme .deck-sidebar-pills .deck-nav-dot span {
+    color: #4338CA !important;
+  }
+
+  body.light-theme .deck-sidebar-pills .deck-nav-dot:hover {
+    background: #EEF2FF !important;
+    color: #4338CA !important;
+  }
 }
 
 body.light-theme .brochure-sheet {
+  background: #FFFFFF !important;
   border: 1px solid #E5E0D6 !important;
-  box-shadow: 0 20px 50px rgba(17, 19, 24, 0.08) !important;
+  box-shadow: 0 20px 50px rgba(17, 19, 24, 0.07) !important;
+  color: #111318 !important;
+}
+
+/* Sheet 1 Cover -> Warm Ivory Studio Hero Backdrop */
+body.light-theme .sheet-cover-master {
+  background-color: #FFFFFF !important;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 86% 14%, rgba(67, 56, 202, 0.1) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 72%),
+    radial-gradient(ellipse 65% 50% at 14% 88%, rgba(16, 185, 129, 0.07) 0%, transparent 70%),
+    radial-gradient(circle, rgba(67, 56, 202, 0.11) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 24px 24px !important;
+  color: #111318 !important;
+}
+
+body.light-theme .sheet-cover-master .cover-master-hero-visual {
+  top: 20mm !important;
+  left: 11mm !important;
+  right: 11mm !important;
+  height: 130mm !important;
+  border-radius: 16px !important;
+  border: 1px solid #D1C9BC !important;
+  box-shadow: 0 24px 54px rgba(67, 56, 202, 0.14), 0 10px 24px rgba(17, 19, 24, 0.12) !important;
+}
+
+body.light-theme .sheet-cover-master .cover-hero-img {
+  opacity: 1 !important;
+  object-position: center center !important;
+  filter: contrast(1.04) saturate(1.06) !important;
+}
+
+body.light-theme .sheet-cover-master .cover-hero-overlay-grad {
+  background: linear-gradient(180deg, rgba(17, 19, 24, 0.02) 0%, rgba(17, 19, 24, 0.18) 100%) !important;
+}
+
+body.light-theme .sheet-cover-master .cover-brand-title {
+  color: #111318 !important;
+  font-family: var(--c2-sans) !important;
+}
+
+body.light-theme .sheet-cover-master .cover-brand-title .accent-x {
+  color: #4338CA !important;
+}
+
+body.light-theme .sheet-cover-master .cover-brand-sub {
+  color: #4B5563 !important;
+}
+
+body.light-theme .sheet-cover-master .cover-since-badge {
+  background: #EEF2FF !important;
+  color: #4338CA !important;
+  border: 1px solid rgba(67, 56, 202, 0.24) !important;
+  white-space: nowrap !important;
+}
+
+body.light-theme .sheet-cover-master .cover-status-pill {
+  background: #ECFDF5 !important;
+  border: 1px solid rgba(5, 150, 105, 0.26) !important;
+  color: #047857 !important;
+}
+
+body.light-theme .sheet-cover-master .pulse-dot-green {
+  background: #059669 !important;
+}
+
+body.light-theme .sheet-cover-master .cover-feature-pill {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.04) !important;
+}
+
+body.light-theme .sheet-cover-master h1.cover-headline {
+  color: #111318 !important;
+  font-family: var(--c2-serif) !important;
+}
+
+body.light-theme .sheet-cover-master .cover-headline .gold-text {
+  background: linear-gradient(135deg, #4338CA 0%, #6D28D9 60%, #0284C7 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #4338CA !important;
+}
+
+body.light-theme .sheet-cover-master .cover-sub-desc {
+  color: #4B5563 !important;
+}
+
+body.light-theme .sheet-cover-master .cover-categories-strip {
+  background: #FAF7F2 !important;
+  border: 1px solid #E5E0D6 !important;
+  border-radius: 10px !important;
+}
+
+body.light-theme .sheet-cover-master .cover-categories-strip span {
+  color: #111318 !important;
+  font-weight: 700 !important;
+}
+
+body.light-theme .sheet-cover-master .cover-checklist-strip {
+  color: #4B5563 !important;
+}
+
+body.light-theme .sheet-cover-master .cover-checklist-strip strong {
+  color: #059669 !important;
+}
+
+body.light-theme .sheet-cover-master .cover-contact-bar {
+  background: #FFFFFF !important;
+  border: 1px solid #E5E0D6 !important;
+  box-shadow: 0 10px 26px rgba(17, 19, 24, 0.06) !important;
+}
+
+body.light-theme .sheet-cover-master .cover-contact-item {
+  text-decoration: none !important;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+body.light-theme .sheet-cover-master .cover-contact-item:hover {
+  transform: translateY(-1px);
+}
+
+body.light-theme .sheet-cover-master .cover-contact-label {
+  color: #4338CA !important;
+}
+
+body.light-theme .sheet-cover-master .cover-contact-val {
+  color: #111318 !important;
+  font-family: var(--c2-sans) !important;
+}
+
+/* Guide Section Headers -> Concept 2 Editorial Indigo-Tinted Studio Banner */
+body.light-theme .brochure-sheet .guide-section-header {
+  background: linear-gradient(135deg, #FAF7F2 0%, #EEF2FF 100%) !important;
+  border: 1px solid rgba(67, 56, 202, 0.22) !important;
+  border-left: 4px solid #4338CA !important;
+  color: #111318 !important;
+}
+
+body.light-theme .brochure-sheet .guide-sec-num {
+  color: #4338CA !important;
+  font-family: var(--c2-serif) !important;
+}
+
+body.light-theme .brochure-sheet .guide-sec-kicker {
+  color: #4338CA !important;
+}
+
+body.light-theme .brochure-sheet .guide-sec-title {
+  color: #111318 !important;
+  font-family: var(--c2-serif) !important;
+}
+
+body.light-theme .brochure-sheet .guide-sec-subtitle {
+  color: #4B5563 !important;
+}
+
+body.light-theme .brochure-sheet .guide-sec-count-pill {
+  background: #FFFFFF !important;
+  border: 1px solid #D1C9BC !important;
+  box-shadow: 0 4px 12px rgba(17, 19, 24, 0.04) !important;
+}
+
+body.light-theme .brochure-sheet .guide-sec-count-num {
+  color: #4338CA !important;
+  font-family: var(--c2-sans) !important;
+}
+
+body.light-theme .brochure-sheet .guide-sec-count-lbl {
+  color: #4B5563 !important;
+}
+
+/* Brochure Cards, Callouts, Roadmap Circles & Accents -> Indigo & Stone Harmony */
+body.light-theme .brochure-sheet .guide-card,
+body.light-theme .brochure-sheet .about-stat-card,
+body.light-theme .brochure-sheet .about-lifecycle-card,
+body.light-theme .brochure-sheet .glance-stream-card,
+body.light-theme .brochure-sheet .why-reason-card,
+body.light-theme .brochure-sheet .roadmap-step-row,
+body.light-theme .brochure-sheet .case-study-card,
+body.light-theme .brochure-sheet .visit-us-bar {
+  background: #FFFFFF !important;
+  border-color: #E5E0D6 !important;
+}
+
+body.light-theme .brochure-sheet .about-stat-num.gold,
+body.light-theme .brochure-sheet .about-eyebrow,
+body.light-theme .brochure-sheet .visit-us-lbl {
+  color: #4338CA !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+body.light-theme .brochure-sheet .visit-us-val {
+  font-size: 0.50rem !important;
+  line-height: 1.35 !important;
+}
+
+body.light-theme .brochure-sheet .guide-spec-box {
+  background: #F3EFE6 !important;
+  border: 1px solid #E5E0D6 !important;
+  color: #111318 !important;
+}
+
+body.light-theme .brochure-sheet .guide-spec-label {
+  background: #4338CA !important;
+  color: #FFFFFF !important;
+}
+
+body.light-theme .brochure-sheet .guide-star-box {
+  background: #EEF2FF !important;
+  border: 1px solid rgba(67, 56, 202, 0.22) !important;
+  color: #3730A3 !important;
+}
+
+body.light-theme .brochure-sheet .guide-star-box strong {
+  color: #1E1B4B !important;
+}
+
+body.light-theme .brochure-sheet .guide-badge-pill {
+  background: #EEF2FF !important;
+  border-color: rgba(67, 56, 202, 0.25) !important;
+  color: #4338CA !important;
+}
+
+body.light-theme .brochure-sheet .guide-badge-pill.green {
+  background: #ECFDF5 !important;
+  border-color: rgba(5, 150, 105, 0.26) !important;
+  color: #047857 !important;
+}
+
+body.light-theme .brochure-sheet .guide-badge-pill.blue {
+  background: #F0F9FF !important;
+  border-color: rgba(2, 132, 199, 0.26) !important;
+  color: #0369A1 !important;
+}
+
+body.light-theme .brochure-sheet .roadmap-step-circle,
+body.light-theme .brochure-sheet .why-step-num-circle {
+  background: #4338CA !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 10px rgba(67, 56, 202, 0.22) !important;
+}
+
+body.light-theme .brochure-sheet .qa-card.gold-edge {
+  border-left-color: #4338CA !important;
+}
+
+/* Studio CTA Banners & Back-Cover Booking Card -> Warm Indigo Studio Cards */
+body.light-theme .brochure-sheet .guide-dark-banner,
+body.light-theme .brochure-sheet .why-block-advance-box,
+body.light-theme .brochure-sheet .guide-booking-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 62%, #FAF7F2 100%) !important;
+  border: 1px solid rgba(67, 56, 202, 0.24) !important;
+  border-top: 3px solid #4338CA !important;
+  color: #111318 !important;
+  box-shadow: 0 12px 28px rgba(67, 56, 202, 0.08) !important;
+}
+
+body.light-theme .brochure-sheet .dark-banner-text h4,
+body.light-theme .brochure-sheet .why-block-advance-box h4,
+body.light-theme .brochure-sheet .why-step-title,
+body.light-theme .brochure-sheet .booking-title {
+  color: #111318 !important;
+}
+
+body.light-theme .brochure-sheet .dark-banner-text p,
+body.light-theme .brochure-sheet .why-step-desc,
+body.light-theme .brochure-sheet .booking-desc {
+  color: #4B5563 !important;
+}
+
+body.light-theme .brochure-sheet .why-block-advance-box h4 .gold-dot {
+  background: #4338CA !important;
+}
+
+body.light-theme .brochure-sheet .booking-title .gold-accent {
+  color: #4338CA !important;
+}
+
+body.light-theme .brochure-sheet .dark-banner-action-col,
+body.light-theme .brochure-sheet .booking-contact-pill {
+  background: #FFFFFF !important;
+  border: 1px solid #D1C9BC !important;
+  border-radius: 8px !important;
+  padding: 1.3mm 2.4mm !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body.light-theme .brochure-sheet .dark-banner-action-col:hover,
+body.light-theme .brochure-sheet .booking-contact-pill:hover {
+  border-color: #4338CA !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 14px rgba(67, 56, 202, 0.14) !important;
+}
+
+body.light-theme .brochure-sheet .dark-banner-action-lbl,
+body.light-theme .brochure-sheet .booking-contact-lbl {
+  color: #4338CA !important;
+}
+
+body.light-theme .brochure-sheet .dark-banner-action-val,
+body.light-theme .brochure-sheet .booking-contact-val {
+  color: #111318 !important;
+  font-family: var(--c2-sans) !important;
+}
+
+body.light-theme .brochure-sheet .booking-qr-side {
+  border: 1px solid #E5E0D6 !important;
+  box-shadow: 0 10px 24px rgba(17, 19, 24, 0.08) !important;
+}
+
+/* Brochure Mobile Alignment & Warm Ivory Floating Pill Dock (<= 820px) */
+@media screen and (max-width: 820px) {
+  body.light-theme .brochure-nav-bar .nav-actions .btn-deck {
+    display: none !important;
+  }
+
+  body.light-theme .brochure-nav-bar .brand-title {
+    font-size: 1.08rem !important;
+  }
+
+  body.light-theme .brochure-nav-bar .brand-badge {
+    font-size: 0.54rem !important;
+  }
+
+  body.light-theme .sheet-cover-master .cover-master-hero-visual {
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 100% !important;
+    border-radius: 14px !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  body.light-theme .sheet-cover-master .cover-hero-img {
+    opacity: 0.06 !important;
+  }
+
+  body.light-theme .sheet-cover-master .cover-hero-overlay-grad {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(250, 247, 242, 0.95) 60%, #FAF7F2 100%) !important;
+  }
+
+  body.light-theme .sheet-cover-master .cover-brand-sub {
+    font-size: 0.44rem !important;
+    letter-spacing: 0.06em !important;
+    white-space: nowrap !important;
+  }
+
+  body.light-theme .sheet-cover-master .cover-categories-strip {
+    background: #FAF7F2 !important;
+    border: 1px solid #E5E0D6 !important;
+  }
+
+  body.light-theme .sheet-cover-master .cover-contact-bar {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E0D6 !important;
+  }
+
+  body.light-theme .sheet-cover-master .cover-contact-label {
+    color: #4338CA !important;
+  }
+
+  body.light-theme .sheet-cover-master .cover-contact-val {
+    color: #111318 !important;
+  }
+
+  body.light-theme .brochure-sheet .dark-banner-action-col {
+    padding: 0.55rem 0.75rem !important;
+  }
+
+  body.light-theme .brochure-sheet .booking-contact-pill {
+    padding: 0.55rem 0.75rem !important;
+  }
+
+  body.light-theme .mobile-bottom-bar {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    border-radius: 9999px !important;
+    background: rgba(250, 247, 242, 0.96) !important;
+    border: 1px solid #D1C9BC !important;
+    box-shadow: 0 14px 36px rgba(17, 19, 24, 0.14) !important;
+    padding: 0.45rem 0.55rem !important;
+    gap: 0.4rem !important;
+  }
+
+  body.light-theme .mobile-bottom-bar .btn-deck {
+    height: 40px !important;
+    padding: 0 0.6rem !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap !important;
+  }
+
+  body.light-theme .mobile-bottom-bar .btn-deck-outline {
+    background: #FFFFFF !important;
+    color: #111318 !important;
+    border: 1px solid #E5E0D6 !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1917,11 +2378,7 @@ body.light-theme .user-review-card {
   color: #111318 !important;
 }
 
-/* Preserve crisp ivory headings inside dark navy brochure cover & section banners */
-body.light-theme .sheet-cover-master h1.cover-headline,
-body.light-theme .brochure-sheet .guide-sec-title {
-  color: #FAF7F2 !important;
-}
+
 
 
 
