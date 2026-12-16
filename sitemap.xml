@@ -1,46 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.elavatex.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.elavatex.com/elavatex_og_concept2.jpg</image:loc>
+      <image:title>ElavateX Custom Web, Mobile App and AI Engineering Studio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elavatex.com/hero_editorial_showcase.jpg</image:loc>
+      <image:title>ElavateX Next.js Web and Flutter Mobile Showcase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elavatex.com/azalea_portal_preview.jpg</image:loc>
+      <image:title>Azalea Tourism and Consultancy Portal by ElavateX</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elavatex.com/hellobotz_preview.jpg</image:loc>
+      <image:title>HelloBotz WhatsApp Automation SaaS by ElavateX</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elavatex.com/traitinnovation_preview.jpg</image:loc>
+      <image:title>TRAIT Innovation Enterprise AI Platform by ElavateX</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elavatex.com/educonsultant_studyabroad_preview.jpg</image:loc>
+      <image:title>The Edu Consultant Admissions Portal by ElavateX</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.elavatex.com/shelterhunt_preview.jpg</image:loc>
+      <image:title>Shelter Hunt Real Estate Platform by ElavateX</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.elavatex.com/services/web-development</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.elavatex.com/service_hero_web.jpg</image:loc>
+      <image:title>ElavateX Next.js Website and SaaS Development</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.elavatex.com/services/mobile-app-development</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.elavatex.com/service_hero_mobile.jpg</image:loc>
+      <image:title>ElavateX iOS and Android Flutter App Engineering</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.elavatex.com/services/social-media-management</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.elavatex.com/service_hero_social.jpg</image:loc>
+      <image:title>ElavateX Social Media Growth, Technical SEO and Ads</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.elavatex.com/contact</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://www.elavatex.com/styles</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://www.elavatex.com/styles_hero_poster.jpg</image:loc>
+      <image:title>ElavateX 18 Web Design Styles Interactive Sandbox</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.elavatex.com/brochure</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.elavatex.com/explore_banner_art_large.jpg</image:loc>
+      <image:title>ElavateX Enterprise Capabilities Guide 2026-2027</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.elavatex.com/privacy-policy</loc>

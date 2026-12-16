@@ -1,0 +1,21 @@
+# ElavateX — Digital Product Studio & Engineering Agency
+
+> ElavateX engineers sub-second Next.js web platforms, custom SaaS applications, cross-platform Flutter mobile apps, and 24/7 AI & WhatsApp lead-automation systems. Headquartered in Richmond Town, Bengaluru, India, serving startups and enterprise clients across India, UAE, UK, and the US.
+
+## Canonical Pages
+- [Home & Studio Overview](https://www.elavatex.com/): Full-cycle web, mobile, and AI engineering showcase, verified case studies, client testimonials, and 10-day sprint methodology.
+- [Website & SaaS Development](https://www.elavatex.com/services/web-development): Next.js 14/15, React 19, TypeScript, PostgreSQL, headless e-commerce, and 100/100 Core Web Vitals optimization.
+- [Mobile App Engineering](https://www.elavatex.com/services/mobile-app-development): Cross-platform iOS & Android Flutter development, WhatsApp Business API bots, push telemetry, and App Store / Play Store deployment.
+- [Social Media, SEO & Performance Ads](https://www.elavatex.com/services/social-media-management): Technical SEO, Google Business Profile local ranking, Google Ads conversion tracking, Meta Conversions API, and short-form brand creative.
+- [18 Web Design Styles Directory](https://www.elavatex.com/styles): Interactive live CSS & architecture showcase spanning Minimalism, Editorial, Glassmorphism, Bento UI, Neo-Brutalism, and Luxury designs.
+- [Enterprise Capabilities Brochure](https://www.elavatex.com/brochure): Printable 11-sheet capabilities guide covering deliverables, baseline sprint timelines, and IP transfer guarantee.
+- [Contact Engineering Desk](https://www.elavatex.com/contact): Direct consultation scheduling, WhatsApp project intake, and Bengaluru HQ map.
+
+## Verified Studio Facts (NAP)
+- **Brand Name:** ElavateX
+- **Official URL:** https://www.elavatex.com/
+- **Address:** TF-1, Third Floor, Business Point, 137, Richmond Town, Ashok Nagar, Bengaluru, Karnataka 560025, India
+- **Phone / WhatsApp:** +91 7676808068
+- **Email:** contact@elavatex.com
+- **Hours:** Monday–Saturday, 09:00–20:00 IST
+- **IP & Guarantee:** 100% custom handwritten code, full GitHub source & IP ownership transfer, 30-day post-launch warranty.
