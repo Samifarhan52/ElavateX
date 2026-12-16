@@ -2672,6 +2672,537 @@ body.dark-theme .mobile-dock-item {
   color: #CBD5E1 !important;
 }
 
+/* --------------------------------------------------------------------------
+   14. FEATURED PARTNER AD SLOTS & /advertise MARKETPLACE (LIGHT + DARK)
+   -------------------------------------------------------------------------- */
+.featured-sponsors-band {
+  padding: 2.5rem 0 1.25rem;
+  border-top: 1px solid #E5E0D6;
+  background: #FAF7F2;
+}
+
+.featured-sponsors-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.featured-sponsors-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4338CA;
+}
+
+.featured-sponsors-cta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4338CA;
+  text-decoration: none;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(67, 56, 202, 0.28);
+  background: #EEF2FF;
+  transition: all 0.2s ease;
+}
+
+.featured-sponsors-cta:hover {
+  background: #4338CA;
+  color: #FFFFFF;
+}
+
+.featured-sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.15rem;
+}
+
+.sponsor-live-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  background: #FFFFFF;
+  border: 1px solid #E5E0D6;
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  text-decoration: none;
+  color: #111318;
+  box-shadow: 0 10px 28px rgba(17, 19, 24, 0.05);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sponsor-live-card:hover {
+  transform: translateY(-3px);
+  border-color: #4338CA;
+  box-shadow: 0 16px 36px rgba(67, 56, 202, 0.12);
+}
+
+.sponsor-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sponsor-badge-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #047857;
+  background: #ECFDF5;
+  border: 1px solid rgba(5, 150, 105, 0.26);
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.sponsor-brand-chip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4338CA;
+}
+
+.sponsor-card-title {
+  font-family: var(--c2-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111318;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.sponsor-card-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #4B5563;
+  margin: 0;
+}
+
+.sponsor-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid #EFECE6;
+}
+
+.sponsor-domain-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #6B7280;
+}
+
+.sponsor-cta-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4338CA;
+}
+
+/* Advertise Page Layout */
+.advertise-page-wrap {
+  padding-top: 8.8rem;
+  padding-bottom: 4rem;
+}
+
+.advertise-hero-inner {
+  max-width: 780px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.adv-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4338CA;
+  background: #EEF2FF;
+  border: 1px solid rgba(67, 56, 202, 0.22);
+  padding: 0.32rem 0.85rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.adv-headline {
+  font-family: var(--c2-serif);
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  line-height: 1.12;
+  color: #111318;
+  margin-bottom: 1rem;
+}
+
+.adv-headline span {
+  font-style: italic;
+  color: #4338CA;
+}
+
+.adv-sub {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #4B5563;
+  margin-bottom: 1.6rem;
+}
+
+.adv-billing-toggle {
+  display: inline-flex;
+  padding: 0.3rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #E5E0D6;
+  gap: 0.25rem;
+}
+
+.adv-cycle-btn {
+  border: none;
+  background: transparent;
+  color: #4B5563;
+  font-family: var(--c2-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.5rem 1.05rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.adv-cycle-btn.active {
+  background: #4338CA;
+  color: #FFFFFF;
+}
+
+.adv-save-tag {
+  background: #10B981;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 9999px;
+  margin-left: 0.3rem;
+}
+
+.adv-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-bottom: 3.5rem;
+}
+
+.adv-tier-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid #E5E0D6;
+  border-radius: 20px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: 0 12px 30px rgba(17, 19, 24, 0.05);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.adv-tier-card.is-popular,
+.adv-tier-card.is-selected {
+  border: 2px solid #4338CA;
+  box-shadow: 0 18px 40px rgba(67, 56, 202, 0.12);
+}
+
+.adv-popular-pill {
+  position: absolute;
+  top: -12px;
+  right: 1.25rem;
+  background: #4338CA;
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.adv-slot-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #4338CA;
+  margin-bottom: 0.45rem;
+}
+
+.adv-tier-card h3 {
+  font-family: var(--c2-serif);
+  font-size: 1.32rem;
+  color: #111318;
+  margin-bottom: 0.5rem;
+}
+
+.adv-tier-top p {
+  font-size: 0.88rem;
+  color: #4B5563;
+  line-height: 1.5;
+  margin-bottom: 1.15rem;
+}
+
+.adv-tier-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #EFECE6;
+}
+
+.adv-tier-price strong {
+  font-family: var(--c2-serif);
+  font-size: 2rem;
+  color: #111318;
+}
+
+.adv-period {
+  font-size: 0.85rem;
+  color: #6B7280;
+  font-weight: 600;
+}
+
+.adv-tier-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.4rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: #374151;
+}
+
+.adv-tier-list li::before {
+  content: "✓ ";
+  color: #059669;
+  font-weight: 800;
+}
+
+.adv-select-btn {
+  margin-top: auto;
+  width: 100%;
+  justify-content: center;
+}
+
+.adv-booking-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.adv-form-card,
+.adv-preview-card-wrap,
+.adv-rules-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E0D6;
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: 0 12px 30px rgba(17, 19, 24, 0.05);
+}
+
+.adv-form-head h2 {
+  font-family: var(--c2-serif);
+  font-size: 1.7rem;
+  color: #111318;
+  margin-bottom: 0.45rem;
+}
+
+.adv-form-head p {
+  font-size: 0.92rem;
+  color: #4B5563;
+  margin-bottom: 1.4rem;
+}
+
+.adv-form-fields {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.adv-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.adv-submit-full {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+
+.adv-form-error {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.adv-payment-box {
+  padding: 1.35rem;
+  border-radius: 16px;
+  background: #EEF2FF;
+  border: 1px solid rgba(67, 56, 202, 0.25);
+}
+
+.adv-pay-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #047857;
+  margin-bottom: 0.45rem;
+}
+
+.adv-pay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.1rem 0;
+}
+
+.adv-pay-actions a {
+  text-align: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.adv-pay-note {
+  font-size: 0.82rem;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.adv-preview-side {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.adv-preview-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #6B7280;
+  margin-bottom: 0.85rem;
+}
+
+.adv-rules-card h4 {
+  font-family: var(--c2-serif);
+  font-size: 1.12rem;
+  color: #111318;
+  margin-bottom: 0.75rem;
+}
+
+.adv-rules-card ul {
+  padding-left: 1.1rem;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: #4B5563;
+  line-height: 1.5;
+}
+
+/* Dark Theme Overrides for /advertise & Live Sponsor Slots */
+body.dark-theme .featured-sponsors-band {
+  background: #090D16 !important;
+  border-top-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.dark-theme .featured-sponsors-kicker,
+body.dark-theme .adv-eyebrow,
+body.dark-theme .adv-slot-kicker,
+body.dark-theme .sponsor-brand-chip,
+body.dark-theme .sponsor-cta-pill {
+  color: #A5B4FC !important;
+}
+
+body.dark-theme .adv-eyebrow,
+body.dark-theme .featured-sponsors-cta {
+  background: rgba(129, 140, 248, 0.16) !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+  color: #E0E7FF !important;
+}
+
+body.dark-theme .sponsor-live-card,
+body.dark-theme .adv-tier-card,
+body.dark-theme .adv-form-card,
+body.dark-theme .adv-preview-card-wrap,
+body.dark-theme .adv-rules-card,
+body.dark-theme .adv-billing-toggle {
+  background: #111827 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .sponsor-card-title,
+body.dark-theme .adv-headline,
+body.dark-theme .adv-tier-card h3,
+body.dark-theme .adv-tier-price strong,
+body.dark-theme .adv-form-head h2,
+body.dark-theme .adv-rules-card h4 {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .adv-headline span {
+  color: #818CF8 !important;
+}
+
+body.dark-theme .sponsor-card-desc,
+body.dark-theme .adv-sub,
+body.dark-theme .adv-tier-top p,
+body.dark-theme .adv-tier-list,
+body.dark-theme .adv-form-head p,
+body.dark-theme .adv-rules-card ul,
+body.dark-theme .adv-cycle-btn {
+  color: #CBD5E1 !important;
+}
+
+body.dark-theme .adv-form-card .pro-field label {
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .adv-form-card .pro-input {
+  background: #1E293B !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .adv-payment-box {
+  background: rgba(67, 56, 202, 0.18) !important;
+  border-color: rgba(129, 140, 248, 0.38) !important;
+  color: #F8FAFC !important;
+}
+
+body.dark-theme .adv-pay-note {
+  color: #CBD5E1 !important;
+}
+
+@media (max-width: 960px) {
+  .adv-tiers-grid,
+  .adv-booking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .advertise-page-wrap {
+    padding-top: 5.8rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .adv-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 
 

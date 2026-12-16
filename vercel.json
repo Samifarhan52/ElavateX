@@ -11,6 +11,7 @@
     { "source": "/contact/contact/", "destination": "/contact.html" },
     { "source": "/styles", "destination": "/styles.html" },
     { "source": "/brochure", "destination": "/brochure.html" },
+    { "source": "/advertise", "destination": "/advertise.html" },
     { "source": "/web-development", "destination": "/services/web-development" },
     { "source": "/app-development", "destination": "/services/mobile-app-development" },
     { "source": "/social-media", "destination": "/services/social-media-management" }

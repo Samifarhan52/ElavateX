@@ -72,6 +72,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://www.elavatex.com/advertise</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.elavatex.com/styles</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>

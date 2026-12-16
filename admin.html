@@ -1523,11 +1523,16 @@
 
                 <!-- CONTENT -->
                 <div class="sidebar-nav-section">
-                    <div class="sidebar-section-heading">CONTENT</div>
+                    <div class="sidebar-section-heading">CONTENT &amp; MONETIZATION</div>
                     <div class="sidebar-menu">
                         <a class="sidebar-link" data-target="panel-reviews">
                             <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
                             <span>Client Testimonials</span>
+                        </a>
+                        <a class="sidebar-link" data-target="panel-sponsors">
+                            <span class="sidebar-link-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                            <span>Sponsors &amp; Ads</span>
+                            <span class="sidebar-count-badge" id="badge-sponsors-count">0</span>
                         </a>
                     </div>
                 </div>
@@ -2082,6 +2087,78 @@
                     </div>
                 </div>
 
+                <!-- 9. SPONSORS & AD REVENUE PANEL -->
+                <div id="panel-sponsors" class="dash-view-panel">
+                    <div class="section-card-header">
+                        <div>
+                            <h2 class="card-header-title" style="font-size:1.4rem;">Sponsors &amp; Ad Revenue CMS</h2>
+                            <div class="card-header-sub">Approve paid advertiser placements from /advertise, track clicks, and configure UPI / Razorpay</div>
+                        </div>
+                        <button type="button" class="btn-modal-submit" onclick="openSponsorModal()">+ Add Sponsor Ad</button>
+                    </div>
+
+                    <div class="metric-summary-grid" style="margin-bottom:1.25rem;">
+                        <div class="metric-card-box">
+                            <div class="metric-title-label">Active Live Ads</div>
+                            <div class="metric-val-number" id="sponsor-active-count">0</div>
+                            <div class="metric-sub-text">Showing on elavatex.com</div>
+                        </div>
+                        <div class="metric-card-box">
+                            <div class="metric-title-label">Pending Payment</div>
+                            <div class="metric-val-number" id="sponsor-pending-count">0</div>
+                            <div class="metric-sub-text">Awaiting confirmation</div>
+                        </div>
+                        <div class="metric-card-box">
+                            <div class="metric-title-label">Total Ad Clicks</div>
+                            <div class="metric-val-number" id="sponsor-total-clicks">0</div>
+                            <div class="metric-sub-text">Verified sponsor outbound clicks</div>
+                        </div>
+                        <div class="metric-card-box">
+                            <div class="metric-title-label">Booked Revenue</div>
+                            <div class="metric-val-number" id="sponsor-total-revenue">₹0</div>
+                            <div class="metric-sub-text">Active + pending bookings</div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Receiver Configuration -->
+                    <div class="content-card-section" style="margin-bottom:1.25rem;">
+                        <h3 style="color:#fff; font-size:1rem; margin-bottom:0.35rem;">Direct Payment Setup (/advertise Checkout)</h3>
+                        <p style="color:var(--adm-muted); font-size:0.82rem; margin-bottom:1rem;">Enter your UPI ID and/or Razorpay Payment Link so advertisers on /advertise get 1-click payment buttons automatically.</p>
+                        <form id="form-ads-payment-config" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem; align-items:end;">
+                            <div class="form-modal-group" style="margin:0;">
+                                <label>Your UPI ID (Optional)</label>
+                                <input type="text" id="cfg-upi-id" class="form-modal-input" placeholder="e.g. elavatex@okicici">
+                            </div>
+                            <div class="form-modal-group" style="margin:0;">
+                                <label>Razorpay / Stripe Pay Link (Optional)</label>
+                                <input type="url" id="cfg-rzp-link" class="form-modal-input" placeholder="https://rzp.io/l/elavatex-ads">
+                            </div>
+                            <button type="submit" class="btn-modal-submit" style="height:42px;">Save Payment Setup</button>
+                        </form>
+                        <div id="cfg-ads-status" style="color:#34d399; font-size:0.8rem; margin-top:0.6rem; display:none;">Saved live payment settings!</div>
+                    </div>
+
+                    <div class="content-card-section">
+                        <div class="responsive-table-container">
+                            <table class="cms-data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Brand &amp; Contact</th>
+                                        <th>Ad Creative &amp; URL</th>
+                                        <th>Slot &amp; Amount</th>
+                                        <th>Clicks</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="full-sponsors-tbody">
+                                    <tr><td colspan="6" style="text-align:center; color:var(--adm-muted); padding:1.5rem;">Loading sponsor placements...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 9. SYSTEM SETTINGS PANEL -->
                 <div id="panel-settings" class="dash-view-panel">
                     <div class="section-card-header">
@@ -2298,6 +2375,47 @@
         </div>
     </div>
 
+    <!-- Add Sponsor Ad Modal -->
+    <div id="modal-sponsor" class="modal-overlay-backdrop">
+        <div class="modal-content-box">
+            <button class="modal-close-btn" onclick="closeModals()">&times;</button>
+            <h3 class="modal-title-text">Add Featured Sponsor Ad</h3>
+            <form id="form-sponsor-modal">
+                <div class="form-modal-group">
+                    <label>Brand Name</label>
+                    <input type="text" id="spon-input-brand" class="form-modal-input" placeholder="e.g. CloudScale" required>
+                </div>
+                <div class="form-modal-group">
+                    <label>Headline</label>
+                    <input type="text" id="spon-input-headline" class="form-modal-input" placeholder="Deploy Fast SaaS Infrastructure" required>
+                </div>
+                <div class="form-modal-group">
+                    <label>Short Pitch</label>
+                    <textarea id="spon-input-desc" class="form-modal-textarea" rows="2" placeholder="One-line value proposition..." required></textarea>
+                </div>
+                <div class="form-modal-group">
+                    <label>Destination URL</label>
+                    <input type="url" id="spon-input-url" class="form-modal-input" placeholder="https://partner.com" required>
+                </div>
+                <div class="form-modal-group">
+                    <label>Placement Slot &amp; Amount (₹)</label>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem;">
+                        <select id="spon-input-slot" class="form-modal-select">
+                            <option value="featured_home">Homepage + Styles Strip</option>
+                            <option value="styles_hub">Styles Hub Only</option>
+                            <option value="all_site_bundle">All-Site Bundle</option>
+                        </select>
+                        <input type="number" id="spon-input-amount" class="form-modal-input" value="7999" min="0" required>
+                    </div>
+                </div>
+                <div class="modal-actions-row">
+                    <button type="button" class="btn-modal-cancel" onclick="closeModals()">Cancel</button>
+                    <button type="submit" class="btn-modal-submit">Publish Live Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- MAIN JAVASCRIPT CMS CONTROLLER -->
     <script type="module">
         import { 
@@ -2323,6 +2441,8 @@
             consultations: [],
             smm_orders: [],
             reviews: [],
+            sponsors: [],
+            adsPaymentSettingId: null,
             analytics_views: [],
             audit_logs: [],
             selectedProfile: "farhan",
@@ -2521,6 +2641,7 @@
         window.openReviewModal = () => document.getElementById('modal-review').classList.add('active');
         window.openConsultationModal = () => document.getElementById('modal-consultation').classList.add('active');
         window.openSmmModal = () => document.getElementById('modal-smm').classList.add('active');
+        window.openSponsorModal = () => document.getElementById('modal-sponsor').classList.add('active');
         window.closeModals = () => document.querySelectorAll('.modal-overlay-backdrop').forEach(m => m.classList.remove('active'));
 
         // Form Submit Handlers
@@ -2592,6 +2713,45 @@
             closeModals();
         });
 
+        document.getElementById('form-sponsor-modal').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                brand: document.getElementById('spon-input-brand').value.trim(),
+                headline: document.getElementById('spon-input-headline').value.trim(),
+                description: document.getElementById('spon-input-desc').value.trim(),
+                url: document.getElementById('spon-input-url').value.trim(),
+                slot: document.getElementById('spon-input-slot').value,
+                amountINR: Number(document.getElementById('spon-input-amount').value) || 0,
+                ctaLabel: "Visit Website",
+                status: "active",
+                active: true,
+                clicks: 0
+            };
+            await saveRecordToFirestore("sponsors", data);
+            await saveAuditLogToFirestore({ action: "Sponsor Ad Published", user: window.state.currentUser.name, details: `Sponsor: ${data.brand}` });
+            e.target.reset();
+            closeModals();
+        });
+
+        document.getElementById('form-ads-payment-config').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                settingKey: "ads_payment",
+                upiId: document.getElementById('cfg-upi-id').value.trim(),
+                upiName: "ElavateX",
+                razorpayLink: document.getElementById('cfg-rzp-link').value.trim()
+            };
+            if (window.state.adsPaymentSettingId) {
+                await updateRecordInFirestore("site_settings", window.state.adsPaymentSettingId, payload);
+            } else {
+                const newId = await saveRecordToFirestore("site_settings", payload);
+                if (newId) window.state.adsPaymentSettingId = newId;
+            }
+            const statusEl = document.getElementById('cfg-ads-status');
+            statusEl.style.display = 'block';
+            setTimeout(() => { statusEl.style.display = 'none'; }, 3000);
+        });
+
         // Real-Time Subscriptions
         function initFirestoreSubscriptions() {
             // 1. Leads
@@ -2642,6 +2802,26 @@
             subscribeToCollection("audit_logs", (records) => {
                 window.state.audit_logs = records;
                 renderAuditLogs();
+            });
+
+            // 8. Sponsors & Ad Bookings
+            subscribeToCollection("sponsors", (records) => {
+                window.state.sponsors = records;
+                const badgeEl = document.getElementById('badge-sponsors-count');
+                if (badgeEl) badgeEl.textContent = records.length;
+                renderSponsorsTable();
+            });
+
+            // 9. Ads Payment Settings
+            subscribeToCollection("site_settings", (records) => {
+                const cfg = records.find(r => r.settingKey === 'ads_payment' || r.id === 'ads_payment');
+                if (cfg) {
+                    window.state.adsPaymentSettingId = cfg.id;
+                    const upiIn = document.getElementById('cfg-upi-id');
+                    const rzpIn = document.getElementById('cfg-rzp-link');
+                    if (upiIn && !upiIn.value) upiIn.value = cfg.upiId || '';
+                    if (rzpIn && !rzpIn.value) rzpIn.value = cfg.razorpayLink || '';
+                }
             });
         }
 
@@ -2826,6 +3006,72 @@
                 </tr>
             `).join('');
         }
+
+        function renderSponsorsTable() {
+            const fullTbody = document.getElementById('full-sponsors-tbody');
+            const records = window.state.sponsors || [];
+            const activeAds = records.filter(r => r.active === true || r.status === 'active');
+            const pendingAds = records.filter(r => r.status === 'pending_payment' || !r.active);
+            const totalClicks = records.reduce((sum, r) => sum + (Number(r.clicks) || 0), 0);
+            const totalRev = records.reduce((sum, r) => sum + (Number(r.amountINR) || 0), 0);
+
+            const elActive = document.getElementById('sponsor-active-count');
+            const elPending = document.getElementById('sponsor-pending-count');
+            const elClicks = document.getElementById('sponsor-total-clicks');
+            const elRev = document.getElementById('sponsor-total-revenue');
+            if (elActive) elActive.textContent = activeAds.length;
+            if (elPending) elPending.textContent = pendingAds.length;
+            if (elClicks) elClicks.textContent = totalClicks;
+            if (elRev) elRev.textContent = '₹' + totalRev.toLocaleString('en-IN');
+
+            if (!fullTbody) return;
+            if (records.length === 0) {
+                fullTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--adm-muted); padding:1.5rem;">No sponsor bookings yet. Share /advertise to start earning!</td></tr>`;
+                return;
+            }
+
+            fullTbody.innerHTML = records.map(r => {
+                const isLive = r.active === true || r.status === 'active';
+                return `
+                    <tr>
+                        <td>
+                            <strong>${escapeHTML(r.brand || 'Sponsor')}</strong>
+                            <div style="font-size:0.75rem; color:var(--adm-muted);">${escapeHTML(r.email || '')} ${r.phone ? '• ' + escapeHTML(r.phone) : ''}</div>
+                        </td>
+                        <td>
+                            <div><strong>${escapeHTML(r.headline || '')}</strong></div>
+                            <div style="font-size:0.75rem; color:var(--adm-muted);">${escapeHTML(r.url || '')}</div>
+                        </td>
+                        <td>
+                            <div>${escapeHTML(r.slotLabel || r.slot || 'featured_home')}</div>
+                            <div style="font-size:0.75rem; color:#34d399; font-weight:700;">₹${Number(r.amountINR || 0).toLocaleString('en-IN')}</div>
+                        </td>
+                        <td><strong>${Number(r.clicks || 0)}</strong></td>
+                        <td><span class="status-badge ${isLive ? 'published' : 'pending'}">${isLive ? 'Live' : escapeHTML(r.status || 'Pending')}</span></td>
+                        <td>
+                            <div class="table-actions-cell">
+                                ${isLive
+                                    ? `<button class="action-icon-btn" onclick="toggleSponsorLive('${r.id}', false)" title="Pause Ad">Pause</button>`
+                                    : `<button class="action-icon-btn whatsapp-btn" onclick="toggleSponsorLive('${r.id}', true)" title="Approve & Go Live">Go Live</button>`}
+                                <button class="action-icon-btn" onclick="deleteSponsorAd('${r.id}')" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        window.toggleSponsorLive = async function(docId, goLive) {
+            await updateRecordInFirestore("sponsors", docId, { active: goLive, status: goLive ? "active" : "paused" });
+            await saveAuditLogToFirestore({ action: goLive ? "Sponsor Ad Activated" : "Sponsor Ad Paused", user: window.state.currentUser.name, details: `ID: ${docId}` });
+        };
+
+        window.deleteSponsorAd = async function(docId) {
+            if (confirm("Delete this sponsor ad record?")) {
+                await deleteRecordFromFirestore("sponsors", docId);
+                await saveAuditLogToFirestore({ action: "Sponsor Ad Deleted", user: window.state.currentUser.name, details: `ID: ${docId}` });
+            }
+        };
 
         function renderAnalyticsView() {
             const records = window.state.analytics_views || [];

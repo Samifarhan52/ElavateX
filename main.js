@@ -1822,9 +1822,9 @@ Would you like to start a project inquiry right now?`;
             }
         });
 
-        // Trigger smoothly once visitor scrolls past 45% of the showcase (skip /contact)
+        // Trigger smoothly once visitor scrolls past 45% of the showcase (skip /contact and /advertise)
         const path = window.location.pathname.toLowerCase();
-        const isContactPage = path.includes('/contact');
+        const isContactPage = path.includes('/contact') || path.includes('/advertise');
         if (!isContactPage) {
             const maybeOpenPopup = () => {
                 const otherModalOpen = document.querySelector('dialog[open]') || document.querySelector('.chat-drawer.open');
@@ -4052,4 +4052,108 @@ Would you like to start a project inquiry right now?`;
         }, 6500);
     }
     initCyberBot();
+
+    // ----------------------------------------------------------------------
+    // 11. LIVE FEATURED PARTNER / SPONSOR AD SLOTS (FIRESTORE REAL-TIME)
+    // ----------------------------------------------------------------------
+    async function initFeaturedSponsorsSlot() {
+        const container = document.getElementById('featured-partners-slot');
+        if (!container) return;
+
+        try {
+            const modPath = window.location.pathname.includes('/services/') ? '../firebase-config.js' : './firebase-config.js';
+            const { subscribeToCollection, updateRecordInFirestore } = await import(modPath);
+            if (typeof subscribeToCollection !== 'function') return;
+
+            const isStylesPage = window.location.pathname.includes('styles');
+            subscribeToCollection('sponsors', (records) => {
+                const activeAds = (records || []).filter((r) => {
+                    if (!(r.active === true || r.status === 'active')) return false;
+                    if (!r.url || !/^https?:\/\//i.test(r.url)) return false;
+                    const slot = r.slot || 'featured_home';
+                    if (isStylesPage) return slot === 'styles_hub' || slot === 'featured_home' || slot === 'all_site_bundle';
+                    return slot === 'featured_home' || slot === 'all_site_bundle';
+                });
+
+                if (activeAds.length === 0) {
+                    container.hidden = true;
+                    container.innerHTML = '';
+                    return;
+                }
+
+                container.innerHTML = '';
+                const wrap = document.createElement('div');
+                wrap.className = 'container';
+
+                const head = document.createElement('div');
+                head.className = 'featured-sponsors-head';
+                const kicker = document.createElement('span');
+                kicker.className = 'featured-sponsors-kicker';
+                kicker.textContent = 'FEATURED PARTNERS & SPONSORS';
+                const cta = document.createElement('a');
+                cta.className = 'featured-sponsors-cta';
+                cta.href = window.location.pathname.includes('/services/') ? '../advertise.html' : 'advertise.html';
+                cta.textContent = 'Advertise Here →';
+                head.append(kicker, cta);
+
+                const grid = document.createElement('div');
+                grid.className = 'featured-sponsors-grid';
+
+                activeAds.slice(0, 3).forEach((ad) => {
+                    const card = document.createElement('a');
+                    card.className = 'sponsor-live-card';
+                    card.href = ad.url;
+                    card.target = '_blank';
+                    card.rel = 'sponsored noopener noreferrer';
+
+                    const top = document.createElement('div');
+                    top.className = 'sponsor-card-top';
+                    const badge = document.createElement('span');
+                    badge.className = 'sponsor-badge-tag';
+                    badge.textContent = 'PARTNER • SPONSORED';
+                    const brand = document.createElement('span');
+                    brand.className = 'sponsor-brand-chip';
+                    brand.textContent = ad.brand || 'Featured Partner';
+                    top.append(badge, brand);
+
+                    const h3 = document.createElement('h3');
+                    h3.className = 'sponsor-card-title';
+                    h3.textContent = ad.headline || ad.brand || '';
+
+                    const desc = document.createElement('p');
+                    desc.className = 'sponsor-card-desc';
+                    desc.textContent = ad.description || '';
+
+                    const foot = document.createElement('div');
+                    foot.className = 'sponsor-card-foot';
+                    const host = document.createElement('span');
+                    host.className = 'sponsor-domain-label';
+                    try {
+                        host.textContent = new URL(ad.url).hostname.replace(/^www\./, '');
+                    } catch {
+                        host.textContent = 'partner';
+                    }
+                    const pill = document.createElement('span');
+                    pill.className = 'sponsor-cta-pill';
+                    pill.textContent = (ad.ctaLabel || 'Visit Website') + ' ↗';
+                    foot.append(host, pill);
+
+                    card.append(top, h3, desc, foot);
+                    card.addEventListener('click', () => {
+                        if (ad.id && typeof updateRecordInFirestore === 'function') {
+                            updateRecordInFirestore('sponsors', ad.id, { clicks: (Number(ad.clicks) || 0) + 1 });
+                        }
+                    });
+                    grid.appendChild(card);
+                });
+
+                wrap.append(head, grid);
+                container.appendChild(wrap);
+                container.hidden = false;
+            });
+        } catch (err) {
+            console.warn('Sponsor slot load warning:', err);
+        }
+    }
+    initFeaturedSponsorsSlot();
 });
