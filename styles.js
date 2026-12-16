@@ -549,19 +549,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
             camera.position.set(0, 0, 16);
 
-            // 3. Cinematic Studio Lighting Rig (Sunshine Yellow #FFC928 + Soft White)
-            const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+            // 3. Editorial Studio Lighting Rig (Adapts seamlessly to Light Ivory vs Dark mode)
+            const isLightHero = document.body.classList.contains('light-theme') || document.documentElement.getAttribute('data-theme') === 'light';
+            const ambientLight = new THREE.AmbientLight(0xffffff, isLightHero ? 1.5 : 1.2);
             scene.add(ambientLight);
 
-            const sunLight = new THREE.DirectionalLight(0xFFC928, 2.8);
+            const sunLight = new THREE.DirectionalLight(isLightHero ? 0x4F46E5 : 0xFFC928, 2.4);
             sunLight.position.set(12, 16, 10);
             scene.add(sunLight);
 
-            const rimLight = new THREE.DirectionalLight(0xF2F4F1, 1.6);
+            const rimLight = new THREE.DirectionalLight(isLightHero ? 0x059669 : 0xF2F4F1, 1.6);
             rimLight.position.set(-10, -8, -6);
             scene.add(rimLight);
 
-            const pointLight = new THREE.PointLight(0xFFC928, 2.2, 35);
+            const pointLight = new THREE.PointLight(isLightHero ? 0xEC4899 : 0xFFC928, 1.8, 35);
             pointLight.position.set(4, 2, 5);
             scene.add(pointLight);
 
@@ -569,47 +570,52 @@ document.addEventListener('DOMContentLoaded', () => {
             const hero3DGroup = new THREE.Group();
             scene.add(hero3DGroup);
 
-            // A) Large Wireframe Icosahedron (Top Right Accent in Sunshine Yellow)
+            // A) Large Wireframe Icosahedron (Top Right Architectural Accent)
             const icoGeom1 = new THREE.IcosahedronGeometry(1.9, 0);
             const icoMat1 = new THREE.MeshStandardMaterial({
-                color: 0xFFC928,
+                color: isLightHero ? 0x4338CA : 0xFFC928,
                 wireframe: true,
-                roughness: 0.18,
-                metalness: 0.95,
-                emissive: 0x4a3400
+                transparent: true,
+                opacity: isLightHero ? 0.34 : 0.9,
+                roughness: 0.2,
+                metalness: 0.85,
+                emissive: isLightHero ? 0x1e1b4b : 0x4a3400
             });
             const icoMesh1 = new THREE.Mesh(icoGeom1, icoMat1);
             icoMesh1.position.set(7.8, 3.2, -1.5);
             hero3DGroup.add(icoMesh1);
 
-            // B) Medium Wireframe Icosahedron (Bottom Left Anchor in Cloud White)
+            // B) Medium Wireframe Icosahedron (Bottom Left Anchor)
             const icoGeom2 = new THREE.IcosahedronGeometry(1.15, 0);
             const icoMat2 = new THREE.MeshStandardMaterial({
-                color: 0xF2F4F1,
+                color: isLightHero ? 0x059669 : 0xF2F4F1,
                 wireframe: true,
+                transparent: true,
+                opacity: isLightHero ? 0.32 : 0.85,
                 roughness: 0.25,
-                metalness: 0.8,
-                emissive: 0x1a1a1a
+                metalness: 0.75,
+                emissive: isLightHero ? 0x064e3b : 0x1a1a1a
             });
             const icoMesh2 = new THREE.Mesh(icoGeom2, icoMat2);
             icoMesh2.position.set(-8.5, -2.6, -1);
             hero3DGroup.add(icoMesh2);
 
-            // C) Floating Translucent Cyber Code Cube 1 (Right Lower Stage)
+            // C) Floating Translucent Code Cube 1 (Right Lower Stage)
             const cubeGroup1 = new THREE.Group();
             const cubeGeom1 = new THREE.BoxGeometry(1.5, 1.5, 1.5);
             const cubeEdges1 = new THREE.EdgesGeometry(cubeGeom1);
             const cubeLine1 = new THREE.LineSegments(cubeEdges1, new THREE.LineBasicMaterial({
-                color: 0xFFC928,
-                linewidth: 2
+                color: isLightHero ? 0x7C3AED : 0xFFC928,
+                transparent: true,
+                opacity: isLightHero ? 0.42 : 0.9
             }));
             const cubeSolidMat1 = new THREE.MeshPhysicalMaterial({
-                color: 0x1C1D20,
-                roughness: 0.1,
-                metalness: 0.1,
-                transmission: 0.85,
+                color: isLightHero ? 0xEEF2FF : 0x1C1D20,
+                roughness: 0.12,
+                metalness: 0.08,
+                transmission: 0.75,
                 transparent: true,
-                opacity: 0.72
+                opacity: isLightHero ? 0.45 : 0.72
             });
             const cubeSolidMesh1 = new THREE.Mesh(cubeGeom1, cubeSolidMat1);
             cubeGroup1.add(cubeSolidMesh1);
@@ -621,18 +627,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const cubeGeom2 = new THREE.BoxGeometry(0.9, 0.9, 0.9);
             const cubeEdges2 = new THREE.EdgesGeometry(cubeGeom2);
             const cubeLine2 = new THREE.LineSegments(cubeEdges2, new THREE.LineBasicMaterial({
-                color: 0xFFC928
+                color: isLightHero ? 0xEC4899 : 0xFFC928,
+                transparent: true,
+                opacity: isLightHero ? 0.38 : 0.9
             }));
             cubeLine2.position.set(-7.2, 3.4, 0.5);
             hero3DGroup.add(cubeLine2);
 
             // E) Orbiting Gyro Torus Ring (Encircling Focal Energy)
-            const torusGeom = new THREE.TorusGeometry(3.0, 0.04, 16, 100);
+            const torusGeom = new THREE.TorusGeometry(3.0, 0.035, 16, 100);
             const torusMat = new THREE.MeshStandardMaterial({
-                color: 0xFFC928,
-                roughness: 0.15,
-                metalness: 0.96,
-                emissive: 0x553d00
+                color: isLightHero ? 0x4F46E5 : 0xFFC928,
+                transparent: true,
+                opacity: isLightHero ? 0.35 : 0.9,
+                roughness: 0.18,
+                metalness: 0.9,
+                emissive: isLightHero ? 0x312e81 : 0x553d00
             });
             const torusMesh = new THREE.Mesh(torusGeom, torusMat);
             torusMesh.position.set(6.5, 0.4, -3.2);
@@ -640,14 +650,14 @@ document.addEventListener('DOMContentLoaded', () => {
             torusMesh.rotation.y = Math.PI / 5;
             hero3DGroup.add(torusMesh);
 
-            // F) 3D Luminous Particle Stardust Cloud (240 Sunshine & White Motes)
-            const particleCount = 240;
+            // F) 3D Luminous Particle Cloud
+            const particleCount = 160;
             const particleGeom = new THREE.BufferGeometry();
             const positions = new Float32Array(particleCount * 3);
             const colors = new Float32Array(particleCount * 3);
 
-            const yellowColor = new THREE.Color(0xFFC928);
-            const whiteColor = new THREE.Color(0xF2F4F1);
+            const yellowColor = new THREE.Color(isLightHero ? 0x4338CA : 0xFFC928);
+            const whiteColor = new THREE.Color(isLightHero ? 0x059669 : 0xF2F4F1);
 
             for (let i = 0; i < particleCount; i++) {
                 const i3 = i * 3;
