@@ -4197,7 +4197,7 @@ Would you like to start a project inquiry right now?`;
                 if (adsenseBooted) return;
                 const cfg = (settings || []).find(r => r.settingKey === 'ads_payment' || r.id === 'ads_payment');
                 const pubId = (cfg?.adsensePubId || 'ca-pub-5306467521118476').trim();
-                const slotId = (cfg?.adsenseSlotId || '').trim();
+                const slotId = (cfg?.adsenseSlotId || '5589517681').trim();
                 const enabled = cfg?.adsenseEnabled !== false;
 
                 if (!enabled || !/^ca-pub-\d{10,20}$/i.test(pubId)) return;
@@ -4219,7 +4219,7 @@ Would you like to start a project inquiry right now?`;
                 }
 
                 document.querySelectorAll('.elavatex-adsense-slot').forEach((slotEl) => {
-                    if (slotEl.dataset.adsInit === '1') return;
+                    if (slotEl.dataset.adsInit === '1' || slotEl.querySelector('ins.adsbygoogle')) return;
                     slotEl.dataset.adsInit = '1';
                     slotEl.hidden = false;
 

@@ -2687,7 +2687,8 @@ body.dark-theme .mobile-dock-item {
   padding: 0 1.25rem;
 }
 
-.elavatex-adsense-slot[hidden] {
+.elavatex-adsense-slot[hidden],
+.elavatex-adsense-slot:has(ins[data-ad-status="unfilled"]) {
   display: none !important;
 }
 

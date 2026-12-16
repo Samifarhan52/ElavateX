@@ -1903,7 +1903,18 @@
 
     </main>
 
-    <div class="elavatex-adsense-slot no-print" hidden aria-label="Advertisement"></div>
+    <div class="elavatex-adsense-slot no-print" aria-label="Advertisement">
+        <!-- ElavateX Responsive Banner -->
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-5306467521118476"
+             data-ad-slot="5589517681"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </div>
 
     <!-- =================================================================== -->
     <!-- FLOATING MOBILE BOTTOM ACTION BAR (Mobile Phones Only)              -->
@@ -1976,12 +1987,12 @@
             s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(pubId)}`;
             document.head.appendChild(s);
             const slotEl = document.querySelector('.elavatex-adsense-slot');
-            if (slotEl && /^\d{6,16}$/.test((cfg?.adsenseSlotId || '').trim())) {
+            if (slotEl && !slotEl.querySelector('ins.adsbygoogle') && /^\d{6,16}$/.test((cfg?.adsenseSlotId || '5589517681').trim())) {
                 slotEl.hidden = false;
                 const ins = document.createElement('ins');
                 ins.className = 'adsbygoogle'; ins.style.display = 'block';
                 ins.setAttribute('data-ad-client', pubId);
-                ins.setAttribute('data-ad-slot', cfg.adsenseSlotId.trim());
+                ins.setAttribute('data-ad-slot', (cfg?.adsenseSlotId || '5589517681').trim());
                 ins.setAttribute('data-ad-format', 'auto');
                 ins.setAttribute('data-full-width-responsive', 'true');
                 slotEl.appendChild(ins);
