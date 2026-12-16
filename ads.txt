@@ -1,4 +1,1 @@
-# Google AdSense Authorized Digital Sellers for www.elavatex.com
-# Replace pub-0000000000000000 below once your Google AdSense Publisher ID is active,
-# or share your ca-pub-XXXXXXXXXXXXXXXX ID to finalize domain verification.
-# Format: google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-5306467521118476, DIRECT, f08c47fec0942fa0

@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+    <meta name="google-adsense-account" content="ca-pub-5306467521118476">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5306467521118476"
+     crossorigin="anonymous"></script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18551332425"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NB6FC9CD"></script>
@@ -1965,7 +1968,7 @@
         subscribeToCollection('site_settings', (settings) => {
             if (adsenseBooted) return;
             const cfg = (settings || []).find(r => r.settingKey === 'ads_payment' || r.id === 'ads_payment');
-            const pubId = (cfg?.adsensePubId || '').trim();
+            const pubId = (cfg?.adsensePubId || 'ca-pub-5306467521118476').trim();
             if (cfg?.adsenseEnabled === false || !/^ca-pub-\d{10,20}$/i.test(pubId)) return;
             adsenseBooted = true;
             const s = document.createElement('script');

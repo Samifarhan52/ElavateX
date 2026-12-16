@@ -2135,7 +2135,7 @@
                             </div>
                             <div class="form-modal-group" style="margin:0;">
                                 <label>Google AdSense Publisher ID</label>
-                                <input type="text" id="cfg-adsense-pub" class="form-modal-input" placeholder="ca-pub-1234567890123456">
+                                <input type="text" id="cfg-adsense-pub" class="form-modal-input" value="ca-pub-5306467521118476" placeholder="ca-pub-5306467521118476">
                             </div>
                             <div class="form-modal-group" style="margin:0;">
                                 <label>AdSense Display Slot ID (Optional)</label>
@@ -2842,7 +2842,7 @@
                     const enIn = document.getElementById('cfg-adsense-enabled');
                     if (upiIn && !upiIn.value) upiIn.value = cfg.upiId || '';
                     if (rzpIn && !rzpIn.value) rzpIn.value = cfg.razorpayLink || '';
-                    if (pubIn && !pubIn.value) pubIn.value = cfg.adsensePubId || '';
+                    if (pubIn && !pubIn.value) pubIn.value = cfg.adsensePubId || 'ca-pub-5306467521118476';
                     if (slotIn && !slotIn.value) slotIn.value = cfg.adsenseSlotId || '';
                     if (enIn && cfg.adsenseEnabled !== undefined) enIn.value = String(cfg.adsenseEnabled !== false);
                 }

@@ -4196,7 +4196,7 @@ Would you like to start a project inquiry right now?`;
             subscribeToCollection('site_settings', (settings) => {
                 if (adsenseBooted) return;
                 const cfg = (settings || []).find(r => r.settingKey === 'ads_payment' || r.id === 'ads_payment');
-                const pubId = (cfg?.adsensePubId || '').trim();
+                const pubId = (cfg?.adsensePubId || 'ca-pub-5306467521118476').trim();
                 const slotId = (cfg?.adsenseSlotId || '').trim();
                 const enabled = cfg?.adsenseEnabled !== false;
 
