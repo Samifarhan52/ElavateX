@@ -129,14 +129,16 @@ document.addEventListener('DOMContentLoaded', () => {
     function finishIntro(instant = false) {
         if (tl) tl.kill();
         
-        // Ensure all elements are fully visible and active
+        // Ensure all elements are fully visible and active immediately
         const navbar = document.querySelector('.navbar-header');
         const navLogo = document.querySelector('.navbar-header .brand-logo');
         const heroElements = ['.hero-badge', '.hero-title', '.hero-subtitle', '.hero-cta-group', '.metrics-grid'];
         
-        gsap.set(navbar, { opacity: 1, y: 0 });
-        gsap.set(navLogo, { opacity: 1 });
-        gsap.set(heroElements, { opacity: 1, y: 0 });
+        if (typeof gsap !== 'undefined') {
+            gsap.set(navbar, { opacity: 1, y: 0 });
+            gsap.set(navLogo, { opacity: 1 });
+            gsap.set(heroElements, { opacity: 1, y: 0 });
+        }
         
         if (introOverlay) {
             introOverlay.style.display = 'none';
@@ -148,51 +150,8 @@ document.addEventListener('DOMContentLoaded', () => {
         skipIntroBtn.addEventListener('click', () => finishIntro(true));
     }
 
-    if (introOverlay && !sessionStorage.getItem('elavatex_intro_played')) {
-        sessionStorage.setItem('elavatex_intro_played', 'true');
-        const safetyTimer = setTimeout(() => finishIntro(true), 1400);
-
-        if (typeof gsap !== 'undefined' && logoStage && logo3dWrapper && logoMark && brandText && letters.length > 0) {
-            const W_t = brandText.offsetWidth || 180;
-            const initShift = (W_t + 16) / 2;
-
-            gsap.set(logo3dWrapper, { x: initShift * 0.45, force3D: true });
-            gsap.set(logoStage, { scale: 0.92, force3D: true });
-            gsap.set(logoMark, { scale: 0.8, opacity: 0, force3D: true });
-            gsap.set(letters, { opacity: 0, y: 12, force3D: true });
-
-            tl = gsap.timeline({
-                onComplete: () => {
-                    clearTimeout(safetyTimer);
-                    finishIntro(true);
-                }
-            });
-
-            tl.to(ambientGlow, { opacity: 0.85, scale: 1.05, duration: 0.45, ease: 'power2.out' }, 0)
-              .to(logoStage, { scale: 1.0, duration: 0.75, ease: 'power2.out' }, 0)
-              .to(logoMark, { opacity: 1, scale: 1.0, duration: 0.35, ease: 'back.out(1.6)' }, 0.05)
-              .to(logo3dWrapper, { x: 0, duration: 0.42, ease: 'expo.out' }, 0.25)
-              .to(letters, { opacity: 1, y: 0, stagger: 0.025, duration: 0.35, ease: 'power3.out' }, 0.3)
-              .to(logoGlint, { backgroundPosition: '150% 150%', duration: 0.45, ease: 'power2.inOut' }, 0.45)
-              .to(introOverlay, {
-                  yPercent: -100,
-                  opacity: 0,
-                  duration: 0.48,
-                  ease: 'expo.inOut',
-                  onStart: () => {
-                      gsap.fromTo(['.hero-badge', '.hero-title', '.hero-subtitle', '.hero-cta-group'],
-                          { opacity: 0.2, y: 14 },
-                          { opacity: 1, y: 0, stagger: 0.05, duration: 0.45, ease: 'power3.out' }
-                      );
-                  }
-              }, 0.82);
-        } else {
-            clearTimeout(safetyTimer);
-            finishIntro(true);
-        }
-    } else if (introOverlay) {
-        introOverlay.style.display = 'none';
-        introOverlay.classList.add('hidden');
+    if (introOverlay) {
+        finishIntro(true);
     }
 
     // ----------------------------------------------------------------------
@@ -2654,74 +2613,13 @@ Would you like to start a project inquiry right now?`;
     }
 
     // ===================================================================
-    // 17. HANDCRAFTED BRAND PAGE LOADER & ROUTE TRANSITION ENGINE
+    // 17. INSTANT PAGE REVEAL (NO BLOCKING PRELOADER OR NAV DELAY)
     // ===================================================================
     const pageLoader = document.getElementById('elavatex-page-loader');
-    const loaderProgressFill = document.getElementById('loader-progress-fill');
-    const loaderPercentNum = document.getElementById('loader-percent-num');
-
-    function animateLoaderProgress(start, end, duration, onComplete) {
-        const startTime = performance.now();
-        function update(now) {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const val = Math.floor(start + (end - start) * progress);
-            
-            if (loaderProgressFill) loaderProgressFill.style.width = val + '%';
-            if (loaderPercentNum) loaderPercentNum.textContent = val + '%';
-
-            if (progress < 1) {
-                requestAnimationFrame(update);
-            } else if (onComplete) {
-                onComplete();
-            }
-        }
-        requestAnimationFrame(update);
-    }
-
-    // Initial Page Load Reveal
     if (pageLoader) {
-        animateLoaderProgress(0, 100, 500, () => {
-            setTimeout(() => {
-                pageLoader.classList.add('hidden-loader');
-            }, 120);
-        });
+        pageLoader.classList.add('hidden-loader');
+        pageLoader.style.display = 'none';
     }
-
-    // Intercept Link Navigation for Handcrafted Page Switch Transition
-    document.addEventListener('click', (e) => {
-        const anchor = e.target.closest('a');
-        if (!anchor) return;
-
-        const href = anchor.getAttribute('href');
-        const target = anchor.getAttribute('target');
-
-        // Ignore empty href, external tabs, or javascript pseudo links
-        if (!href || target === '_blank' || href.startsWith('javascript:') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('https://wa.me')) {
-            return;
-        }
-
-        // If it's a same-page anchor link (starts with #)
-        if (href.startsWith('#')) {
-            return;
-        }
-
-        // Internal page switch (e.g. services/web-development.html or ../index.html)
-        e.preventDefault();
-
-        if (pageLoader) {
-            pageLoader.classList.remove('hidden-loader');
-            pageLoader.classList.add('active-exit');
-            if (loaderProgressFill) loaderProgressFill.style.width = '0%';
-            if (loaderPercentNum) loaderPercentNum.textContent = '0%';
-
-            animateLoaderProgress(0, 100, 400, () => {
-                window.location.href = href;
-            });
-        } else {
-            window.location.href = href;
-        }
-    });
 
     // --------------------------------------------------------------------------
     // 19. Hero Mobile Phone Realistic Interactive Controller
@@ -2806,7 +2704,8 @@ Would you like to start a project inquiry right now?`;
         const canvas = document.getElementById('robot-webgl-canvas');
         const container = document.getElementById('robot-canvas-stage');
 
-        if (!canvas || !container || typeof THREE === 'undefined') return;
+        // Skip background WebGL workload on mobile viewports where desktop hero is hidden
+        if (!canvas || !container || typeof THREE === 'undefined' || window.innerWidth <= 768) return;
 
         // Lightweight Editorial Three.js Sculptural Stage for Concept 2 Hero Showcase
         const editorialCard = document.getElementById('hero-editorial-card');
@@ -2815,7 +2714,7 @@ Would you like to start a project inquiry right now?`;
             let h = container.clientHeight || 420;
             const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
             renderer.setSize(w, h);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 50);
             camera.position.set(0, 0, 5.2);
@@ -2835,7 +2734,7 @@ Would you like to start a project inquiry right now?`;
             group.add(ringMesh);
 
             // Ambient particle constellation
-            const ptsCount = 55;
+            const ptsCount = 45;
             const pos = new Float32Array(ptsCount * 3);
             for (let i = 0; i < ptsCount; i++) {
                 const r = 2.2 + Math.random() * 1.3;
@@ -2851,12 +2750,20 @@ Would you like to start a project inquiry right now?`;
             group.add(new THREE.Points(ptGeo, ptMat));
 
             let mx = 0, my = 0;
+            let isHeroVisible = true;
+            let threeAnimating = true;
+
             window.addEventListener('mousemove', (ev) => {
+                if (!isHeroVisible || document.hidden) return;
                 mx = (ev.clientX / window.innerWidth - 0.5) * 0.35;
                 my = (ev.clientY / window.innerHeight - 0.5) * 0.25;
             }, { passive: true });
 
             function renderEditorialThree() {
+                if (!isHeroVisible || document.hidden) {
+                    threeAnimating = false;
+                    return;
+                }
                 requestAnimationFrame(renderEditorialThree);
                 group.rotation.y += 0.0022;
                 group.rotation.x += (my - group.rotation.x) * 0.04;
@@ -2864,6 +2771,27 @@ Would you like to start a project inquiry right now?`;
                 editorialCard.style.transform = `perspective(1100px) rotateY(${mx * 5}deg) rotateX(${-my * 4}deg)`;
                 renderer.render(scene, camera);
             }
+
+            if ('IntersectionObserver' in window) {
+                const threeObs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        isHeroVisible = entry.isIntersecting;
+                        if (isHeroVisible && !threeAnimating) {
+                            threeAnimating = true;
+                            requestAnimationFrame(renderEditorialThree);
+                        }
+                    });
+                }, { threshold: 0.05 });
+                threeObs.observe(container);
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && isHeroVisible && !threeAnimating) {
+                    threeAnimating = true;
+                    requestAnimationFrame(renderEditorialThree);
+                }
+            });
+
             renderEditorialThree();
 
             window.addEventListener('resize', () => {

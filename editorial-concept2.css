@@ -903,6 +903,8 @@ body.light-theme .six-sec-modal-card .pro-connect-btn.active {
 .hero-editorial-card {
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 590px;
   background: #FFFFFF;
   border: 1px solid #E5E0D6;
   border-radius: 24px;
@@ -912,9 +914,14 @@ body.light-theme .six-sec-modal-card .pro-connect-btn.active {
   will-change: transform;
 }
 
+.editorial-visual-stage .hero-editorial-card {
+  margin: 14px auto;
+}
+
 .hero-editorial-img {
   width: 100%;
   height: auto;
+  aspect-ratio: 3 / 2;
   display: block;
   border-radius: 16px;
   object-fit: cover;
@@ -936,6 +943,7 @@ body.light-theme .six-sec-modal-card .pro-connect-btn.active {
   font-size: 0.74rem;
   font-weight: 600;
   box-shadow: 0 10px 24px rgba(17, 19, 24, 0.08);
+  white-space: nowrap;
 }
 
 .hero-editorial-pill-bottom {
@@ -945,6 +953,7 @@ body.light-theme .six-sec-modal-card .pro-connect-btn.active {
   z-index: 3;
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
   padding: 0.42rem 0.9rem;
   border-radius: 9999px;
   background: #111318;
@@ -952,6 +961,26 @@ body.light-theme .six-sec-modal-card .pro-connect-btn.active {
   font-size: 0.74rem;
   font-weight: 600;
   box-shadow: 0 10px 24px rgba(17, 19, 24, 0.16);
+  white-space: nowrap;
+}
+
+/* Mobile Hero Visual Frame (Matches Service & Desktop Visual Language) */
+.m-hero-visual {
+  width: 100%;
+  margin: 0.75rem 0 0.85rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #E5E0D6;
+  background: #FAF7F2;
+  box-shadow: 0 8px 22px rgba(17, 19, 24, 0.06);
+}
+
+.m-hero-visual img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
 }
 
 /* Fix portfolio section vertical padding & card alignment */

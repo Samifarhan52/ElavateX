@@ -181,9 +181,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
     <!-- CSS Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=7.4">
+    <link rel="stylesheet" href="style.css?v=7.5">
     <!-- Concept 2 Unified Warm Editorial Luxury Layer -->
-    <link rel="stylesheet" href="editorial-concept2.css?v=2.1">
+    <link rel="stylesheet" href="editorial-concept2.css?v=2.2">
 
     <!-- Meta Pixel Code -->
     <script>
@@ -204,68 +204,6 @@
     <!-- End Meta Pixel Code -->
 </head>
 <body class="light-theme">
-
-    <!-- =================================================================== -->
-    <!-- CINEMATIC ENTRY REVEAL OVERLAY (Netflix × Apple × Stripe style)     -->
-    <!-- Darkness -> Ambient Glow -> EX Logo Emblem -> Brand text emerge    -->
-    <!-- =================================================================== -->
-    <div id="intro-overlay" class="intro-overlay">
-        <button class="skip-intro-btn" id="skip-intro-btn">Skip &rarr;</button>
-        <div class="intro-canvas">
-            <!-- Volumetric Ambient Center Light -->
-            <div class="intro-ambient-glow" id="intro-ambient-glow"></div>
-            
-            <!-- Floating Dust Particles -->
-            <div class="intro-particles-container" id="intro-particles-container"></div>
-            
-            <!-- 3D Camera Stage -->
-            <div class="intro-logo-stage" id="intro-logo-stage">
-                <div class="intro-logo-3d-wrapper" id="intro-logo-3d-wrapper">
-                    
-                    <!-- EX Monogram Emblem (front layer) -->
-                    <div class="intro-logo-mark-container" id="intro-logo-mark-container">
-                        <div class="intro-ex-emblem-frame" id="intro-ex-emblem-frame">
-                            <div class="intro-ex-laser-ring"></div>
-                            <img src="favicon.png" alt="ElavateX EX Emblem" class="intro-ex-logo-img" id="intro-ex-logo-img">
-                            <div class="logo-glint" id="logo-glint"></div>
-                        </div>
-                    </div>
-                    
-                    <!-- Brand Text Container (emerges from behind logo mark) -->
-                    <div class="intro-brand-text" id="intro-brand-text">
-                        <span class="letter">E</span>
-                        <span class="letter">l</span>
-                        <span class="letter">a</span>
-                        <span class="letter">v</span>
-                        <span class="letter">a</span>
-                        <span class="letter">t</span>
-                        <span class="letter">e</span>
-                        <span class="letter accent-x">X</span>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- Shared SVG Gradients and Clip-paths -->
-            <svg class="intro-svg-defs" width="0" height="0" style="position: absolute;">
-                <defs>
-                    <linearGradient id="wireframe-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" class="wire-stop-1" />
-                        <stop offset="100%" class="wire-stop-2" />
-                    </linearGradient>
-                    <linearGradient id="metallic-glass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" class="metal-stop-1" />
-                        <stop offset="30%" class="metal-stop-2" />
-                        <stop offset="70%" class="metal-stop-3" />
-                        <stop offset="100%" class="metal-stop-4" />
-                    </linearGradient>
-                    <clipPath id="logo-clip-intro" clipPathUnits="objectBoundingBox">
-                        <path d="M 0.2,0.15 L 0.5,0.5 L 0.2,0.85 L 0.35,0.85 L 0.575,0.575 L 0.8,0.85 L 0.95,0.85 L 0.65,0.5 L 0.95,0.15 L 0.8,0.15 L 0.575,0.425 L 0.35,0.15 Z" />
-                    </clipPath>
-                </defs>
-            </svg>
-        </div>
-    </div>
 
     <!-- =================================================================== -->
     <!-- TOP PROGRESS LOADING BAR SYSTEM                                     -->
@@ -576,6 +514,9 @@
                 <p class="m-hero-sub">
                     Sub-second Next.js platforms, Flutter mobile apps, and 24/7 AI &amp; WhatsApp lead engines — Bengaluru &bull; Dubai &bull; Global.
                 </p>
+                <div class="m-hero-visual">
+                    <img src="/hero_editorial_showcase.jpg?v=1" alt="ElavateX Web Portal &amp; Flutter Mobile App Showcase" width="632" height="424" fetchpriority="high" decoding="async">
+                </div>
                 <div class="m-micro-stats">
                     <span><strong>10-Day</strong> Pilot</span>
                     <span class="m-stat-sep">&bull;</span>
@@ -955,7 +896,8 @@
                                 </div>
                                 <img src="/hero_editorial_showcase.jpg?v=1" alt="ElavateX Web Portal &amp; Flutter Mobile App Showcase" class="hero-editorial-img" width="600" height="420" fetchpriority="high" decoding="async">
                                 <div class="hero-editorial-pill-bottom">
-                                    <span>&#9733; Rated 4.9/5 &bull; 10-Day MVP Guarantee</span>
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="#FBBF24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    <span>Rated 4.9/5 &bull; 10-Day MVP Guarantee</span>
                                 </div>
                             </div>
                         </div>
@@ -2168,7 +2110,7 @@
         <button id="close-explore-banner" class="explore-banner-close" aria-label="Close Explore Banner">&times;</button>
         <div class="explore-banner-content">
             <div class="explore-banner-media">
-                <img src="explore_banner_art_large.jpg" alt="ElavateX Digital Products" class="explore-banner-img">
+                <img src="explore_banner_art_large.jpg" alt="ElavateX Digital Products" class="explore-banner-img" loading="lazy" decoding="async">
             </div>
             <div class="explore-banner-text">
                 <div class="explore-banner-title">What are you building?</div>
@@ -2267,7 +2209,7 @@
                 <!-- Right 3D Visual Stage Column -->
                 <div class="cs-pro-right">
                     <div class="cs-3d-stage">
-                        <img src="modal_3d_art.jpg" alt="ElavateX 3D Project Launch" class="cs-3d-render-img">
+                        <img src="modal_3d_art.jpg" alt="ElavateX 3D Project Launch" class="cs-3d-render-img" loading="lazy" decoding="async">
                         <div class="cs-ambient-pedestal"></div>
                     </div>
                 </div>
@@ -2281,7 +2223,7 @@
     <!-- GSAP Libraries CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <!-- JS Script -->
-    <script src="main.js?v=7.7" defer></script>
+    <script src="main.js?v=7.8" defer></script>
 
     <!-- MOBILE BOTTOM DOCK (Sticky ergonomic touch navigation on mobile) -->
     <nav class="mobile-bottom-dock" id="mobile-bottom-dock" aria-label="Mobile Navigation Dock">

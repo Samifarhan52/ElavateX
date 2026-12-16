@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================================
     function initHeroMatrixCanvas() {
         const canvas = document.getElementById('hero-matrix-canvas');
-        if (!canvas) return;
+        if (!canvas || window.innerWidth <= 768) return;
 
         // Fallback to 2D Canvas if Three.js is not present or WebGL unavailable
         if (typeof THREE === 'undefined') {
