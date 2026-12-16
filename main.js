@@ -4066,7 +4066,7 @@ Would you like to start a project inquiry right now?`;
             if (typeof subscribeToCollection !== 'function') return;
 
             const isStylesPage = window.location.pathname.includes('styles');
-            subscribeToCollection('sponsors', (records) => {
+            const renderSponsorsSlot = (records) => {
                 const activeAds = (records || []).filter((r) => {
                     if (!(r.active === true || r.status === 'active')) return false;
                     if (!r.url || !/^https?:\/\//i.test(r.url)) return false;
@@ -4074,12 +4074,6 @@ Would you like to start a project inquiry right now?`;
                     if (isStylesPage) return slot === 'styles_hub' || slot === 'featured_home' || slot === 'all_site_bundle';
                     return slot === 'featured_home' || slot === 'all_site_bundle';
                 });
-
-                if (activeAds.length === 0) {
-                    container.hidden = true;
-                    container.innerHTML = '';
-                    return;
-                }
 
                 container.innerHTML = '';
                 const wrap = document.createElement('div');
@@ -4092,12 +4086,54 @@ Would you like to start a project inquiry right now?`;
                 kicker.textContent = 'FEATURED PARTNERS & SPONSORS';
                 const cta = document.createElement('a');
                 cta.className = 'featured-sponsors-cta';
-                cta.href = window.location.pathname.includes('/services/') ? '../advertise.html' : 'advertise.html';
+                const advHref = window.location.pathname.includes('/services/') ? '../advertise.html' : 'advertise.html';
+                cta.href = advHref;
                 cta.textContent = 'Advertise Here →';
                 head.append(kicker, cta);
 
                 const grid = document.createElement('div');
                 grid.className = 'featured-sponsors-grid';
+
+                if (activeAds.length === 0) {
+                    const promo = document.createElement('a');
+                    promo.className = 'sponsor-live-card';
+                    promo.href = advHref;
+
+                    const top = document.createElement('div');
+                    top.className = 'sponsor-card-top';
+                    const badge = document.createElement('span');
+                    badge.className = 'sponsor-badge-tag';
+                    badge.textContent = 'SPONSOR SLOT AVAILABLE';
+                    const brand = document.createElement('span');
+                    brand.className = 'sponsor-brand-chip';
+                    brand.textContent = 'From ₹4,999 / week';
+                    top.append(badge, brand);
+
+                    const h3 = document.createElement('h3');
+                    h3.className = 'sponsor-card-title';
+                    h3.textContent = 'Feature Your SaaS, AI Tool or Brand on ElavateX.com';
+
+                    const desc = document.createElement('p');
+                    desc.className = 'sponsor-card-desc';
+                    desc.textContent = 'Reach founders, CTOs, and business buyers across our Homepage & Styles Directory. Reserve online and pay via UPI or Razorpay.';
+
+                    const foot = document.createElement('div');
+                    foot.className = 'sponsor-card-foot';
+                    const host = document.createElement('span');
+                    host.className = 'sponsor-domain-label';
+                    host.textContent = 'elavatex.com/advertise';
+                    const pill = document.createElement('span');
+                    pill.className = 'sponsor-cta-pill';
+                    pill.textContent = 'Book Ad Slot →';
+                    foot.append(host, pill);
+
+                    promo.append(top, h3, desc, foot);
+                    grid.appendChild(promo);
+                    wrap.append(head, grid);
+                    container.appendChild(wrap);
+                    container.hidden = false;
+                    return;
+                }
 
                 activeAds.slice(0, 3).forEach((ad) => {
                     const card = document.createElement('a');
@@ -4150,7 +4186,10 @@ Would you like to start a project inquiry right now?`;
                 wrap.append(head, grid);
                 container.appendChild(wrap);
                 container.hidden = false;
-            });
+            };
+
+            renderSponsorsSlot([]);
+            subscribeToCollection('sponsors', renderSponsorsSlot, () => renderSponsorsSlot([]));
         } catch (err) {
             console.warn('Sponsor slot load warning:', err);
         }
