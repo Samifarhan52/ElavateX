@@ -137,23 +137,58 @@ body.light-theme .m-grad-text {
   font-style: italic;
 }
 
-/* Refined Royal Indigo Primary CTA */
+@keyframes elavatexMultiColorShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Primary Buttons: Indigo Slate Core -> Vibrant Multi-Color Hover Spectrum */
 body.light-theme .btn-creative-primary,
 body.light-theme .btn-primary,
 body.light-theme .service-btn-start,
 body.light-theme .editorial-btn-start,
 body.light-theme .btn-service-cta,
 body.light-theme .btn-pillar-primary,
+body.light-theme .btn-glow,
+body.light-theme .btn-smm-primary,
+body.light-theme .btn-submit-discovery,
+body.light-theme .inpage-submit-btn,
 body.light-theme .m-btn-primary,
-body.light-theme .drawer-cta-primary {
-  background: #4338CA !important;
-  background-image: none !important;
+body.light-theme .drawer-cta-primary,
+body.light-theme .offer-action-btn,
+body.light-theme .btn-deck-primary,
+body.light-theme .btn-modal-submit,
+body.light-theme .m-preview-cta,
+body.light-theme .explore-banner-btn,
+body.light-theme.styles-hub-page .nav-actions .btn-primary {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #4338CA 0%, #5B21B6 100%) !important;
+  background-size: 220% 220% !important;
   color: #FFFFFF !important;
-  border: 1px solid #4338CA !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
   border-radius: 9999px !important;
-  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.22) !important;
+  padding: 0.78rem 1.55rem;
   font-family: var(--c2-sans) !important;
-  font-weight: 600 !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(67, 56, 202, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.35s ease, border-color 0.28s ease !important;
+}
+
+body.light-theme .btn-primary.btn-sm,
+body.light-theme .btn-service-cta,
+body.light-theme .offer-action-btn,
+body.light-theme .m-preview-cta {
+  padding: 0.55rem 1.2rem;
 }
 
 body.light-theme .btn-creative-primary:hover,
@@ -161,29 +196,168 @@ body.light-theme .btn-primary:hover,
 body.light-theme .service-btn-start:hover,
 body.light-theme .editorial-btn-start:hover,
 body.light-theme .btn-service-cta:hover,
-body.light-theme .m-btn-primary:hover {
-  background: #3730A3 !important;
-  border-color: #3730A3 !important;
-  transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(67, 56, 202, 0.28) !important;
+body.light-theme .btn-pillar-primary:hover,
+body.light-theme .btn-glow:hover,
+body.light-theme .btn-smm-primary:hover,
+body.light-theme .btn-submit-discovery:hover,
+body.light-theme .inpage-submit-btn:hover,
+body.light-theme .m-btn-primary:hover,
+body.light-theme .drawer-cta-primary:hover,
+body.light-theme .offer-action-btn:hover,
+body.light-theme .btn-deck-primary:hover,
+body.light-theme .btn-modal-submit:hover,
+body.light-theme .m-preview-cta:hover,
+body.light-theme .explore-banner-btn:hover,
+body.light-theme.styles-hub-page .nav-actions .btn-primary:hover {
+  background-image: linear-gradient(120deg, #4F46E5 0%, #8B5CF6 28%, #EC4899 56%, #06B6D4 82%, #10B981 100%) !important;
+  background-size: 240% 240% !important;
+  animation: elavatexMultiColorShift 2.8s ease infinite !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) scale(1.015) !important;
+  box-shadow: 0 14px 30px rgba(139, 92, 246, 0.34), 0 6px 16px rgba(6, 182, 212, 0.24) !important;
 }
 
+body.light-theme .btn-creative-primary:active,
+body.light-theme .btn-primary:active,
+body.light-theme .service-btn-start:active,
+body.light-theme .editorial-btn-start:active,
+body.light-theme .btn-glow:active,
+body.light-theme .btn-smm-primary:active,
+body.light-theme .btn-submit-discovery:active,
+body.light-theme .m-btn-primary:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* Secondary, Outline & Card Explore Buttons -> Sleek Pill Reset + Multi-Color Hover Fill */
+body.light-theme .build-card-cta,
 body.light-theme .btn-creative-secondary,
 body.light-theme .btn-pillar-secondary,
-body.light-theme .service-btn-journey {
+body.light-theme .service-btn-journey,
+body.light-theme .editorial-btn-journey,
+body.light-theme .btn-smm-secondary,
+body.light-theme .btn-case-study,
+body.light-theme .m-btn-secondary,
+body.light-theme .m-proj-similar,
+body.light-theme .btn-deck-outline,
+body.light-theme .hotline-badge.phone,
+body.light-theme .slider-arrow-btn,
+body.light-theme .service-arrow-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem;
   background: #FFFFFF !important;
   color: #111318 !important;
-  border: 1px solid #D1C9BC !important;
+  border: 1.5px solid #D8D2C5 !important;
   border-radius: 9999px !important;
-  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.04) !important;
+  box-shadow: 0 3px 12px rgba(17, 19, 24, 0.05) !important;
   font-family: var(--c2-sans) !important;
-  font-weight: 600 !important;
+  font-weight: 650 !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.32s ease, border-color 0.28s ease, color 0.25s ease !important;
 }
 
+body.light-theme .build-card-cta {
+  padding: 0.62rem 1.3rem !important;
+  font-size: 0.88rem !important;
+  margin-top: 0.5rem;
+}
+
+body.light-theme .build-card-cta:hover,
 body.light-theme .btn-creative-secondary:hover,
-body.light-theme .service-btn-journey:hover {
-  border-color: #111318 !important;
-  background: #FAF7F2 !important;
+body.light-theme .btn-pillar-secondary:hover,
+body.light-theme .service-btn-journey:hover,
+body.light-theme .editorial-btn-journey:hover,
+body.light-theme .btn-smm-secondary:hover,
+body.light-theme .btn-case-study:hover,
+body.light-theme .m-btn-secondary:hover,
+body.light-theme .m-proj-similar:hover,
+body.light-theme .btn-deck-outline:hover,
+body.light-theme .hotline-badge.phone:hover,
+body.light-theme .slider-arrow-btn:hover,
+body.light-theme .service-arrow-btn:hover,
+body.light-theme.styles-hub-page .slider-arrow-btn:hover {
+  background-image: linear-gradient(120deg, #4338CA 0%, #8B5CF6 35%, #EC4899 68%, #06B6D4 100%) !important;
+  background-size: 220% 220% !important;
+  animation: elavatexMultiColorShift 2.8s ease infinite !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 26px rgba(99, 102, 241, 0.28), 0 4px 12px rgba(236, 72, 153, 0.2) !important;
+}
+
+body.light-theme .build-card-cta:hover span,
+body.light-theme .service-btn-journey:hover span,
+body.light-theme .editorial-btn-journey:hover span,
+body.light-theme .editorial-btn-journey:hover span:last-child,
+body.light-theme .btn-creative-secondary:hover svg,
+body.light-theme .hotline-badge.phone:hover span,
+body.light-theme .hotline-badge.phone:hover svg {
+  color: #FFFFFF !important;
+}
+
+body.light-theme .service-btn-journey:hover .btn-play-circle-red,
+body.light-theme .editorial-btn-journey:hover .btn-play-circle {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* WhatsApp Buttons -> Emerald Core -> Emerald-Cyan-Indigo Multi-Color Hover */
+body.light-theme .m-btn-whatsapp,
+body.light-theme .m-btn-whatsapp-submit,
+body.light-theme .drawer-cta-whatsapp,
+body.light-theme .hotline-badge.whatsapp,
+body.light-theme .btn-whatsapp-pill,
+body.light-theme .btn-whatsapp-outline,
+body.light-theme .btn-deck-whatsapp {
+  border-radius: 9999px !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.32s ease, color 0.25s ease !important;
+}
+
+body.light-theme .m-btn-whatsapp:hover,
+body.light-theme .m-btn-whatsapp-submit:hover,
+body.light-theme .drawer-cta-whatsapp:hover,
+body.light-theme .hotline-badge.whatsapp:hover,
+body.light-theme .btn-whatsapp-pill:hover,
+body.light-theme .btn-whatsapp-outline:hover,
+body.light-theme .btn-deck-whatsapp:hover {
+  background-image: linear-gradient(120deg, #059669 0%, #10B981 35%, #06B6D4 70%, #6366F1 100%) !important;
+  background-size: 220% 220% !important;
+  animation: elavatexMultiColorShift 2.6s ease infinite !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.34), 0 4px 12px rgba(6, 182, 212, 0.24) !important;
+}
+
+body.light-theme .hotline-badge.whatsapp:hover svg,
+body.light-theme .hotline-badge.whatsapp:hover span,
+body.light-theme .btn-whatsapp-outline:hover {
+  color: #FFFFFF !important;
+}
+
+/* Interactive Pills, Filter Tabs & Arrow Transitions */
+body.light-theme .m-quick-nav-pill,
+body.light-theme .m-svc-tab,
+body.light-theme .m-style-tab,
+body.light-theme .style-filter-btn {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.25s ease, color 0.22s ease, border-color 0.22s ease !important;
+}
+
+body.light-theme .m-quick-nav-pill:hover,
+body.light-theme .m-svc-tab:not(.active):hover,
+body.light-theme .m-style-tab:not(.active):hover,
+body.light-theme .style-filter-btn:not(.active):hover {
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(120deg, #4F46E5, #EC4899, #06B6D4) border-box !important;
+  border: 1.5px solid transparent !important;
+  color: #4338CA !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.14) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -210,10 +384,19 @@ body.light-theme.styles-hub-page .top-offer-ticker-bar .offer-text {
 
 body.light-theme .top-offer-ticker-bar .offer-action-btn,
 body.light-theme.styles-hub-page .top-offer-ticker-bar .offer-action-btn {
-  background: #4338CA !important;
+  background: linear-gradient(135deg, #4338CA 0%, #5B21B6 100%) !important;
   color: #FFFFFF !important;
-  border: 1px solid #4338CA !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
   border-radius: 9999px !important;
+}
+
+body.light-theme .top-offer-ticker-bar .offer-action-btn:hover,
+body.light-theme.styles-hub-page .top-offer-ticker-bar .offer-action-btn:hover {
+  background-image: linear-gradient(120deg, #4F46E5 0%, #8B5CF6 28%, #EC4899 56%, #06B6D4 82%, #10B981 100%) !important;
+  background-size: 240% 240% !important;
+  animation: elavatexMultiColorShift 2.8s ease infinite !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  transform: translateY(-1px) !important;
 }
 
 body.light-theme .navbar-header,
@@ -670,22 +853,9 @@ body.light-theme .service-arrow-btn {
   color: #111318 !important;
 }
 
-body.light-theme .slider-arrow-btn:hover,
-body.light-theme .service-arrow-btn:hover {
-  border-color: #4338CA !important;
-  color: #4338CA !important;
-  background: #EEF2FF !important;
-}
-
 body.light-theme .prompt-bar,
 body.light-theme .prompt-bar-red {
   background: #4338CA !important;
-}
-
-body.light-theme.styles-hub-page .nav-actions .btn-primary {
-  background: #4338CA !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.22) !important;
 }
 
 body.light-theme.styles-hub-page .theme-toggle-btn {
@@ -724,18 +894,17 @@ body.light-theme .nav-links .nav-contact-highlight:hover,
 body.light-theme .navbar-header.scrolled .nav-links .nav-contact-highlight:hover,
 body.light-theme.styles-hub-page .nav-links .nav-contact-highlight:hover,
 body.light-theme.styles-hub-page .navbar-header.scrolled .nav-links .nav-contact-highlight:hover {
-  background: #111318 !important;
+  background-image: linear-gradient(120deg, #4338CA 0%, #8B5CF6 35%, #EC4899 68%, #06B6D4 100%) !important;
+  background-size: 220% 220% !important;
+  animation: elavatexMultiColorShift 2.8s ease infinite !important;
   color: #FFFFFF !important;
-  border-color: #111318 !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25) !important;
 }
 
 body.light-theme .editorial-btn-journey .btn-play-circle {
   background: #EEF2FF !important;
   border-color: rgba(67, 56, 202, 0.25) !important;
-  color: #4338CA !important;
-}
-
-body.light-theme .editorial-btn-journey:hover span:last-child {
   color: #4338CA !important;
 }
 
@@ -1122,11 +1291,6 @@ body.light-theme .portfolio-compact-grid {
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
-}
-
-.btn-case-study:hover {
-  background: #4338CA;
-  color: #FFFFFF;
 }
 
 .case-study-sections {
