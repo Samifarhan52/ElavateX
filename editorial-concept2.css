@@ -757,12 +757,25 @@ body.light-theme .hero-word-rotator {
   min-height: 1.48em !important;
   line-height: 1.34 !important;
   padding: 0.06em 0 0.18em !important;
-  overflow: hidden !important;
+  overflow: visible !important;
+  perspective: none !important;
 }
 
 body.light-theme .hero-word-rotator .rotator-word {
   white-space: nowrap !important;
   line-height: 1.32 !important;
+  transform: translateY(14px) !important;
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+body.light-theme .hero-word-rotator .rotator-word.active {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+body.light-theme .hero-word-rotator .rotator-word.exit {
+  opacity: 0 !important;
+  transform: translateY(-14px) !important;
 }
 
 body.light-theme .hero-badge,
