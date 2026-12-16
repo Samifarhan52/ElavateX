@@ -4190,6 +4190,54 @@ Would you like to start a project inquiry right now?`;
 
             renderSponsorsSlot([]);
             subscribeToCollection('sponsors', renderSponsorsSlot, () => renderSponsorsSlot([]));
+
+            // 12. GOOGLE ADSENSE AUTO-ADS & DISPLAY SLOTS (Active when Publisher ID configured in /admin)
+            let adsenseBooted = false;
+            subscribeToCollection('site_settings', (settings) => {
+                if (adsenseBooted) return;
+                const cfg = (settings || []).find(r => r.settingKey === 'ads_payment' || r.id === 'ads_payment');
+                const pubId = (cfg?.adsensePubId || '').trim();
+                const slotId = (cfg?.adsenseSlotId || '').trim();
+                const enabled = cfg?.adsenseEnabled !== false;
+
+                if (!enabled || !/^ca-pub-\d{10,20}$/i.test(pubId)) return;
+                adsenseBooted = true;
+
+                if (!document.querySelector('meta[name="google-adsense-account"]')) {
+                    const meta = document.createElement('meta');
+                    meta.name = 'google-adsense-account';
+                    meta.content = pubId;
+                    document.head.appendChild(meta);
+                }
+
+                if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+                    const script = document.createElement('script');
+                    script.async = true;
+                    script.crossOrigin = 'anonymous';
+                    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(pubId)}`;
+                    document.head.appendChild(script);
+                }
+
+                document.querySelectorAll('.elavatex-adsense-slot').forEach((slotEl) => {
+                    if (slotEl.dataset.adsInit === '1') return;
+                    slotEl.dataset.adsInit = '1';
+                    slotEl.hidden = false;
+
+                    if (/^\d{6,16}$/.test(slotId)) {
+                        const ins = document.createElement('ins');
+                        ins.className = 'adsbygoogle';
+                        ins.style.display = 'block';
+                        ins.setAttribute('data-ad-client', pubId);
+                        ins.setAttribute('data-ad-slot', slotId);
+                        ins.setAttribute('data-ad-format', 'auto');
+                        ins.setAttribute('data-full-width-responsive', 'true');
+                        slotEl.appendChild(ins);
+                        try {
+                            (window.adsbygoogle = window.adsbygoogle || []).push({});
+                        } catch {}
+                    }
+                });
+            });
         } catch (err) {
             console.warn('Sponsor slot load warning:', err);
         }

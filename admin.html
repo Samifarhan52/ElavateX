@@ -2120,22 +2120,37 @@
                         </div>
                     </div>
 
-                    <!-- Payment Receiver Configuration -->
+                    <!-- Payment Receiver & Google AdSense Configuration -->
                     <div class="content-card-section" style="margin-bottom:1.25rem;">
-                        <h3 style="color:#fff; font-size:1rem; margin-bottom:0.35rem;">Direct Payment Setup (/advertise Checkout)</h3>
-                        <p style="color:var(--adm-muted); font-size:0.82rem; margin-bottom:1rem;">Enter your UPI ID and/or Razorpay Payment Link so advertisers on /advertise get 1-click payment buttons automatically.</p>
-                        <form id="form-ads-payment-config" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem; align-items:end;">
+                        <h3 style="color:#fff; font-size:1rem; margin-bottom:0.35rem;">Direct Payment &amp; Google AdSense Setup</h3>
+                        <p style="color:var(--adm-muted); font-size:0.82rem; margin-bottom:1rem;">Configure your UPI/Razorpay checkout links for direct sponsors AND your Google AdSense Publisher ID (`ca-pub-...`) so Google automatically places Auto-Ads across Homepage, /styles, and /brochure.</p>
+                        <form id="form-ads-payment-config" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.85rem; align-items:end;">
                             <div class="form-modal-group" style="margin:0;">
-                                <label>Your UPI ID (Optional)</label>
+                                <label>Your UPI ID (Direct Sponsors)</label>
                                 <input type="text" id="cfg-upi-id" class="form-modal-input" placeholder="e.g. elavatex@okicici">
                             </div>
                             <div class="form-modal-group" style="margin:0;">
-                                <label>Razorpay / Stripe Pay Link (Optional)</label>
+                                <label>Razorpay / Stripe Pay Link</label>
                                 <input type="url" id="cfg-rzp-link" class="form-modal-input" placeholder="https://rzp.io/l/elavatex-ads">
                             </div>
-                            <button type="submit" class="btn-modal-submit" style="height:42px;">Save Payment Setup</button>
+                            <div class="form-modal-group" style="margin:0;">
+                                <label>Google AdSense Publisher ID</label>
+                                <input type="text" id="cfg-adsense-pub" class="form-modal-input" placeholder="ca-pub-1234567890123456">
+                            </div>
+                            <div class="form-modal-group" style="margin:0;">
+                                <label>AdSense Display Slot ID (Optional)</label>
+                                <input type="text" id="cfg-adsense-slot" class="form-modal-input" placeholder="e.g. 9876543210">
+                            </div>
+                            <div class="form-modal-group" style="margin:0;">
+                                <label>Google Auto-Ads Status</label>
+                                <select id="cfg-adsense-enabled" class="form-modal-select">
+                                    <option value="true">Enabled (Auto-Ads Live)</option>
+                                    <option value="false">Paused</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-modal-submit" style="height:42px;">Save Monetization Setup</button>
                         </form>
-                        <div id="cfg-ads-status" style="color:#34d399; font-size:0.8rem; margin-top:0.6rem; display:none;">Saved live payment settings!</div>
+                        <div id="cfg-ads-status" style="color:#34d399; font-size:0.8rem; margin-top:0.6rem; display:none;">Saved live payment &amp; AdSense settings!</div>
                     </div>
 
                     <div class="content-card-section">
@@ -2739,7 +2754,10 @@
                 settingKey: "ads_payment",
                 upiId: document.getElementById('cfg-upi-id').value.trim(),
                 upiName: "ElavateX",
-                razorpayLink: document.getElementById('cfg-rzp-link').value.trim()
+                razorpayLink: document.getElementById('cfg-rzp-link').value.trim(),
+                adsensePubId: document.getElementById('cfg-adsense-pub').value.trim(),
+                adsenseSlotId: document.getElementById('cfg-adsense-slot').value.trim(),
+                adsenseEnabled: document.getElementById('cfg-adsense-enabled').value !== 'false'
             };
             if (window.state.adsPaymentSettingId) {
                 await updateRecordInFirestore("site_settings", window.state.adsPaymentSettingId, payload);
@@ -2812,15 +2830,21 @@
                 renderSponsorsTable();
             });
 
-            // 9. Ads Payment Settings
+            // 9. Ads Payment & AdSense Settings
             subscribeToCollection("site_settings", (records) => {
                 const cfg = records.find(r => r.settingKey === 'ads_payment' || r.id === 'ads_payment');
                 if (cfg) {
                     window.state.adsPaymentSettingId = cfg.id;
                     const upiIn = document.getElementById('cfg-upi-id');
                     const rzpIn = document.getElementById('cfg-rzp-link');
+                    const pubIn = document.getElementById('cfg-adsense-pub');
+                    const slotIn = document.getElementById('cfg-adsense-slot');
+                    const enIn = document.getElementById('cfg-adsense-enabled');
                     if (upiIn && !upiIn.value) upiIn.value = cfg.upiId || '';
                     if (rzpIn && !rzpIn.value) rzpIn.value = cfg.razorpayLink || '';
+                    if (pubIn && !pubIn.value) pubIn.value = cfg.adsensePubId || '';
+                    if (slotIn && !slotIn.value) slotIn.value = cfg.adsenseSlotId || '';
+                    if (enIn && cfg.adsenseEnabled !== undefined) enIn.value = String(cfg.adsenseEnabled !== false);
                 }
             });
         }

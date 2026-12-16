@@ -1900,6 +1900,8 @@
 
     </main>
 
+    <div class="elavatex-adsense-slot no-print" hidden aria-label="Advertisement"></div>
+
     <!-- =================================================================== -->
     <!-- FLOATING MOBILE BOTTOM ACTION BAR (Mobile Phones Only)              -->
     <!-- =================================================================== -->
@@ -1955,6 +1957,33 @@
                     window.gtag_report_conversion();
                 }
             }, { capture: true });
+        });
+    </script>
+    <script type="module">
+        import { subscribeToCollection } from './firebase-config.js';
+        let adsenseBooted = false;
+        subscribeToCollection('site_settings', (settings) => {
+            if (adsenseBooted) return;
+            const cfg = (settings || []).find(r => r.settingKey === 'ads_payment' || r.id === 'ads_payment');
+            const pubId = (cfg?.adsensePubId || '').trim();
+            if (cfg?.adsenseEnabled === false || !/^ca-pub-\d{10,20}$/i.test(pubId)) return;
+            adsenseBooted = true;
+            const s = document.createElement('script');
+            s.async = true; s.crossOrigin = 'anonymous';
+            s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(pubId)}`;
+            document.head.appendChild(s);
+            const slotEl = document.querySelector('.elavatex-adsense-slot');
+            if (slotEl && /^\d{6,16}$/.test((cfg?.adsenseSlotId || '').trim())) {
+                slotEl.hidden = false;
+                const ins = document.createElement('ins');
+                ins.className = 'adsbygoogle'; ins.style.display = 'block';
+                ins.setAttribute('data-ad-client', pubId);
+                ins.setAttribute('data-ad-slot', cfg.adsenseSlotId.trim());
+                ins.setAttribute('data-ad-format', 'auto');
+                ins.setAttribute('data-full-width-responsive', 'true');
+                slotEl.appendChild(ins);
+                try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
+            }
         });
     </script>
 </body>
