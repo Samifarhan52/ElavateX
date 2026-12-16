@@ -1426,11 +1426,11 @@ body.light-theme .portfolio-compact-grid {
     box-sizing: border-box !important;
   }
 
-  body.light-theme .m-hero-obsidian .m-stat-sep {
+  body.light-theme .m-hero-obsidian .m-micro-stats > span.m-stat-sep {
     display: none !important;
   }
 
-  body.light-theme .m-hero-obsidian .m-micro-stats > span {
+  body.light-theme .m-hero-obsidian .m-micro-stats > span:not(.m-stat-sep) {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -1533,13 +1533,29 @@ body.light-theme .portfolio-compact-grid {
     z-index: 950 !important;
     background: rgba(250, 247, 242, 0.96) !important;
     border-top: 1px solid #E5E0D6 !important;
-    width: 100% !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100% - 20px) !important;
+    margin: 0 auto !important;
     box-sizing: border-box !important;
+  }
+
+  body.light-theme .pro-timing-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.65rem !important;
+  }
+
+  body.light-theme .footer-legal {
+    font-size: 0.74rem !important;
+    line-height: 1.65 !important;
+    text-align: center !important;
   }
 
   body.light-theme .six-sec-modal-card {
     max-height: 84vh !important;
     padding: 1.15rem 1rem !important;
+    box-sizing: border-box !important;
   }
 }
 
