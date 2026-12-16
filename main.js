@@ -46,50 +46,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const transitionLinks = document.querySelectorAll('a[href^="#"], .drawer-link, .nav-link');
 
     function executeScrollWithLoadingBar(targetId) {
-        if (!loadingBar) {
-            if (targetId) {
-                const elem = document.querySelector(targetId);
-                if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-            }
-            return;
+        if (loadingBar) {
+            loadingBar.classList.add('sweeping');
+            setTimeout(() => { loadingBar.classList.remove('sweeping'); }, 450);
         }
 
-        // Reset and show loading bar immediately
-        gsap.killTweensOf(loadingBar);
-        gsap.set(loadingBar, { width: "0%", opacity: 1 });
-
-        // Scroll to the target element immediately and smoothly
         if (targetId && targetId !== '#') {
             const targetElem = document.querySelector(targetId);
             if (targetElem) {
                 targetElem.scrollIntoView({ behavior: 'smooth' });
             }
         }
-
-        // Animate the top loading bar progress in sync with smooth scroll
-        gsap.to(loadingBar, {
-            width: "60%",
-            duration: 0.35,
-            ease: "power1.out",
-            onComplete: () => {
-                gsap.to(loadingBar, {
-                    width: "100%",
-                    duration: 0.4,
-                    ease: "power1.in",
-                    onComplete: () => {
-                        gsap.to(loadingBar, {
-                            opacity: 0,
-                            duration: 0.3,
-                            ease: "power2.out",
-                            onComplete: () => {
-                                gsap.set(loadingBar, { width: "0%" });
-                            }
-                        });
-                    }
-                });
-            }
-        });
     }
+
+    // Immediate non-blocking top route indicator sweep on cross-page clicks (0ms nav delay)
+    document.addEventListener('click', (e) => {
+        const anchor = e.target.closest('a');
+        if (!anchor || !loadingBar) return;
+        const href = anchor.getAttribute('href');
+        const target = anchor.getAttribute('target');
+        if (!href || target === '_blank' || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('https://wa.me')) return;
+        loadingBar.classList.add('sweeping');
+    });
 
     transitionLinks.forEach(link => {
         link.addEventListener('click', (e) => {
@@ -105,53 +83,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // ----------------------------------------------------------------------
-    // 1. Cinematic Entry Reveal Animation Sequence (Billion-Dollar Company V3)
-    // Ambient Glow -> Floating Particles -> Liquid Light Ribbons -> Wireframe
-    // -> Metallic glass morph -> Brand text emerge -> Navbar Flight Morph
-    // ----------------------------------------------------------------------
+    // ===================================================================
+    // 1. Ensure Entry Reveal Failsafe Cleanup
+    // ===================================================================
     const introOverlay = document.getElementById('intro-overlay');
-    const skipIntroBtn = document.getElementById('skip-intro-btn');
-    const ambientGlow = document.getElementById('intro-ambient-glow');
-    const particlesContainer = document.getElementById('intro-particles-container');
-    const logoStage = document.getElementById('intro-logo-stage');
-    const logo3dWrapper = document.getElementById('intro-logo-3d-wrapper');
-    const logoMark = document.getElementById('intro-logo-mark-container');
-    const logoRender = document.getElementById('intro-logo-render');
-    const logoWireframe = document.querySelector('.logo-path-wireframe');
-    const logoGlint = document.getElementById('logo-glint');
-    const brandText = document.getElementById('intro-brand-text');
-    const letters = brandText ? brandText.querySelectorAll('.letter') : [];
-    const ribbons = document.querySelectorAll('.light-ribbon');
-
-    let tl;
-
-    function finishIntro(instant = false) {
-        if (tl) tl.kill();
-        
-        // Ensure all elements are fully visible and active immediately
-        const navbar = document.querySelector('.navbar-header');
-        const navLogo = document.querySelector('.navbar-header .brand-logo');
-        const heroElements = ['.hero-badge', '.hero-title', '.hero-subtitle', '.hero-cta-group', '.metrics-grid'];
-        
-        if (typeof gsap !== 'undefined') {
-            gsap.set(navbar, { opacity: 1, y: 0 });
-            gsap.set(navLogo, { opacity: 1 });
-            gsap.set(heroElements, { opacity: 1, y: 0 });
-        }
-        
-        if (introOverlay) {
-            introOverlay.style.display = 'none';
-            introOverlay.classList.add('hidden');
-        }
-    }
-
-    if (skipIntroBtn) {
-        skipIntroBtn.addEventListener('click', () => finishIntro(true));
-    }
-
     if (introOverlay) {
-        finishIntro(true);
+        introOverlay.style.display = 'none';
+        introOverlay.classList.add('hidden');
     }
 
     // ----------------------------------------------------------------------
@@ -2367,29 +2305,15 @@ Would you like to start a project inquiry right now?`;
     // 12c. HERO FLOATING PARALLAX & METRICS ANIMATED COUNTER ENGINE
     // ===================================================================
     if (typeof gsap !== 'undefined') {
-        gsap.to('.card-phone-overlay', {
-            y: '-=12',
-            duration: 3.5,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut'
-        });
-        gsap.to('.card-code-overlay', {
-            y: '+=10',
-            duration: 4.2,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-            delay: 0.4
-        });
-        gsap.to('.card-metrics-overlay', {
-            y: '-=8',
-            duration: 3.8,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-            delay: 0.8
-        });
+        if (document.querySelector('.card-phone-overlay')) {
+            gsap.to('.card-phone-overlay', { y: '-=12', duration: 3.5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+        }
+        if (document.querySelector('.card-code-overlay')) {
+            gsap.to('.card-code-overlay', { y: '+=10', duration: 4.2, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.4 });
+        }
+        if (document.querySelector('.card-metrics-overlay')) {
+            gsap.to('.card-metrics-overlay', { y: '-=8', duration: 3.8, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 0.8 });
+        }
     }
 
     // Hero Metrics Count-Up
