@@ -80,10 +80,55 @@ body.light-theme.styles-hub-page {
   navigation: auto;
 }
 
-::view-transition-old(root),
+@keyframes exVtOut {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, -10px, 0) scale(0.992); }
+}
+
+@keyframes exVtIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.996); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+::view-transition-old(root) {
+  animation: exVtOut 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
 ::view-transition-new(root) {
-  animation-duration: 0.24s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation: exVtIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Universal Cross-Browser Page Enter & Exit Glide (Safe for position:fixed Nav/Modals) */
+@keyframes exMainEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html main {
+  animation: exMainEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: opacity 0.18s cubic-bezier(0.4, 0, 1, 1), transform 0.18s cubic-bezier(0.4, 0, 1, 1);
+}
+
+html.ex-page-leaving main {
+  opacity: 0 !important;
+  transform: translate3d(0, -12px, 0) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html main {
+    animation: none !important;
+    transition: none !important;
+  }
+  html.ex-page-leaving main {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 #top-loading-bar.top-loading-bar {
@@ -95,8 +140,13 @@ body.light-theme.styles-hub-page {
 }
 
 #top-loading-bar.sweeping {
-  width: 78% !important;
+  width: 82% !important;
   opacity: 1 !important;
+}
+
+#top-loading-bar.finishing {
+  width: 100% !important;
+  opacity: 0 !important;
 }
 
 /* Tailored Warm Ivory Editorial Entry Reveal (Matches #FAF7F2 + Playfair Serif + Multi-Color Accent) */

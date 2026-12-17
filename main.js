@@ -40,10 +40,31 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
 
     // ----------------------------------------------------------------------
-    // 0. Top Progress Loading Bar System (Professional Route Indicator)
+    // 0. Smooth Cross-Page Transition & Top Route Progress Bar
     // ----------------------------------------------------------------------
     const loadingBar = document.getElementById('top-loading-bar');
     const transitionLinks = document.querySelectorAll('a[href^="#"], .drawer-link, .nav-link');
+    let isPageTransitioning = false;
+
+    function resetPageTransitionState() {
+        isPageTransitioning = false;
+        document.documentElement.classList.remove('ex-page-leaving');
+        if (loadingBar) {
+            loadingBar.classList.remove('sweeping', 'finishing');
+        }
+    }
+
+    // Brief arrival sweep when landing on any new page, plus safe bfcache restore cleanup
+    if (loadingBar) {
+        loadingBar.classList.add('sweeping');
+        requestAnimationFrame(() => {
+            setTimeout(() => {
+                loadingBar.classList.add('finishing');
+                setTimeout(() => loadingBar.classList.remove('sweeping', 'finishing'), 260);
+            }, 120);
+        });
+    }
+    window.addEventListener('pageshow', resetPageTransitionState);
 
     function executeScrollWithLoadingBar(targetId) {
         if (loadingBar) {
@@ -59,14 +80,50 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Immediate non-blocking top route indicator sweep on cross-page clicks (0ms nav delay)
+    // Smooth exit glide + route progress sweep on internal page links
     document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         const anchor = e.target.closest('a');
-        if (!anchor || !loadingBar) return;
+        if (!anchor) return;
         const href = anchor.getAttribute('href');
         const target = anchor.getAttribute('target');
-        if (!href || target === '_blank' || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('tel:') || href.startsWith('mailto:') || href.startsWith('https://wa.me')) return;
-        loadingBar.classList.add('sweeping');
+        if (
+            !href ||
+            target === '_blank' ||
+            anchor.hasAttribute('download') ||
+            href.startsWith('#') ||
+            href.startsWith('javascript:') ||
+            href.startsWith('tel:') ||
+            href.startsWith('mailto:') ||
+            href.startsWith('https://wa.me')
+        ) return;
+
+        let destUrl;
+        try {
+            destUrl = new URL(anchor.href, window.location.href);
+        } catch {
+            return;
+        }
+        if (destUrl.origin !== window.location.origin) return;
+        if (destUrl.pathname === window.location.pathname && destUrl.hash) return;
+
+        e.preventDefault();
+        if (isPageTransitioning) return;
+        isPageTransitioning = true;
+
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        if (mobileDrawer) mobileDrawer.classList.remove('active');
+        document.body.classList.remove('drawer-open');
+
+        if (loadingBar) {
+            loadingBar.classList.remove('finishing');
+            loadingBar.classList.add('sweeping');
+        }
+        document.documentElement.classList.add('ex-page-leaving');
+
+        setTimeout(() => {
+            window.location.assign(destUrl.href);
+        }, 185);
     });
 
     transitionLinks.forEach(link => {
@@ -4106,7 +4163,7 @@ Would you like to start a project inquiry right now?`;
                     badge.textContent = 'SPONSOR SLOT AVAILABLE';
                     const brand = document.createElement('span');
                     brand.className = 'sponsor-brand-chip';
-                    brand.textContent = 'From ₹4,999 / week';
+                    brand.textContent = 'From ₹499 / week';
                     top.append(badge, brand);
 
                     const h3 = document.createElement('h3');
