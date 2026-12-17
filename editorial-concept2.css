@@ -98,26 +98,124 @@ body.light-theme.styles-hub-page {
   animation: exVtIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Universal Cross-Browser Page Enter & Exit Glide (Safe for position:fixed Nav/Modals) */
+/* Universal Cross-Browser Page Enter, Curtain Wipe & Exit Glide (Safe for position:fixed Nav/Modals) */
 @keyframes exMainEnter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 26px, 0) scale(0.992);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 html main {
-  animation: exMainEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  transition: opacity 0.18s cubic-bezier(0.4, 0, 1, 1), transform 0.18s cubic-bezier(0.4, 0, 1, 1);
+  animation: exMainEnter 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: opacity 0.24s cubic-bezier(0.4, 0, 1, 1), transform 0.24s cubic-bezier(0.4, 0, 1, 1);
 }
 
 html.ex-page-leaving main {
   opacity: 0 !important;
-  transform: translate3d(0, -12px, 0) !important;
+  transform: translate3d(0, -18px, 0) scale(0.988) !important;
+}
+
+.ex-page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483450;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FAF7F2;
+  background-image:
+    radial-gradient(ellipse 68% 55% at 72% 28%, rgba(67, 56, 202, 0.14) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 50% at 24% 74%, rgba(236, 72, 153, 0.08) 0%, rgba(16, 185, 129, 0.07) 52%, transparent 78%);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  will-change: transform, opacity;
+}
+
+html[data-theme="dark"] .ex-page-curtain {
+  background-color: #090D16;
+  background-image:
+    radial-gradient(ellipse 68% 55% at 72% 28%, rgba(99, 102, 241, 0.2) 0%, transparent 72%),
+    radial-gradient(ellipse 52% 50% at 24% 74%, rgba(236, 72, 153, 0.1) 0%, rgba(16, 185, 129, 0.08) 52%, transparent 78%);
+}
+
+.ex-page-curtain.is-covering {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: all;
+}
+
+.ex-page-curtain.is-covered {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: none !important;
+}
+
+.ex-page-curtain.is-lifting {
+  opacity: 0;
+  transform: translate3d(0, -100%, 0);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.ex-curtain-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.1rem 1.8rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(67, 56, 202, 0.16);
+  box-shadow: 0 20px 50px rgba(17, 19, 24, 0.1);
+}
+
+html[data-theme="dark"] .ex-curtain-pill {
+  background: rgba(17, 24, 39, 0.9);
+  border-color: rgba(129, 140, 248, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.ex-curtain-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--c2-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111318;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme="dark"] .ex-curtain-brand {
+  color: #F8FAFC;
+}
+
+.ex-curtain-brand .ex-curtain-x {
+  color: #4338CA;
+}
+
+html[data-theme="dark"] .ex-curtain-brand .ex-curtain-x {
+  color: #818CF8;
+}
+
+.ex-curtain-bar {
+  width: 112px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #4338CA 0%, #8B5CF6 35%, #EC4899 70%, #10B981 100%);
+  transform-origin: left center;
+  animation: exCurtainBar 0.45s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+
+@keyframes exCurtainBar {
+  from { transform: scaleX(0.35); opacity: 0.75; }
+  to { transform: scaleX(1); opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -128,6 +226,9 @@ html.ex-page-leaving main {
   html.ex-page-leaving main {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .ex-page-curtain {
+    display: none !important;
   }
 }
 

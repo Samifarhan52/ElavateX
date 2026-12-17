@@ -40,31 +40,69 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
 
     // ----------------------------------------------------------------------
-    // 0. Smooth Cross-Page Transition & Top Route Progress Bar
+    // 0. Smooth Cross-Page Curtain Transition, Route Bar & Strict Numeric Phones
     // ----------------------------------------------------------------------
     const loadingBar = document.getElementById('top-loading-bar');
     const transitionLinks = document.querySelectorAll('a[href^="#"], .drawer-link, .nav-link');
     let isPageTransitioning = false;
 
+    function ensurePageCurtain() {
+        let curtain = document.getElementById('ex-page-curtain');
+        if (curtain) return curtain;
+        curtain = document.createElement('div');
+        curtain.id = 'ex-page-curtain';
+        curtain.className = 'ex-page-curtain';
+        curtain.setAttribute('aria-hidden', 'true');
+        const iconSrc = window.location.pathname.includes('/services/') ? '../favicon.png' : 'favicon.png';
+        curtain.innerHTML = `<div class="ex-curtain-pill"><span class="ex-curtain-brand"><img src="${iconSrc}" alt="" width="24" height="24" style="border-radius:6px;">Elavate<span class="ex-curtain-x">X</span></span><span class="ex-curtain-bar"></span></div>`;
+        document.body.appendChild(curtain);
+        return curtain;
+    }
+
     function resetPageTransitionState() {
         isPageTransitioning = false;
         document.documentElement.classList.remove('ex-page-leaving');
-        if (loadingBar) {
-            loadingBar.classList.remove('sweeping', 'finishing');
-        }
+        const curtain = document.getElementById('ex-page-curtain');
+        if (curtain) curtain.classList.remove('is-covering', 'is-covered', 'is-lifting');
+        if (loadingBar) loadingBar.classList.remove('sweeping', 'finishing');
     }
 
-    // Brief arrival sweep when landing on any new page, plus safe bfcache restore cleanup
+    // Play arrival curtain lift if arriving from an internal link click, plus safe bfcache cleanup
+    try {
+        const ts = Number(sessionStorage.getItem('ex_route_curtain') || 0);
+        if (ts && Date.now() - ts < 5000) {
+            sessionStorage.removeItem('ex_route_curtain');
+            const curtain = ensurePageCurtain();
+            curtain.classList.add('is-covered');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    curtain.classList.remove('is-covered');
+                    curtain.classList.add('is-lifting');
+                    setTimeout(() => curtain.classList.remove('is-lifting'), 420);
+                });
+            });
+        }
+    } catch {}
+
     if (loadingBar) {
         loadingBar.classList.add('sweeping');
         requestAnimationFrame(() => {
             setTimeout(() => {
                 loadingBar.classList.add('finishing');
                 setTimeout(() => loadingBar.classList.remove('sweeping', 'finishing'), 260);
-            }, 120);
+            }, 140);
         });
     }
     window.addEventListener('pageshow', resetPageTransitionState);
+
+    // Enforce strict digits-only globally across every <input type="tel">
+    document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!el || el.tagName !== 'INPUT' || el.type !== 'tel') return;
+        const maxLen = Number(el.getAttribute('maxlength')) || 15;
+        const digitsOnly = el.value.replace(/\D+/g, '').slice(0, maxLen);
+        if (el.value !== digitsOnly) el.value = digitsOnly;
+    });
 
     function executeScrollWithLoadingBar(targetId) {
         if (loadingBar) {
@@ -80,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Smooth exit glide + route progress sweep on internal page links
+    // Smooth exit curtain + route progress sweep on internal page links
     document.addEventListener('click', (e) => {
         if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         const anchor = e.target.closest('a');
@@ -120,10 +158,13 @@ document.addEventListener('DOMContentLoaded', () => {
             loadingBar.classList.add('sweeping');
         }
         document.documentElement.classList.add('ex-page-leaving');
+        const curtain = ensurePageCurtain();
+        requestAnimationFrame(() => curtain.classList.add('is-covering'));
+        try { sessionStorage.setItem('ex_route_curtain', String(Date.now())); } catch {}
 
         setTimeout(() => {
             window.location.assign(destUrl.href);
-        }, 185);
+        }, 250);
     });
 
     transitionLinks.forEach(link => {
@@ -1879,9 +1920,9 @@ Would you like to start a project inquiry right now?`;
             }
         });
 
-        // Trigger smoothly once visitor scrolls past 45% of the showcase (skip /contact and /advertise)
+        // Trigger smoothly once visitor scrolls past 45% of the showcase (skip dedicated form/legal/brochure pages)
         const path = window.location.pathname.toLowerCase();
-        const isContactPage = path.includes('/contact') || path.includes('/advertise');
+        const isContactPage = path.includes('/contact') || path.includes('/advertise') || path.includes('/brochure') || path.includes('/privacy-policy') || path.includes('/terms');
         if (!isContactPage) {
             const maybeOpenPopup = () => {
                 const otherModalOpen = document.querySelector('dialog[open]') || document.querySelector('.chat-drawer.open');
@@ -4163,7 +4204,7 @@ Would you like to start a project inquiry right now?`;
                     badge.textContent = 'SPONSOR SLOT AVAILABLE';
                     const brand = document.createElement('span');
                     brand.className = 'sponsor-brand-chip';
-                    brand.textContent = 'From ₹499 / week';
+                    brand.textContent = 'From ₹199 / day';
                     top.append(badge, brand);
 
                     const h3 = document.createElement('h3');
