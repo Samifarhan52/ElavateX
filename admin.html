@@ -2413,14 +2413,18 @@
                     <input type="url" id="spon-input-url" class="form-modal-input" placeholder="https://partner.com" required>
                 </div>
                 <div class="form-modal-group">
-                    <label>Placement Slot &amp; Amount (₹)</label>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem;">
+                    <label>Placement Slot, Duration &amp; Amount (₹)</label>
+                    <div style="display:grid; grid-template-columns:1fr 0.8fr 0.7fr; gap:0.7rem;">
                         <select id="spon-input-slot" class="form-modal-select">
                             <option value="featured_home">Homepage + Styles Strip</option>
                             <option value="styles_hub">Styles Hub Only</option>
-                            <option value="all_site_bundle">All-Site Bundle</option>
+                            <option value="all_site_bundle">All-Site Priority Bundle</option>
                         </select>
-                        <input type="number" id="spon-input-amount" class="form-modal-input" value="299" min="0" required>
+                        <select id="spon-input-cycle" class="form-modal-select">
+                            <option value="weekly">1 Week (7d)</option>
+                            <option value="monthly">1 Month (30d)</option>
+                        </select>
+                        <input type="number" id="spon-input-amount" class="form-modal-input" value="999" min="0" required>
                     </div>
                 </div>
                 <div class="modal-actions-row">
@@ -2730,20 +2734,27 @@
 
         document.getElementById('form-sponsor-modal').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const cycle = document.getElementById('spon-input-cycle').value || 'weekly';
+            const durationDays = cycle === 'monthly' ? 30 : 7;
+            const now = Date.now();
             const data = {
                 brand: document.getElementById('spon-input-brand').value.trim(),
                 headline: document.getElementById('spon-input-headline').value.trim(),
                 description: document.getElementById('spon-input-desc').value.trim(),
                 url: document.getElementById('spon-input-url').value.trim(),
                 slot: document.getElementById('spon-input-slot').value,
+                billingCycle: cycle,
+                durationDays,
                 amountINR: Number(document.getElementById('spon-input-amount').value) || 0,
                 ctaLabel: "Visit Website",
                 status: "active",
                 active: true,
+                activatedAt: now,
+                expiresAt: now + durationDays * 86400000,
                 clicks: 0
             };
             await saveRecordToFirestore("sponsors", data);
-            await saveAuditLogToFirestore({ action: "Sponsor Ad Published", user: window.state.currentUser.name, details: `Sponsor: ${data.brand}` });
+            await saveAuditLogToFirestore({ action: "Sponsor Ad Published", user: window.state.currentUser.name, details: `Sponsor: ${data.brand} (${durationDays}d)` });
             e.target.reset();
             closeModals();
         });
@@ -2759,15 +2770,23 @@
                 adsenseSlotId: document.getElementById('cfg-adsense-slot').value.trim(),
                 adsenseEnabled: document.getElementById('cfg-adsense-enabled').value !== 'false'
             };
+            let ok = false;
             if (window.state.adsPaymentSettingId) {
-                await updateRecordInFirestore("site_settings", window.state.adsPaymentSettingId, payload);
+                ok = await updateRecordInFirestore("site_settings", window.state.adsPaymentSettingId, payload);
             } else {
                 const newId = await saveRecordToFirestore("site_settings", payload);
-                if (newId) window.state.adsPaymentSettingId = newId;
+                if (newId) {
+                    window.state.adsPaymentSettingId = newId;
+                    ok = true;
+                }
             }
             const statusEl = document.getElementById('cfg-ads-status');
+            statusEl.style.color = ok ? '#34d399' : '#f87171';
+            statusEl.textContent = ok
+                ? 'Saved live payment & AdSense settings!'
+                : 'Save failed — check Firebase sign-in or Firestore rules.';
             statusEl.style.display = 'block';
-            setTimeout(() => { statusEl.style.display = 'none'; }, 3000);
+            setTimeout(() => { statusEl.style.display = 'none'; }, 3500);
         });
 
         // Real-Time Subscriptions
@@ -3034,8 +3053,10 @@
         function renderSponsorsTable() {
             const fullTbody = document.getElementById('full-sponsors-tbody');
             const records = window.state.sponsors || [];
-            const activeAds = records.filter(r => r.active === true || r.status === 'active');
-            const pendingAds = records.filter(r => r.status === 'pending_payment' || !r.active);
+            const now = Date.now();
+            const isExpiredRec = (r) => Boolean(r.expiresAt && Number(r.expiresAt) < now);
+            const activeAds = records.filter(r => (r.active === true || r.status === 'active') && !isExpiredRec(r));
+            const pendingAds = records.filter(r => r.status === 'pending_payment');
             const totalClicks = records.reduce((sum, r) => sum + (Number(r.clicks) || 0), 0);
             const totalRev = records.reduce((sum, r) => sum + (Number(r.amountINR) || 0), 0);
 
@@ -3055,7 +3076,14 @@
             }
 
             fullTbody.innerHTML = records.map(r => {
-                const isLive = r.active === true || r.status === 'active';
+                const expired = isExpiredRec(r);
+                const isLive = (r.active === true || r.status === 'active') && !expired;
+                const cycleText = r.billingCycle === 'monthly' ? '1 Month (30d)' : '1 Week (7d)';
+                const expText = r.expiresAt
+                    ? (expired ? 'Expired ' : 'Until ') + new Date(Number(r.expiresAt)).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' })
+                    : '';
+                const safeId = escapeHTML(String(r.id || '')).replace(/'/g, '&#39;');
+                const safeCycle = escapeHTML(r.billingCycle === 'monthly' ? 'monthly' : 'weekly');
                 return `
                     <tr>
                         <td>
@@ -3068,16 +3096,17 @@
                         </td>
                         <td>
                             <div>${escapeHTML(r.slotLabel || r.slot || 'featured_home')}</div>
-                            <div style="font-size:0.75rem; color:#34d399; font-weight:700;">₹${Number(r.amountINR || 0).toLocaleString('en-IN')}</div>
+                            <div style="font-size:0.75rem; color:#34d399; font-weight:700;">₹${Number(r.amountINR || 0).toLocaleString('en-IN')} &bull; ${cycleText}</div>
+                            ${expText ? `<div style="font-size:0.72rem; color:${expired ? '#f87171' : 'var(--adm-muted)'};">${expText}</div>` : ''}
                         </td>
                         <td><strong>${Number(r.clicks || 0)}</strong></td>
-                        <td><span class="status-badge ${isLive ? 'published' : 'pending'}">${isLive ? 'Live' : escapeHTML(r.status || 'Pending')}</span></td>
+                        <td><span class="status-badge ${isLive ? 'published' : 'pending'}">${isLive ? 'Live' : (expired ? 'Expired' : escapeHTML(r.status || 'Pending'))}</span></td>
                         <td>
                             <div class="table-actions-cell">
                                 ${isLive
-                                    ? `<button class="action-icon-btn" onclick="toggleSponsorLive('${r.id}', false)" title="Pause Ad">Pause</button>`
-                                    : `<button class="action-icon-btn whatsapp-btn" onclick="toggleSponsorLive('${r.id}', true)" title="Approve & Go Live">Go Live</button>`}
-                                <button class="action-icon-btn" onclick="deleteSponsorAd('${r.id}')" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+                                    ? `<button class="action-icon-btn" onclick="toggleSponsorLive('${safeId}', false, '${safeCycle}')" title="Pause Ad">Pause</button>`
+                                    : `<button class="action-icon-btn whatsapp-btn" onclick="toggleSponsorLive('${safeId}', true, '${safeCycle}')" title="Approve & Go Live">${expired ? 'Renew' : 'Go Live'}</button>`}
+                                <button class="action-icon-btn" onclick="deleteSponsorAd('${safeId}')" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
                             </div>
                         </td>
                     </tr>
@@ -3085,8 +3114,15 @@
             }).join('');
         }
 
-        window.toggleSponsorLive = async function(docId, goLive) {
-            await updateRecordInFirestore("sponsors", docId, { active: goLive, status: goLive ? "active" : "paused" });
+        window.toggleSponsorLive = async function(docId, goLive, billingCycle) {
+            const payload = { active: goLive, status: goLive ? "active" : "paused" };
+            if (goLive) {
+                const now = Date.now();
+                const days = billingCycle === 'monthly' ? 30 : 7;
+                payload.activatedAt = now;
+                payload.expiresAt = now + days * 86400000;
+            }
+            await updateRecordInFirestore("sponsors", docId, payload);
             await saveAuditLogToFirestore({ action: goLive ? "Sponsor Ad Activated" : "Sponsor Ad Paused", user: window.state.currentUser.name, details: `ID: ${docId}` });
         };
 

@@ -1508,7 +1508,7 @@ Would you like to start a project inquiry right now?`;
     // ----------------------------------------------------------------------
     // 10. Header Navbar Scroll, Mobile Menu Drawer & Bottom Dock Router
     // ----------------------------------------------------------------------
-    const navbar = document.getElementById('navbar');
+    const navbar = document.getElementById('navbar') || document.getElementById('main-navbar');
     const mobileToggle = document.getElementById('mobile-toggle');
     const mobileDrawer = document.getElementById('mobile-drawer');
     const drawerClose = document.getElementById('drawer-close');
@@ -1517,10 +1517,8 @@ Would you like to start a project inquiry right now?`;
     const bottomDockMenuBtn = document.getElementById('bottom-dock-menu-btn');
 
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 40) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+        if (navbar) {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
         }
 
         // Active Bottom Dock Item Sync
@@ -4165,13 +4163,16 @@ Would you like to start a project inquiry right now?`;
 
             const isStylesPage = window.location.pathname.includes('styles');
             const renderSponsorsSlot = (records) => {
+                const now = Date.now();
+                const slotPriority = { all_site_bundle: 0, featured_home: 1, styles_hub: 2 };
                 const activeAds = (records || []).filter((r) => {
                     if (!(r.active === true || r.status === 'active')) return false;
+                    if (r.expiresAt && Number(r.expiresAt) < now) return false;
                     if (!r.url || !/^https?:\/\//i.test(r.url)) return false;
                     const slot = r.slot || 'featured_home';
                     if (isStylesPage) return slot === 'styles_hub' || slot === 'featured_home' || slot === 'all_site_bundle';
                     return slot === 'featured_home' || slot === 'all_site_bundle';
-                });
+                }).sort((a, b) => (slotPriority[a.slot] ?? 3) - (slotPriority[b.slot] ?? 3));
 
                 container.innerHTML = '';
                 const wrap = document.createElement('div');
@@ -4204,7 +4205,7 @@ Would you like to start a project inquiry right now?`;
                     badge.textContent = 'SPONSOR SLOT AVAILABLE';
                     const brand = document.createElement('span');
                     brand.className = 'sponsor-brand-chip';
-                    brand.textContent = 'From ₹199 / day';
+                    brand.textContent = 'From ₹499 / week';
                     top.append(badge, brand);
 
                     const h3 = document.createElement('h3');

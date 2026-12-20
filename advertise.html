@@ -130,7 +130,7 @@
                         Feature your SaaS product, AI tool, hosting platform, or B2B offer directly to startup founders, CTOs, and business owners visiting <strong>ElavateX.com</strong>. Zero middleman fees — book a placement below, pay via UPI or Razorpay, and go live immediately after verification.
                     </p>
                     <div class="adv-billing-toggle" role="group" aria-label="Billing Cycle Toggle">
-                        <button type="button" class="adv-cycle-btn active" data-cycle="daily">1 Day Trial</button>
+                        <button type="button" class="adv-cycle-btn active" data-cycle="weekly">1 Week Slot</button>
                         <button type="button" class="adv-cycle-btn" data-cycle="monthly">Monthly Slot <span class="adv-save-tag">Save 25%</span></button>
                     </div>
                 </div>
@@ -144,8 +144,8 @@
                             <p>Featured partner placement inside our 18 Web Design Styles interactive showcase visited by designers and founders.</p>
                         </div>
                         <div class="adv-tier-price">
-                            <strong data-daily="₹199" data-monthly="₹1,499">₹199</strong>
-                            <span class="adv-period">/ day</span>
+                            <strong data-weekly="₹499" data-monthly="₹1,499">₹499</strong>
+                            <span class="adv-period">/ week</span>
                         </div>
                         <ul class="adv-tier-list">
                             <li>Displayed on <code>/styles</code> partner showcase</li>
@@ -163,8 +163,8 @@
                             <p>High-visibility featured partner placement on both our Homepage and the 18 Styles Directory.</p>
                         </div>
                         <div class="adv-tier-price">
-                            <strong data-daily="₹299" data-monthly="₹2,999">₹299</strong>
-                            <span class="adv-period">/ day</span>
+                            <strong data-weekly="₹999" data-monthly="₹2,999">₹999</strong>
+                            <span class="adv-period">/ week</span>
                         </div>
                         <ul class="adv-tier-list">
                             <li>Featured across Homepage &amp; <code>/styles</code></li>
@@ -177,15 +177,15 @@
                     <article class="adv-tier-card" data-slot="all_site_bundle">
                         <div class="adv-tier-top">
                             <span class="adv-slot-kicker">MAXIMUM EXPOSURE</span>
-                            <h3>All-Site + Brochure Bundle</h3>
-                            <p>Priority placement on Homepage, Styles Hub, and official partner highlight recognition.</p>
+                            <h3>All-Site Priority Bundle</h3>
+                            <p>Top-priority partner placement across our Homepage and Styles Hub, plus dedicated partner shoutout.</p>
                         </div>
                         <div class="adv-tier-price">
-                            <strong data-daily="₹499" data-monthly="₹4,499">₹499</strong>
-                            <span class="adv-period">/ day</span>
+                            <strong data-weekly="₹1,499" data-monthly="₹4,499">₹1,499</strong>
+                            <span class="adv-period">/ week</span>
                         </div>
                         <ul class="adv-tier-list">
-                            <li>Top slot ordering across site placements</li>
+                            <li>First-position priority on Homepage &amp; <code>/styles</code></li>
                             <li>Priority activation &amp; custom CTA label</li>
                             <li>Dedicated WhatsApp performance recap</li>
                         </ul>
@@ -212,16 +212,16 @@
                                 <div class="pro-field">
                                     <label for="adv-slot-select">Placement Slot *</label>
                                     <select id="adv-slot-select" class="pro-input" required>
-                                        <option value="featured_home">Featured Partner Strip (₹299/day | ₹2,999/mo)</option>
-                                        <option value="styles_hub">Styles Hub Sponsor Card (₹199/day | ₹1,499/mo)</option>
-                                        <option value="all_site_bundle">All-Site + Brochure Bundle (₹499/day | ₹4,499/mo)</option>
+                                        <option value="featured_home">Featured Partner Strip (₹999/wk | ₹2,999/mo)</option>
+                                        <option value="styles_hub">Styles Hub Sponsor Card (₹499/wk | ₹1,499/mo)</option>
+                                        <option value="all_site_bundle">All-Site Priority Bundle (₹1,499/wk | ₹4,499/mo)</option>
                                     </select>
                                 </div>
                                 <div class="pro-field">
                                     <label for="adv-cycle-select">Duration *</label>
                                     <select id="adv-cycle-select" class="pro-input" required>
-                                        <option value="daily">1 Day Trial Run</option>
-                                        <option value="monthly">1 Month Full Run (Save 25%)</option>
+                                        <option value="weekly">1 Week Run (7 Days)</option>
+                                        <option value="monthly">1 Month Full Run (30 Days &bull; Save 25%)</option>
                                     </select>
                                 </div>
                             </div>
@@ -266,7 +266,7 @@
                             <div id="adv-form-error" class="adv-form-error" hidden></div>
 
                             <button type="submit" id="adv-submit-btn" class="btn-creative-primary adv-submit-full">
-                                Reserve Ad Slot &amp; Proceed to Pay (<span id="adv-btn-price">₹299</span>) &rarr;
+                                Reserve Ad Slot &amp; Proceed to Pay (<span id="adv-btn-price">₹999</span>) &rarr;
                             </button>
                         </form>
 
@@ -281,7 +281,9 @@
                             </div>
 
                             <div class="adv-pay-note">
-                                Booking Reference: <code id="adv-booking-ref">-</code>. After paying, share the payment confirmation on WhatsApp (`+91 7676808068`) — our team verifies and switches your ad live from the admin dashboard within minutes.
+                                Booking Reference: <code id="adv-booking-ref">-</code>. After paying, share the payment confirmation on WhatsApp (<code>+91 7676808068</code>) — our team verifies and switches your ad live from the admin dashboard within minutes.
+                                <div id="adv-db-note" style="margin-top:0.5rem; font-weight:600; color:#b45309;" hidden></div>
+                                <div style="margin-top:0.75rem;"><button type="button" id="adv-book-another" class="btn-creative-secondary" style="padding:0.45rem 0.9rem; font-size:0.82rem;">Edit / Book Another Slot</button></div>
                             </div>
                         </div>
                     </div>
@@ -460,17 +462,17 @@
         <a href="https://wa.me/917676808068" target="_blank" rel="noopener" class="dock-item dock-whatsapp"><span class="dock-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg></span><span class="dock-label">WhatsApp</span></a>
     </nav>
 
-    <script src="main.js?v=8.4" defer></script>
+    <script src="main.js?v=8.5" defer></script>
     <script type="module">
         import { saveRecordToFirestore, subscribeToCollection } from './firebase-config.js';
 
         const PRICING = {
-            styles_hub: { label: 'Styles Hub Sponsor Card', daily: 199, monthly: 1499 },
-            featured_home: { label: 'Featured Partner Strip', daily: 299, monthly: 2999 },
-            all_site_bundle: { label: 'All-Site + Brochure Bundle', daily: 499, monthly: 4499 }
+            styles_hub: { label: 'Styles Hub Sponsor Card', weekly: 499, monthly: 1499 },
+            featured_home: { label: 'Featured Partner Strip', weekly: 999, monthly: 2999 },
+            all_site_bundle: { label: 'All-Site Priority Bundle', weekly: 1499, monthly: 4499 }
         };
 
-        let activeCycle = 'daily';
+        let activeCycle = 'weekly';
         let paymentConfig = { upiId: '', upiName: 'ElavateX', razorpayLink: '' };
 
         subscribeToCollection('site_settings', (records) => {
@@ -490,7 +492,7 @@
             const slot = slotSelect.value;
             const cycle = cycleSelect.value;
             activeCycle = cycle;
-            const amt = PRICING[slot]?.[cycle] || 299;
+            const amt = PRICING[slot]?.[cycle] || 999;
             priceEl.textContent = '₹' + amt.toLocaleString('en-IN');
 
             document.querySelectorAll('.adv-cycle-btn').forEach(b => b.classList.toggle('active', b.dataset.cycle === cycle));
@@ -498,8 +500,8 @@
                 card.classList.toggle('is-selected', card.dataset.slot === slot);
                 const strong = card.querySelector('.adv-tier-price strong');
                 const period = card.querySelector('.adv-period');
-                if (strong) strong.textContent = cycle === 'monthly' ? strong.dataset.monthly : strong.dataset.daily;
-                if (period) period.textContent = cycle === 'monthly' ? '/ month' : '/ day';
+                if (strong) strong.textContent = cycle === 'monthly' ? strong.dataset.monthly : strong.dataset.weekly;
+                if (period) period.textContent = cycle === 'monthly' ? '/ month' : '/ week';
             });
         }
 
@@ -552,7 +554,21 @@
             });
         }
 
-        document.getElementById('sponsor-booking-form').addEventListener('submit', async (e) => {
+        const formEl = document.getElementById('sponsor-booking-form');
+        const payPanel = document.getElementById('adv-payment-panel');
+        const submitBtn = document.getElementById('adv-submit-btn');
+        const bookAnotherBtn = document.getElementById('adv-book-another');
+
+        if (bookAnotherBtn) {
+            bookAnotherBtn.addEventListener('click', () => {
+                payPanel.hidden = true;
+                formEl.hidden = false;
+                submitBtn.disabled = false;
+                syncPricingUI();
+            });
+        }
+
+        formEl.addEventListener('submit', async (e) => {
             e.preventDefault();
             const errBox = document.getElementById('adv-form-error');
             errBox.hidden = true;
@@ -575,8 +591,8 @@
 
             const slot = slotSelect.value;
             const cycle = cycleSelect.value;
-            const amountINR = PRICING[slot]?.[cycle] || 299;
-            const submitBtn = document.getElementById('adv-submit-btn');
+            const durationLabel = cycle === 'monthly' ? '1 Month (30 Days)' : '1 Week (7 Days)';
+            const amountINR = PRICING[slot]?.[cycle] || 999;
             submitBtn.disabled = true;
 
             const booking = {
@@ -590,21 +606,39 @@
                 slot,
                 slotLabel: PRICING[slot]?.label || slot,
                 billingCycle: cycle,
+                durationDays: cycle === 'monthly' ? 30 : 7,
                 amountINR,
                 status: 'pending_payment',
                 active: false,
                 clicks: 0
             };
 
-            const docId = await saveRecordToFirestore('sponsors', booking);
+            let docId = false;
+            try {
+                docId = await Promise.race([
+                    saveRecordToFirestore('sponsors', booking),
+                    new Promise((resolve) => setTimeout(() => resolve(false), 3000))
+                ]);
+            } catch {
+                docId = false;
+            }
             const bookingRef = docId || ('ADV-' + Date.now().toString(36).toUpperCase());
 
-            document.getElementById('sponsor-booking-form').hidden = true;
-            const payPanel = document.getElementById('adv-payment-panel');
+            const dbNote = document.getElementById('adv-db-note');
+            if (dbNote) {
+                if (!docId) {
+                    dbNote.textContent = 'Note: Could not sync automatically (possible adblocker or network restriction). Please tap the WhatsApp button below so our team logs and activates your slot right away.';
+                    dbNote.hidden = false;
+                } else {
+                    dbNote.hidden = true;
+                }
+            }
+
+            formEl.hidden = true;
             payPanel.hidden = false;
             document.getElementById('adv-booking-ref').textContent = bookingRef;
             document.getElementById('adv-pay-summary').textContent =
-                `${booking.brand} — ${booking.slotLabel} (${cycle}) • ₹${amountINR.toLocaleString('en-IN')}`;
+                `${booking.brand} — ${booking.slotLabel} (${durationLabel}) • ₹${amountINR.toLocaleString('en-IN')}`;
 
             const actionsBox = document.getElementById('adv-pay-actions');
             actionsBox.innerHTML = '';
@@ -628,7 +662,7 @@
                 actionsBox.appendChild(upiBtn);
             }
 
-            const waText = `Hello ElavateX, I just booked an Ad Slot on ElavateX.com!\nBooking Ref: ${bookingRef}\nBrand: ${booking.brand}\nSlot: ${booking.slotLabel} (${cycle})\nAmount: ₹${amountINR.toLocaleString('en-IN')}\nURL: ${booking.url}\nPlease share payment QR/link so we can activate immediately.`;
+            const waText = `Hello ElavateX, I just booked an Ad Slot on ElavateX.com!\nBooking Ref: ${bookingRef}\nBrand: ${booking.brand}\nSlot: ${booking.slotLabel} (${durationLabel})\nAmount: ₹${amountINR.toLocaleString('en-IN')}\nURL: ${booking.url}\nHeadline: ${booking.headline}\nPhone: ${booking.phone}\nEmail: ${booking.email}\nPlease share payment confirmation so we can activate immediately.`;
             const waBtn = document.createElement('a');
             waBtn.href = `https://wa.me/917676808068?text=${encodeURIComponent(waText)}`;
             waBtn.target = '_blank';
