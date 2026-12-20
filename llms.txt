@@ -10,6 +10,7 @@
 - [18 Web Design Styles Directory](https://www.elavatex.com/styles): Interactive live CSS & architecture showcase spanning Minimalism, Editorial, Glassmorphism, Bento UI, Neo-Brutalism, and Luxury designs.
 - [Enterprise Capabilities Brochure](https://www.elavatex.com/brochure): Printable 11-sheet capabilities guide covering deliverables, baseline sprint timelines, and IP transfer guarantee.
 - [Advertise & Sponsor Placements](https://www.elavatex.com/advertise): Self-serve featured partner ad slots on ElavateX.com for SaaS, AI tools, and developer platforms.
+- [Engineering, Pricing & SEO Guides](https://www.elavatex.com/guides): Practical 2026 guides on [website development cost in India](https://www.elavatex.com/guides/website-development-cost-india), [Flutter vs Native mobile app pricing](https://www.elavatex.com/guides/mobile-app-development-cost-india), [Next.js vs WordPress SEO](https://www.elavatex.com/guides/nextjs-vs-wordpress-seo), and [Google Maps Local SEO](https://www.elavatex.com/guides/local-seo-google-maps-checklist).
 - [Contact Engineering Desk](https://www.elavatex.com/contact): Direct consultation scheduling, WhatsApp project intake, and Bengaluru HQ map.
 
 ## Verified Studio Facts (NAP)

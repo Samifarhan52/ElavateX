@@ -53,7 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
         curtain.id = 'ex-page-curtain';
         curtain.className = 'ex-page-curtain';
         curtain.setAttribute('aria-hidden', 'true');
-        const iconSrc = window.location.pathname.includes('/services/') ? '../favicon.png' : 'favicon.png';
+        const isNested = /\/(services|guides)\//.test(window.location.pathname);
+        const iconSrc = isNested ? '../favicon.png' : 'favicon.png';
         curtain.innerHTML = `<div class="ex-curtain-pill"><span class="ex-curtain-brand"><img src="${iconSrc}" alt="" width="24" height="24" style="border-radius:6px;">Elavate<span class="ex-curtain-x">X</span></span><span class="ex-curtain-bar"></span></div>`;
         document.body.appendChild(curtain);
         return curtain;
@@ -4157,7 +4158,8 @@ Would you like to start a project inquiry right now?`;
         if (!container) return;
 
         try {
-            const modPath = window.location.pathname.includes('/services/') ? '../firebase-config.js' : './firebase-config.js';
+            const isNestedPath = /\/(services|guides)\//.test(window.location.pathname);
+            const modPath = isNestedPath ? '../firebase-config.js' : './firebase-config.js';
             const { subscribeToCollection, updateRecordInFirestore } = await import(modPath);
             if (typeof subscribeToCollection !== 'function') return;
 
@@ -4185,7 +4187,7 @@ Would you like to start a project inquiry right now?`;
                 kicker.textContent = 'FEATURED PARTNERS & SPONSORS';
                 const cta = document.createElement('a');
                 cta.className = 'featured-sponsors-cta';
-                const advHref = window.location.pathname.includes('/services/') ? '../advertise.html' : 'advertise.html';
+                const advHref = isNestedPath ? '../advertise.html' : 'advertise.html';
                 cta.href = advHref;
                 cta.textContent = 'Advertise Here →';
                 head.append(kicker, cta);
