@@ -4292,9 +4292,11 @@ Would you like to start a project inquiry right now?`;
             renderSponsorsSlot([]);
             subscribeToCollection('sponsors', renderSponsorsSlot, () => renderSponsorsSlot([]));
 
-            // 12. GOOGLE ADSENSE AUTO-ADS & DISPLAY SLOTS (Active when Publisher ID configured in /admin)
+            // 12. GOOGLE ADSENSE AUTO-ADS & DISPLAY SLOTS (Only on editorial/content/tool/service pages — never on legal/contact/checkout)
             let adsenseBooted = false;
-            subscribeToCollection('site_settings', (settings) => {
+            const curPath = window.location.pathname.toLowerCase();
+            const isAdExcludedPage = /\/(contact|advertise|privacy-policy|terms|admin|poster)(\/|$|\.)/.test(curPath);
+            if (!isAdExcludedPage) subscribeToCollection('site_settings', (settings) => {
                 if (adsenseBooted) return;
                 const cfg = (settings || []).find(r => r.settingKey === 'ads_payment' || r.id === 'ads_payment');
                 const pubId = (cfg?.adsensePubId || 'ca-pub-5306467521118476').trim();
